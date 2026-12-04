@@ -755,6 +755,116 @@ body.tab-l .pcard.tab-sel .ctg-l-t{font-size:15px}
 /* . */
 /* . */
 /* ==HML-CSS:gestao== CSS novo do bloco "gestao" entra logo abaixo desta linha */
+/* Gestão › Semana e Gestão › Pedido (tudo com prefixo gst-) */
+.gst-tabs-w{position:relative}
+.gst-tabs-seta{display:none;position:absolute;top:.5px;right:.5px;bottom:.5px;width:54px;border:none;padding:0 6px 0 0;align-items:center;justify-content:flex-end;font-size:20px;color:var(--acc);cursor:pointer;background:linear-gradient(to right,rgba(255,255,255,0),var(--bg1) 55%)}
+.gst-tabs-w.mais-d .gst-tabs-seta{display:flex}
+.gst-tabs-w.mais-e::before{content:"";position:absolute;top:.5px;left:.5px;bottom:.5px;width:22px;pointer-events:none;z-index:1;background:linear-gradient(to left,rgba(255,255,255,0),var(--bg1))}
+.gst{display:flex;flex-direction:column;gap:10px}
+.gst-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gst-seg{display:flex;border:1px solid var(--bd3);background:var(--bg1)}
+.gst-seg button{min-height:44px;min-width:92px;padding:0 16px;border:none;background:none;font:inherit;font-size:15px;color:var(--tx2);cursor:pointer}
+.gst-seg button.on{background:var(--acc);color:#fff;font-weight:500}
+.gst-per{font-size:13px;color:var(--tx2)}
+.gst-linhas{display:flex;flex-direction:column;gap:8px}
+.gst-l{background:var(--bg1);border:1px solid var(--bd3);border-left:5px solid #9A988F;padding:14px 14px 14px 13px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"nome st" "num num" "comp comp" "frase frase" "acao acao";column-gap:10px;row-gap:4px;align-items:center}
+.gst-l.gst-toca{cursor:pointer}
+.gst-l.gst-bom{border-left-color:#3B6D11}.gst-l.gst-atencao{border-left-color:#B7791F}.gst-l.gst-ruim{border-left-color:#B91C1C}
+.gst-l-nome{grid-area:nome;font-size:16.5px;font-weight:500;color:var(--tx1)}
+.gst-l-num{grid-area:num;font-size:34px;line-height:1.1;font-weight:500;color:var(--tx1);letter-spacing:-.01em;margin-top:2px}
+.gst-l-num small{font-size:14px;font-weight:400;color:var(--tx2);letter-spacing:0}
+.gst-l-comp{grid-area:comp;font-size:13px;color:var(--tx2)}
+.gst-l-frase{grid-area:frase;font-size:14.5px;line-height:1.45;color:var(--tx1);margin-top:4px}
+.gst-l-acao{grid-area:acao;margin-top:6px}
+.gst-l-acao:empty{display:none}
+.gst-l-mais{font-size:13px;color:var(--tx2);display:inline-flex;align-items:center;gap:2px;min-height:24px}
+.gst-st{grid-area:st;display:inline-flex;align-items:center;justify-content:flex-end;gap:7px;font-size:14px;font-weight:500;color:#5F5E58;white-space:nowrap}
+.gst-st i{width:12px;height:12px;border-radius:50%;background:#9A988F;flex-shrink:0}
+.gst-bom .gst-st,.gst-st.gst-bom{color:#2F5A0C}.gst-bom .gst-st i,.gst-st.gst-bom i{background:#3B6D11}
+.gst-atencao .gst-st{color:#8A5A0B}.gst-atencao .gst-st i{background:#B7791F}
+.gst-ruim .gst-st{color:#B91C1C}.gst-ruim .gst-st i{background:#B91C1C}
+.gst-pad{display:inline-block;font-size:12px;line-height:1.3;padding:1px 6px;border:1px dashed #B7791F;color:#8A5A0B;background:#FDF6E3;vertical-align:1px}
+.gst-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:8px 14px;border:1px solid var(--acc);background:var(--bg1);color:var(--acc);font:inherit;font-size:15px;cursor:pointer;text-decoration:none;text-align:center;border-radius:0}
+.gst-btn:active{opacity:.8}
+.gst-btn.gst-btn-p{background:var(--acc);color:#fff;font-weight:500}
+.gst-btn.gst-mini{min-height:44px;padding:6px 11px;font-size:14px;border-color:var(--bd3);color:var(--tx1);flex-shrink:0}
+.gst-l-acao .gst-btn{width:100%}
+.gst-acoes{display:flex;gap:8px;flex-wrap:wrap}
+.gst-acoes .gst-btn{flex:1 1 160px}
+.gst-nota{font-size:13px;line-height:1.5;color:var(--tx2);background:var(--bg2);padding:9px 11px}
+.gst-vazio{font-size:14px;color:var(--tx2);background:var(--bg2);padding:12px;line-height:1.45}
+.gst-leg{font-size:13px;color:var(--tx2);line-height:1.45;margin-top:6px}
+.gst-link{border:none;background:none;font:inherit;font-size:14px;color:var(--acc);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px;cursor:pointer;align-self:flex-start}
+a.gst-a{text-decoration:none}
+/* detalhe (folha) */
+.gst-det-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gst-det-frase{font-size:14.5px;line-height:1.45;margin:6px 0 10px}
+.gst-det-frase~.sec{margin-top:12px;margin-bottom:6px}
+.gst-bar{padding:6px 0}
+.gst-bar-t{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:14.5px}
+.gst-bar-t span{min-width:0}.gst-bar-t small{display:block;font-size:13px;color:var(--tx2);line-height:1.4}
+.gst-bar-t b{font-weight:500;white-space:nowrap}
+.gst-bar-f{height:10px;background:var(--bg2);margin-top:5px}
+.gst-bar-f i{display:block;height:100%;background:var(--acc)}
+.gst-bar-f i.ruim{background:#B91C1C}.gst-bar-f i.bom{background:#3B6D11}
+.gst-dias{display:flex;gap:6px;align-items:flex-end}
+.gst-dia{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.gst-dia-v{font-size:13px;color:var(--tx1);white-space:nowrap}
+.gst-dia-b{width:100%;height:84px;background:var(--bg2);display:flex;align-items:flex-end}
+.gst-dia-b i{display:block;width:100%;background:var(--acc)}
+.gst-dia-r{font-size:13px;color:var(--tx2)}
+.gst-dia.hoje .gst-dia-r{color:var(--tx1);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.gst-recado{white-space:pre-wrap;font-size:15px;line-height:1.5;background:var(--bg2);padding:12px;user-select:text;-webkit-user-select:text}
+.gst-recado b{font-weight:600}
+.gst-campo{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+.gst-campo>span{font-size:14.5px;color:var(--tx1)}
+.gst-campo small{font-size:13px;color:var(--tx2);line-height:1.4}
+.gst-campo-l{display:flex;align-items:center;gap:8px}
+.gst-campo-l em{font-style:normal;font-size:15px;color:var(--tx2);min-width:22px}
+.gst-campo-l .fi{min-height:46px}
+.gst-st-msg{font-size:14px;color:#B91C1C;margin-top:10px;min-height:18px}
+.gst-dows{display:flex;gap:5px}
+.gst-dows button{flex:1;min-width:0;min-height:46px;padding:0;border:1px solid var(--bd3);background:var(--bg1);font:inherit;font-size:14px;color:var(--tx2);cursor:pointer;border-radius:0}
+.gst-dows button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:500}
+/* pedido */
+.gst-fs{display:flex;flex-direction:column;gap:12px}
+.gst-f{background:var(--bg1);border:1px solid var(--bd3);padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.gst-f-h{display:flex;align-items:flex-start;gap:10px}
+.gst-f-n{font-size:17.5px;font-weight:500;color:var(--tx1)}
+.gst-f-s{font-size:13px;color:var(--tx2);margin-top:2px;line-height:1.4}
+.gst-f-cob{font-size:13.5px;line-height:1.45;color:var(--tx1);background:var(--acc-bg);padding:9px 11px}
+.gst-f-ok{display:flex;flex-direction:column;gap:4px;background:#F7FBF2;border:1px solid #C0DD97;padding:11px}
+.gst-i{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:.5px solid var(--bd3);flex-wrap:wrap}
+.gst-i-t{flex:1 1 150px;min-width:0}
+.gst-i-n{font-size:15.5px;color:var(--tx1)}
+.gst-i-c{font-size:13px;color:var(--tx2);line-height:1.45}
+button.gst-i-min{display:block;width:100%;text-align:left;border:none;background:none;font:inherit;font-size:13px;line-height:1.45;color:var(--tx2);padding:4px 0;min-height:44px;cursor:pointer}
+button.gst-i-min i{color:var(--acc);font-size:14px;vertical-align:-1px}
+.gst-i-q{font-size:15px;color:var(--tx1);text-align:right;white-space:nowrap}
+.gst-i-q b{font-size:19px;font-weight:500}
+.gst-i-q small{display:block;font-size:12.5px;color:#8A5A0B}
+.gst-stp{display:flex;align-items:stretch;border:1px solid var(--bd3)}
+.gst-stp button{width:46px;min-height:46px;border:none;background:var(--bg2);font-size:19px;color:var(--tx1);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.gst-stp span{min-width:74px;padding:0 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;color:var(--tx2);line-height:1.15}
+.gst-stp span b{font-size:18px;font-weight:500;color:var(--tx1)}
+.gst-x{min-width:46px;min-height:46px;border:1px solid var(--bd3);background:var(--bg1);color:#B91C1C;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font:inherit;font-size:12px;gap:1px;padding:0 6px}
+.gst-x i{font-size:18px}
+.gst-fora{border-top:.5px solid var(--bd3)}
+.gst-fora summary{min-height:44px;display:flex;align-items:center;font-size:14px;color:var(--tx2);cursor:pointer}
+.gst-f-tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid var(--bd3);padding-top:10px;font-size:15px}
+.gst-f-tot small{font-size:13px;color:var(--tx2)}
+.gst-f-tot b{font-size:21px;font-weight:500}
+.gst-f-b{display:flex;gap:8px;flex-wrap:wrap}
+.gst-f-b .gst-btn{flex:1 1 120px}
+.gst-f-b .gst-btn.gst-btn-p{flex:2 1 190px}
+/* iPad deitado: as quatro linhas viram faixas largas; fornecedores lado a lado */
+body.tab-l .gst-l{grid-template-columns:230px minmax(0,1fr) auto 236px;grid-template-areas:"nome nome st acao" "num frase frase acao" "comp frase frase acao";column-gap:20px;padding:16px 16px 16px 15px}
+body.tab-l .gst-l-frase{margin-top:6px;align-self:start;font-size:15px}
+body.tab-l .gst-l-comp{align-self:start}
+body.tab-l .gst-l-acao{margin-top:0;text-align:right;align-self:center}
+body.tab-l .gst-l-acao:empty{display:block}
+body.tab-l .gst-acoes .gst-btn{flex:0 1 260px}
+body.tab-l .gst-fs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 /* . */
 /* . */
 /* . */
@@ -5091,12 +5201,12 @@ function renderGestao(c){
   // v102→v105: Locais/Specs/Base/Backup agrupadas como sub-abas de Gestão › Estoque
   if(gestaoTabId==='locais'||gestaoTabId==='specs'||gestaoTabId==='base'||gestaoTabId==='backup'){gestaoEstTabId=gestaoTabId;gestaoTabId='estoque';}
   // v119: Usuários, Acessos e Sistema só para o administrador pleno
-  const tabs=isAdminPleno()?['rotinas','estoque','diario','etiquetas','receitas','usuarios','acessos','sistema']:['rotinas','estoque','diario','etiquetas','receitas']; // v162: Etiquetas · v193: Receitas
-  if(!tabs.includes(gestaoTabId)&&gestaoTabId!=='estoque')gestaoTabId='rotinas';
+  const tabs=isAdminPleno()?['semana','pedido','rotinas','estoque','diario','etiquetas','receitas','usuarios','acessos','sistema']:['semana','pedido','rotinas','estoque','diario','etiquetas','receitas']; // v162: Etiquetas · v193: Receitas · Semana e Pedido (bloco gestão)
+  if(!tabs.includes(gestaoTabId)&&gestaoTabId!=='estoque')gestaoTabId='semana';
   if(!isAdminPleno()&&gestaoEstTabId==='backup')gestaoEstTabId='locais';
-  const tabLabel={rotinas:'Rotinas',estoque:'Estoque',diario:'Diário',etiquetas:'Etiquetas',receitas:'Receitas',usuarios:'Usuários',acessos:'Acessos',sistema:'Sistema'};
-  let h=`<div style="display:flex;background:var(--bg1);border-radius:var(--r1);border:.5px solid var(--bd3);font-size:14.5px;overflow-x:auto;scrollbar-width:none">
-    ${tabs.map(t=>`<div class="ntab ${gestaoTabId===t?'on':''}" data-tab="${t}" data-action="gestao-tab" style="flex:none;padding-left:13px;padding-right:13px;white-space:nowrap">${tabLabel[t]}</div>`).join('')}</div>`;
+  const tabLabel={semana:'Semana',pedido:'Pedido',rotinas:'Rotinas',estoque:'Estoque',diario:'Diário',etiquetas:'Etiquetas',receitas:'Receitas',usuarios:'Usuários',acessos:'Acessos',sistema:'Sistema'};
+  let h=`<div class="gst-tabs-w"><div class="gst-tabs" style="display:flex;background:var(--bg1);border-radius:var(--r1);border:.5px solid var(--bd3);font-size:14.5px;overflow-x:auto;scrollbar-width:none">
+    ${tabs.map(t=>`<div class="ntab ${gestaoTabId===t?'on':''}" data-tab="${t}" data-action="gestao-tab" style="flex:none;padding-left:13px;padding-right:13px;white-space:nowrap">${tabLabel[t]}</div>`).join('')}</div><button class="gst-tabs-seta" aria-label="Mais abas"><i class="ti ti-chevron-right"></i></button></div>`;
   const gTab=gestaoTabId==='estoque'?gestaoEstTabId:gestaoTabId;
   if(gestaoTabId==='estoque'){
     const estAbas=[['locais','Locais','ti-map-pin'],['specs','Specs','ti-tag'],['base','Base','ti-database']]; // v110: Backup escondido (acesso pelo link em Locais)
@@ -5255,6 +5365,10 @@ function renderGestao(c){
         <div><div style="font-size:15.5px;font-weight:400;color:var(--acc)">Atualizar pelo Saipos</div>
         <div style="font-size:12px;color:var(--acc);opacity:.8;margin-top:2px">Importa a lista de ingredientes e sincroniza o catálogo</div></div></button>
       ${htmlBaseItens()}`;
+  } else if(gestaoTabId==='semana'){
+    h+=renderGestaoSemana();
+  } else if(gestaoTabId==='pedido'){
+    h+=renderGestaoPedido();
   } else if(gestaoTabId==='usuarios'){
     h+='<div id="gestao-usuarios-list"></div>';
   } else if(gestaoTabId==='acessos'){
@@ -5302,6 +5416,9 @@ function renderGestao(c){
   if(gestaoTabId==='etiquetas'){wireGestaoEtq(c);} // v162
   if(gestaoTabId==='receitas'){wireGestaoReceitas(c);} // v193
   if(gestaoTabId==='rotinas'){wireGestaoRotinas(c);} // v91
+  if(gestaoTabId==='semana'){wireGestaoSemana(c);}
+  if(gestaoTabId==='pedido'){wireGestaoPedido(c);}
+  gstTabsRolagem(c);
 
   // Event listeners
   c.querySelectorAll('[data-action="gestao-tab"]').forEach(el=>el.addEventListener('click',()=>{gestaoTabId=el.dataset.tab;gestaoAddLocalOpen=false;renderHome();}));
@@ -12826,6 +12943,569 @@ function ctgDifSaiposBind(c){
 // .
 // .
 // ==HML-JS:gestao== funções novas do bloco "gestao" entram logo abaixo desta linha
+// ══ BLOCO GESTÃO: aba "Semana" (painel do gestor) e aba "Pedido" (compra sugerida) ══
+// Nada de coleção nova. O que este bloco grava:
+//   contagem_ativa/cfg_diario (só gestor escreve; SEMPRE com merge, por fora do salvarDiarioCfg)
+//     gestaoMetas:{desp,falta,rend,rendTol,erros,em,por}
+//     pedido:{forn:{<raiz do CNPJ>:{dias:[0-6],tel}},min:{<cod>:qtd na unidade do estoque}}
+//   diario/{id} com tipo:'pedido', status:'na' e SEM `dataDia` (a data vai em `dia`).
+//     As listas do Diário consultam por dataDia e a fila do Saipos por status=='pendente':
+//     sem um e sem o outro, o pedido não aparece em nenhuma das duas.
+gestaoTabId='semana'; // a Gestão abre no painel da semana
+const GST_METAS_PADRAO={desp:300,falta:200,rend:1,rendTol:5,erros:8};
+const GST_NIVEL={bom:'Bom',atencao:'Atenção',ruim:'Ruim',nd:'Sem dados'};
+const GST_DOW=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+let gstCfg={metas:null,pedido:null},gstRegs=[],gstPedidos=[],gstPnf=[],gstUCusto=null,gstDifs=[],gstCarregadoEm=0;
+let gstPeriodo='semana',gstPedAdj={},gstPedEdit={},gstPedReabrir={},gstPedFora={};
+
+async function gstCarregar(forcar){
+  if(!forcar&&gstCarregadoEm&&Date.now()-gstCarregadoEm<60000)return;
+  if(!firebaseReady||!currentUser)return;
+  try{await ensureDiarioCfg();}catch(e){}
+  const col=db.collection(DIARIO_COL);
+  const [cfg,regs,peds,pnf,uc]=await Promise.all([
+    db.collection(RASCUNHO_COL).doc(DIARIO_CFG_DOC).get().catch(()=>null),
+    col.where('dataDia','>=',diaStrOffset(59)).get().catch(()=>null),
+    col.where('tipo','==','pedido').get().catch(()=>null),
+    db.collection(PNF_COL).get().catch(()=>null),
+    db.collection('gestao').doc('ultimo_custo').get().catch(()=>null)]);
+  const d=(cfg&&cfg.exists&&cfg.data())||{};
+  gstCfg={metas:(d.gestaoMetas&&typeof d.gestaoMetas==='object')?d.gestaoMetas:null,pedido:(d.pedido&&typeof d.pedido==='object')?d.pedido:null};
+  gstRegs=regs?regs.docs.map(x=>({id:x.id,...x.data()})):[];
+  gstPedidos=peds?peds.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)):[];
+  gstPnf=[];if(pnf)pnf.forEach(x=>{gstPnf.push({id:x.id,...x.data()});});
+  gstUCusto=uc&&uc.exists?uc.data():null;
+  if(!Object.keys(ESTOQUE_SAIPOS).length){try{await carregarEstoqueSaipos();}catch(e){}}
+  if(!DEMANDA){try{await carregarDemanda();}catch(e){}}
+  // diferencasContagem() vem do bloco "contagem"; aceita lista direta ou promessa
+  try{const r=typeof diferencasContagem==='function'?await Promise.resolve(diferencasContagem()):[];gstDifs=Array.isArray(r)?r:[];}catch(e){gstDifs=[];}
+  gstCarregadoEm=Date.now();
+}
+
+// ── utilitários ──────────────────────────────────────────────────────────────
+function gstBRL(v){return 'R$ '+Math.round(Number(v)||0).toLocaleString('pt-BR');}
+function gstQ(v){return fmtNum(Math.round((Number(v)||0)*100)/100);}
+// o catálogo do Saipos vem em caixa alta; na tela do gestor fica mais fácil de ler assim
+function gstNome(n){
+  n=String(n||'').trim();const l=n.replace(/[^A-Za-zÀ-ÿ]/g,'');if(!l)return n;
+  if(l.replace(/[^A-ZÀ-Ý]/g,'').length/l.length<0.7)return n;
+  const s=n.toLowerCase();return s.charAt(0).toUpperCase()+s.slice(1);
+}
+function gstFornNome(n){
+  const s=String(n||'').replace(/\b(LTDA|EIRELI|EPP|ME|S\/?A|S\.A\.)\b\.?/gi,'').replace(/\s+/g,' ').trim();
+  if(!s)return 'Fornecedor sem nome';
+  return s.toLowerCase().replace(/(^|[\s\-&])([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(De|Da|Do|Das|Dos|E)\b/g,m=>m.toLowerCase());
+}
+function gstDM(s){const p=String(s).split('-');return p[2]+'/'+p[1];}
+function gstDataStr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function gstTop(o){let k=null;Object.keys(o||{}).forEach(x=>{if(k===null||o[x]>o[k])k=x;});return k===null?null:{k,v:o[k]};}
+function gstUnTxt(u){return rcUnTxt(unidSigla(u))||'un';}
+async function gstCopiar(txt){
+  try{await navigator.clipboard.writeText(txt);return true;}catch(e){}
+  try{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok;}catch(e){return false;}
+}
+function gstClique(el,fn){el.onclick=e=>{const t=e.target.closest('[data-gst]');if(!t||!el.contains(t))return;const s=t.dataset.gst,i=s.indexOf(':');fn(i<0?s:s.slice(0,i),i<0?'':s.slice(i+1),e,t);};}
+function gstNumCampo(id){const v=parseNumBR((document.getElementById(id)||{}).value);return isFinite(v)?v:NaN;}
+
+// ══ ABA SEMANA ═══════════════════════════════════════════════════════════════
+function gstMetas(){return Object.assign({},GST_METAS_PADRAO,gstCfg.metas||{});}
+function gstMetaPadrao(k){const v=gstCfg.metas&&gstCfg.metas[k];return !(typeof v==='number'&&isFinite(v));}
+function gstFator(){return gstPeriodo==='mes'?30/7:1;}
+function gstPer(){return gstPeriodo==='mes'?{ant:'30 dias antes',neste:'nos últimos 30 dias',curto:'no mês'}:{ant:'semana passada',neste:'nesta semana',curto:'na semana'};}
+function gstJanela(){const n=gstPeriodo==='mes'?30:7;return {n,ini:diaStrOffset(n-1),fim:hojeStr(),iniAnt:diaStrOffset(2*n-1),fimAnt:diaStrOffset(n)};}
+function gstRegsDe(tipo,ini,fim){return gstRegs.filter(r=>r.tipo===tipo&&r.status!=='cancelado'&&!r.notaCorrecao&&r.dataDia>=ini&&r.dataDia<=fim);}
+function gstNivel(v,meta){return v<=meta?'bom':(v<=meta*1.25?'atencao':'ruim');}
+
+function gstLinhaDesp(){
+  const j=gstJanela(),m=gstMetas(),P=gstPer();
+  const soma=regs=>{const o={v:0,sem:0,n:regs.length,mot:{},it:{},dia:{}};
+    regs.forEach(r=>{const c=custoMedioDe(r.item&&r.item.cod)||0,x=(Number(r.qtd)||0)*c;if(!c)o.sem++;o.v+=x;
+      const k=r.motivo||'Sem motivo';o.mot[k]=(o.mot[k]||0)+x;
+      const n=gstNome((r.item&&r.item.nome)||'?');o.it[n]=(o.it[n]||0)+x;
+      o.dia[r.dataDia]=(o.dia[r.dataDia]||0)+x;});return o;};
+  const a=soma(gstRegsDe('desperdicio',j.ini,j.fim)),b=soma(gstRegsDe('desperdicio',j.iniAnt,j.fimAnt));
+  const meta=m.desp*gstFator(),dif=a.v-meta,top=gstTop(a.mot),topIt=gstTop(a.it);
+  const l={id:'desp',nome:'Comida jogada fora',num:gstBRL(a.v),nivel:a.n?gstNivel(a.v,meta):'bom',meta:'meta '+gstBRL(meta),padrao:gstMetaPadrao('desp'),
+    ant:P.ant+' '+gstBRL(b.v),acao:'Ver o que foi jogado fora',det:a,fmt:gstBRL,temDet:a.n>0,top,topIt};
+  if(!a.n)l.frase=`Nenhum desperdício registrado ${P.neste}. Se algo foi jogado fora, peça para a equipe registrar no Diário.`;
+  else l.frase=(Math.abs(dif)<1?'Bem em cima da meta.':`${gstBRL(Math.abs(dif))} ${dif>0?'acima':'abaixo'} da meta.`)
+    +(top&&top.v>0?` O motivo que mais pesou: ${top.k} (${gstBRL(top.v)}).`:'')
+    +(a.sem?(a.sem>1?` ${a.sem} registros sem custo no Saipos ficaram de fora da conta.`:' 1 registro sem custo no Saipos ficou de fora da conta.'):'');
+  return l;
+}
+function gstLinhaFalta(){
+  const m=gstMetas();
+  const l={id:'falta',nome:'Falta no estoque',meta:'meta '+gstBRL(m.falta),padrao:gstMetaPadrao('falta'),ant:'',acao:'Ver itens',fmt:gstBRL};
+  if(!gstDifs.length){
+    return Object.assign(l,{num:'—',nivel:'nd',meta:'',padrao:false,temDet:false,det:null,curta:'ainda sem contagem fechada',
+      frase:'Ainda sem contagem fechada. Quando o estoque for contado e fechado, aqui aparece quanto faltou em relação ao que o Saipos diz que tem.'});
+  }
+  const neg=gstDifs.filter(x=>Number(x.dif)<0).map(x=>{
+    let v=Math.abs(Number(x.valor)||0);if(!v)v=Math.abs(Number(x.dif)||0)*(custoMedioDe(x.cod)||0);
+    return {cod:x.cod,nome:gstNome(x.nome),un:x.un,contado:x.contado,saipos:x.saipos,dif:Number(x.dif),v};}).sort((a,b)=>b.v-a.v);
+  const tot=neg.reduce((s,x)=>s+x.v,0),dif=tot-m.falta;
+  Object.assign(l,{num:gstBRL(tot),nivel:gstNivel(tot,m.falta),det:{itens:neg},temDet:neg.length>0,ant:'última contagem fechada',topIt:neg[0]?{k:neg[0].nome,v:neg[0].v}:null});
+  if(!neg.length)l.frase='Nenhum item com menos do que o Saipos diz. A contagem bateu.';
+  else l.frase=`${neg.length} ite${neg.length>1?'ns':'m'} com menos do que o Saipos diz que tem`+(Math.abs(dif)<1?'.':`, ${gstBRL(Math.abs(dif))} ${dif>0?'acima':'abaixo'} da meta.`)+` O maior: ${neg[0].nome} (${gstBRL(neg[0].v)}).`;
+  return l;
+}
+function gstLinhaRend(){
+  const j=gstJanela(),m=gstMetas(),P=gstPer(),tol=Number(m.rendTol)||0;
+  const calc=(ini,fim)=>{const por={},dia={};
+    gstRegsDe('producao',ini,fim).forEach(r=>{const e=Number(r.esperado),re=Number(r.real);if(!(e>0)||r.real==null||!isFinite(re))return;
+      const cod=String(r.item&&r.item.cod);const o=por[cod]=por[cod]||{cod,nome:gstNome((r.item&&r.item.nome)||'?'),un:r.item&&r.item.unidade,esp:0,real:0,n:0,dias:{}};
+      o.esp+=e;o.real+=re;o.n++;o.dias[r.dataDia]=(o.dias[r.dataDia]||0)+(re-e);});
+    const lista=Object.values(por).map(o=>{o.pct=(o.real-o.esp)/o.esp*100;o.abaixo=o.pct<-tol-1e-9;o.perda=o.abaixo?(o.esp-o.real)*(custoMedioDe(o.cod)||0):0;return o;}).sort((a,b)=>a.pct-b.pct);
+    lista.filter(o=>o.abaixo).forEach(o=>Object.keys(o.dias).forEach(d=>{if(o.dias[d]<0)dia[d]=(dia[d]||0)+1;}));
+    return {lista,dia,abaixo:lista.filter(o=>o.abaixo).length};};
+  const a=calc(j.ini,j.fim),b=calc(j.iniAnt,j.fimAnt);
+  const lim=Math.max(0,Math.round(m.rend*gstFator()));
+  const l={id:'rend',nome:'Receitas rendendo menos',num:String(a.abaixo),numSub:a.lista.length?`de ${a.lista.length} receita${a.lista.length>1?'s':''}`:'',
+    meta:`aceitável até ${lim}`,padrao:gstMetaPadrao('rend'),ant:`${P.ant} ${b.abaixo}`,acao:'Ver receitas',det:a,temDet:a.lista.length>0,fmt:v=>String(v)};
+  if(!a.lista.length){l.nivel='nd';l.num='—';l.curta='nenhuma produção com ficha registrada';l.frase=`Nenhuma produção com ficha registrada ${P.neste}. O rendimento aparece quando a equipe registra a produção no Diário.`;return l;}
+  l.nivel=a.abaixo<=lim?'bom':(a.abaixo<=lim*2+1?'atencao':'ruim');
+  const pior=a.lista[0];l.topIt=pior&&pior.abaixo?{k:pior.nome,v:pior.pct}:null;
+  if(!a.abaixo)l.frase=(a.lista.length>1?`As ${a.lista.length} receitas feitas renderam`:'A receita feita rendeu')+` o que a ficha manda (tolerância de ${fmtNum(tol)}%).`;
+  else l.frase=`${a.abaixo} de ${a.lista.length} receita${a.lista.length>1?'s':''} ${a.abaixo>1?'renderam':'rendeu'} mais de ${fmtNum(tol)}% abaixo da ficha. A que mais perdeu: ${pior.nome} (${fmtNum(Math.round(pior.pct))}%${pior.perda>=1?', cerca de '+gstBRL(pior.perda):''}).`;
+  return l;
+}
+function gstLinhaErros(){
+  const j=gstJanela(),m=gstMetas(),P=gstPer();
+  const soma=regs=>{const o={v:0,n:regs.length,mot:{},it:{},dia:{}};
+    regs.forEach(r=>{const q=Number(r.qtd)||1;o.v+=q;const k=r.motivoTipo||r.motivo||'Sem motivo';o.mot[k]=(o.mot[k]||0)+q;
+      const n=gstNome((r.item&&r.item.nome)||'?');o.it[n]=(o.it[n]||0)+q;o.dia[r.dataDia]=(o.dia[r.dataDia]||0)+q;});return o;};
+  const a=soma(gstRegsDe('erro',j.ini,j.fim)),b=soma(gstRegsDe('erro',j.iniAnt,j.fimAnt));
+  const meta=Math.round(m.erros*gstFator()),dif=a.v-b.v,top=gstTop(a.mot);
+  const l={id:'erros',nome:'Pratos refeitos',num:String(a.v),nivel:a.v<=meta?'bom':(a.v<=meta*1.5?'atencao':'ruim'),meta:`aceitável até ${meta}`,padrao:gstMetaPadrao('erros'),
+    ant:`${P.ant} ${b.v}`,acao:'Ver pratos',det:a,fmt:v=>String(v),temDet:a.n>0,top,topIt:gstTop(a.it)};
+  if(!a.v)l.frase=`Nenhum prato refeito registrado ${P.neste}.`+(b.v?` Foram ${b.v} no período anterior.`:'');
+  else l.frase=(dif===0?`Igual ao período anterior (${P.ant}).`:`${Math.abs(dif)} a ${dif>0?'mais':'menos'} que ${gstPeriodo==='mes'?'nos 30 dias anteriores':'na semana passada'}.`)
+    +(top?` Motivo mais comum: ${top.k} (${top.v}).`:'');
+  return l;
+}
+function gstLinhas(){return [gstLinhaDesp(),gstLinhaFalta(),gstLinhaRend(),gstLinhaErros()];}
+
+function renderGestaoSemana(){return '<div id="g-sem" class="gst"><div class="empty" style="padding:16px"><span>Carregando o painel…</span></div></div>';}
+async function wireGestaoSemana(c){
+  const el=c.querySelector('#g-sem');if(!el)return;
+  try{await gstCarregar();}catch(e){el.innerHTML=`<div class="wb"><div style="font-size:14px;color:#92400E">Não consegui carregar o painel: ${esc(e.message)}</div></div>`;return;}
+  if(el.isConnected)gstRenderSemana(el);
+}
+function gstLinhaHTML(l){
+  const comp=[l.meta?esc(l.meta)+(l.padrao?' <span class="gst-pad">padrão</span>':''):'',l.ant?esc(l.ant):''].filter(Boolean).join(' · ');
+  const ruim=l.nivel==='atencao'||l.nivel==='ruim';
+  return `<div class="gst-l gst-${l.nivel}${l.temDet?' gst-toca':''}" ${l.temDet?`data-gst="det:${l.id}"`:''}>
+    <div class="gst-l-nome">${esc(l.nome)}</div>
+    <div class="gst-st"><i></i>${GST_NIVEL[l.nivel]}</div>
+    <div class="gst-l-num">${esc(l.num)}${l.numSub?` <small>${esc(l.numSub)}</small>`:''}</div>
+    <div class="gst-l-comp">${comp}</div>
+    <div class="gst-l-frase">${esc(l.frase)}</div>
+    <div class="gst-l-acao">${l.temDet?(ruim?`<button class="gst-btn" data-gst="det:${l.id}">${esc(l.acao)} <i class="ti ti-chevron-right"></i></button>`
+      :`<span class="gst-l-mais">Ver detalhe <i class="ti ti-chevron-right"></i></span>`):''}</div>
+  </div>`;
+}
+function gstRenderSemana(el){
+  el=el||document.getElementById('g-sem');if(!el)return;
+  const j=gstJanela(),ls=gstLinhas();
+  const algumPadrao=['desp','falta','rend','erros'].some(gstMetaPadrao);
+  let h=`<div class="gst-top"><div class="gst-seg" role="group" aria-label="Período">
+      <button class="${gstPeriodo==='semana'?'on':''}" data-gst="per:semana">Semana</button>
+      <button class="${gstPeriodo==='mes'?'on':''}" data-gst="per:mes">Mês</button></div>
+    <div class="gst-per">${gstPeriodo==='mes'?'Últimos 30 dias':'Últimos 7 dias'} · ${gstDM(j.ini)} a ${gstDM(j.fim)}</div></div>
+    <div class="gst-linhas">${ls.map(gstLinhaHTML).join('')}</div>
+    <div class="gst-acoes"><button class="gst-btn gst-btn-p" data-gst="recado"><i class="ti ti-message-2"></i> Recado da semana</button>
+      <button class="gst-btn" data-gst="metas"><i class="ti ti-target"></i> Definir metas</button></div>`;
+  if(algumPadrao)h+=`<div class="gst-nota">As metas marcadas com <span class="gst-pad">padrão</span> são sugestões do app, ainda não são as da sua casa. Toque em "Definir metas" para ajustar.</div>`;
+  el.innerHTML=h;
+  gstClique(el,(a,arg)=>{
+    if(a==='per'){gstPeriodo=arg;gstRenderSemana(el);}
+    else if(a==='det')gstAbrirDetalhe(arg);
+    else if(a==='recado')gstAbrirRecado();
+    else if(a==='metas')gstAbrirMetas();
+  });
+}
+// barras horizontais (HTML/CSS puro): [{k,v,sub}] → lista ordenada, largura relativa ao maior
+function gstBarrasHTML(lista,fmt,cls){
+  const max=Math.max(...lista.map(x=>Math.abs(x.v)),0);
+  if(!lista.length||!max)return '<div class="gst-vazio">Nada para mostrar.</div>';
+  return lista.map(x=>`<div class="gst-bar"><div class="gst-bar-t"><span>${esc(x.k)}${x.sub?`<small>${esc(x.sub)}</small>`:''}</span><b>${esc(x.txt||fmt(x.v))}</b></div>
+    <div class="gst-bar-f"><i class="${x.cls||cls||''}" style="width:${Math.max(2,Math.round(Math.abs(x.v)/max*100))}%"></i></div></div>`).join('');
+}
+function gstMapaLista(o,n){return Object.keys(o||{}).map(k=>({k,v:o[k]})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,n||8);}
+// semana → 7 dias; mês → 5 blocos de 6 dias
+function gstSerieHTML(dia,fmt){
+  const j=gstJanela(),cols=[];
+  if(gstPeriodo==='mes'){
+    for(let b=4;b>=0;b--){let v=0;for(let k=b*6+5;k>=b*6;k--)v+=dia[diaStrOffset(k)]||0;cols.push({rot:gstDM(diaStrOffset(b*6+5)),v});}
+  }else{
+    for(let k=j.n-1;k>=0;k--){const s=diaStrOffset(k);cols.push({rot:DOW_CURTO[new Date(s+'T12:00:00').getDay()],v:dia[s]||0,hoje:k===0});}
+  }
+  const max=Math.max(...cols.map(c=>c.v),0);
+  return `<div class="gst-dias">${cols.map(c=>`<div class="gst-dia${c.hoje?' hoje':''}"><span class="gst-dia-v">${c.v?esc(fmt(c.v)):'–'}</span>
+    <div class="gst-dia-b"><i style="height:${max&&c.v?Math.max(4,Math.round(c.v/max*100)):0}%"></i></div><span class="gst-dia-r">${esc(c.rot)}</span></div>`).join('')}</div>
+    ${gstPeriodo==='mes'?'<div class="gst-leg">Cada barra soma 6 dias, a partir da data mostrada.</div>':''}`;
+}
+function gstAbrirDetalhe(id){
+  const l=gstLinhas().find(x=>x.id===id);if(!l||!l.temDet)return;
+  const j=gstJanela(),d=l.det;
+  let h=`<div class="gst-det-top gst-${l.nivel}"><div class="gst-l-num">${esc(l.num)}${l.numSub?` <small>${esc(l.numSub)}</small>`:''}</div><div class="gst-st"><i></i>${GST_NIVEL[l.nivel]}</div></div>
+    <div class="gst-det-frase">${esc(l.frase)}</div>`;
+  const periodo=`${gstDM(j.ini)} a ${gstDM(j.fim)}`;
+  if(id==='desp'||id==='erros'){
+    h+=`<div class="sec">Por motivo</div>${gstBarrasHTML(gstMapaLista(d.mot),l.fmt)}
+      <div class="sec">${id==='desp'?'O que mais foi jogado fora':'Pratos que mais voltaram'}</div>${gstBarrasHTML(gstMapaLista(d.it,6),l.fmt)}
+      <div class="sec">${gstPeriodo==='mes'?'Ao longo do mês':'Dia a dia'} · ${periodo}</div>${gstSerieHTML(d.dia,l.fmt)}`;
+  }else if(id==='rend'){
+    const un=o=>gstUnTxt(o.un);
+    h+=`<div class="sec">Receitas feitas · ${periodo}</div>`+gstBarrasHTML(d.lista.map(o=>({k:o.nome,v:Math.max(0.5,Math.abs(o.pct)),txt:(o.pct>0?'+':'')+fmtNum(Math.round(o.pct*10)/10)+'%',cls:o.abaixo?'ruim':'bom',
+      sub:`${o.abaixo?'Abaixo da ficha':'Dentro da ficha'} · era para sair ${gstQ(o.esp)} ${un(o)}, saiu ${gstQ(o.real)} ${un(o)}${o.perda>=1?' · perda de '+gstBRL(o.perda):''}`})),String)
+      +`<div class="sec">${gstPeriodo==='mes'?'Produções abaixo ao longo do mês':'Produções abaixo, dia a dia'}</div>${gstSerieHTML(d.dia,String)}`;
+  }else if(id==='falta'){
+    h+=`<div class="sec">Itens com menos do que o Saipos diz</div>`+gstBarrasHTML(d.itens.slice(0,30).map(x=>({k:x.nome,v:x.v,cls:'ruim',
+      sub:`contado ${gstQ(x.contado)} · Saipos ${gstQ(x.saipos)} · faltam ${gstQ(Math.abs(x.dif))} ${gstUnTxt(x.un)}`})),gstBRL);
+  }
+  abrirSheetDin(l.nome,h,'<button class="bs sheet-x">Fechar</button>');
+}
+function gstAbrirMetas(){
+  const m=gstMetas();
+  const campo=(id,rot,ajuda,k,pre)=>`<label class="gst-campo"><span>${rot}${gstMetaPadrao(k)?' <span class="gst-pad">padrão</span>':''}</span>
+    <div class="gst-campo-l">${pre?`<em>${pre}</em>`:''}<input class="fi" id="${id}" type="text" inputmode="decimal" value="${esc(fmtNum(m[k]))}" autocomplete="off"/></div><small>${ajuda}</small></label>`;
+  const h=`<div class="tipb" style="font-size:13px">A meta é o limite a partir do qual a linha do painel deixa de ser "Bom". Valores por semana; no período "Mês" o app multiplica sozinho.</div>
+    ${campo('gst-m-desp','Comida jogada fora, por semana','Soma do que foi registrado como desperdício, pelo custo médio.','desp','R$')}
+    ${campo('gst-m-falta','Falta no estoque, por contagem','Soma dos itens que a contagem achou a menos que o Saipos.','falta','R$')}
+    ${campo('gst-m-rend','Receitas rendendo menos, por semana','Quantas receitas abaixo da ficha ainda é aceitável.','rend','')}
+    ${campo('gst-m-tol','Tolerância do rendimento','Diferença em % que ainda conta como "dentro da ficha".','rendTol','%')}
+    ${campo('gst-m-erros','Pratos refeitos, por semana','Quantos erros de prato ainda é aceitável.','erros','')}
+    <div id="gst-m-st" class="gst-st-msg"></div>`;
+  const bg=abrirSheetDin('Definir metas',h,`<button class="bp" id="gst-m-ok"><i class="ti ti-check"></i> Guardar metas</button>${gstCfg.metas?'<button class="bs" id="gst-m-pad">Voltar às metas padrão</button>':''}`);
+  const st=bg.querySelector('#gst-m-st');
+  bg.querySelector('#gst-m-ok').addEventListener('click',async()=>{
+    const v={desp:gstNumCampo('gst-m-desp'),falta:gstNumCampo('gst-m-falta'),rend:gstNumCampo('gst-m-rend'),rendTol:gstNumCampo('gst-m-tol'),erros:gstNumCampo('gst-m-erros')};
+    if(Object.values(v).some(x=>!isFinite(x)||x<0)){st.textContent='Preencha os cinco campos com números (zero ou mais).';return;}
+    v.rend=Math.round(v.rend);v.erros=Math.round(v.erros);
+    try{
+      await db.collection(RASCUNHO_COL).doc(DIARIO_CFG_DOC).set({gestaoMetas:{...v,em:Date.now(),por:currentUserNome||''}},{merge:true});
+      gstCfg.metas={...v};fecharSheetDin();showToast('Metas guardadas');gstRenderSemana();
+    }catch(e){st.textContent='Não consegui guardar: '+e.message;}
+  });
+  const pad=bg.querySelector('#gst-m-pad');
+  if(pad)pad.addEventListener('click',async()=>{
+    try{
+      await db.collection(RASCUNHO_COL).doc(DIARIO_CFG_DOC).set({gestaoMetas:firebase.firestore.FieldValue.delete()},{merge:true});
+      gstCfg.metas=null;fecharSheetDin();showToast('Metas de volta ao padrão');gstRenderSemana();
+    }catch(e){st.textContent='Não consegui guardar: '+e.message;}
+  });
+}
+function gstSugestoes(ls){
+  const peso={ruim:2,atencao:1},out=[];
+  ls.filter(l=>peso[l.nivel]).sort((a,b)=>peso[b.nivel]-peso[a.nivel]).forEach(l=>{
+    const it=l.topIt&&l.topIt.k,mot=l.top&&l.top.k;
+    if(l.id==='desp'){
+      const base=mot==='Vencido'?'Olhar as validades toda manhã e usar primeiro o que vence antes'
+        :mot==='Estragado'?'Conferir a temperatura das geladeiras e o jeito de guardar'
+        :mot==='Queda / quebra'?'Rever como os itens são carregados e guardados'
+        :mot==='Erro de preparo'?'Rever a receita com quem prepara, antes do turno'
+        :'Conversar com a equipe sobre o que mais foi jogado fora';
+      out.push(base+(it?` (o que mais pesou foi ${it}).`:'.'));
+    }else if(l.id==='falta')out.push(`Recontar ${it||'os itens com maior falta'} e conferir se as saídas foram lançadas no Saipos.`);
+    else if(l.id==='rend')out.push(`Pesar junto a próxima produção de ${it||'cada receita abaixo da ficha'} e conferir se a ficha está certa.`);
+    else if(l.id==='erros'){
+      const base=mot==='Comanda errada'?'Repetir o pedido em voz alta antes de mandar para a cozinha'
+        :mot==='Preparo errado'?'Relembrar a montagem dos pratos no começo do turno'
+        :mot==='Devolvido pelo cliente'?'Perguntar ao salão por que os pratos voltaram e anotar'
+        :'Conversar com a equipe sobre os pratos refeitos';
+      out.push(base+(it?` (o prato que mais voltou foi ${it}).`:'.'));
+    }
+  });
+  return out.slice(0,3);
+}
+function gstRecadoTexto(){
+  const j=gstJanela(),ls=gstLinhas();
+  let t=`*Recado ${gstPeriodo==='mes'?'do mês':'da semana'} · GESTO*\n${gstDM(j.ini)} a ${gstDM(j.fim)}\n`;
+  ls.forEach(l=>{t+=l.nivel==='nd'?`\n*${l.nome}:* ${l.curta||'sem dados'}.\n`:`\n*${l.nome}: ${l.num}${l.numSub?' '+l.numSub:''}* (${GST_NIVEL[l.nivel]})\n${l.frase}\n`;});
+  const s=gstSugestoes(ls);
+  if(s.length)t+=`\n*O que fazer ${gstPeriodo==='mes'?'neste mês':'nesta semana'}:*\n`+s.map((x,i)=>`${i+1}. ${x}`).join('\n')+'\n';
+  else if(ls.every(l=>l.nivel==='bom'))t+='\nTudo dentro das metas. Parabéns à equipe!\n';
+  return t.trim();
+}
+function gstAbrirRecado(){
+  const txt=gstRecadoTexto();
+  const bg=abrirSheetDin(gstPeriodo==='mes'?'Recado do mês':'Recado da semana',
+    `<div class="gst-recado">${esc(txt).replace(/\*([^*\n]+)\*/g,'<b>$1</b>')}</div>
+     <div class="gst-leg">O texto vai com os asteriscos que o WhatsApp transforma em negrito.</div>`,
+    `<a class="bp gst-a" id="gst-r-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}"><i class="ti ti-brand-whatsapp"></i> Enviar por WhatsApp</a>
+     <button class="bs" id="gst-r-cp"><i class="ti ti-copy"></i> Copiar</button>`);
+  bg.querySelector('#gst-r-cp').addEventListener('click',async()=>{showToast(await gstCopiar(txt)?'Recado copiado':'Não consegui copiar. Selecione o texto e copie à mão.');});
+}
+
+// ══ ABA PEDIDO ═══════════════════════════════════════════════════════════════
+function gstFornCfg(raiz){const f=((gstCfg.pedido&&gstCfg.pedido.forn)||{})[raiz]||{};return {dias:Array.isArray(f.dias)?f.dias.map(Number).filter(x=>x>=0&&x<=6):[],tel:String(f.tel||'')};}
+function gstTelWa(t){let d=String(t||'').replace(/\D/g,'').replace(/^0+/,'');if(!d)return '';if(d.length<=11)d='55'+d;return d;}
+function gstTelFmt(t){const d=String(t||'').replace(/\D/g,'');const m=d.match(/^(?:55)?(\d{2})(\d{4,5})(\d{4})$/);return m?`(${m[1]}) ${m[2]}-${m[3]}`:String(t||'');}
+// o pedido feito hoje chega na próxima entrega (d1) e precisa durar até a seguinte (d2)
+function gstEntregas(dias){
+  if(!dias.length)return null;
+  const out=[],h=new Date();h.setHours(12,0,0,0);
+  for(let k=1;k<=28&&out.length<2;k++){const x=new Date(h);x.setDate(h.getDate()+k);if(dias.includes(x.getDay()))out.push(x);}
+  return out.length===2?{d1:out[0],d2:out[1]}:null;
+}
+// dias de serviço que o estoque precisa cobrir: de hoje (até as 15h) à véspera de d2; sem dias de entrega, 7 dias
+function gstDiasACobrir(ent){
+  const uteis=demDiasServico(),out=[],d=new Date();
+  if(d.getHours()>=15)d.setDate(d.getDate()+1);
+  d.setHours(12,0,0,0);
+  let fim;if(ent)fim=ent.d2;else{fim=new Date();fim.setHours(12,0,0,0);fim.setDate(fim.getDate()+7);}
+  while(d<fim){if(uteis.includes(d.getDay()))out.push(new Date(d));d.setDate(d.getDate()+1);}
+  return out;
+}
+// contagem fechada nos últimos 7 dias vale mais que o número do Saipos
+function gstUltContagem(){
+  const h=(Array.isArray(historico)?historico:[]).find(e=>e&&e.tipo==='final'&&Array.isArray(e.itensFinal));
+  if(!h)return null;
+  const t=Date.parse(h.finishedAt||h.ts);if(!isFinite(t)||Date.now()-t>7*864e5)return null;
+  const m={};h.itensFinal.forEach(i=>{if(i&&i.t&&!i.f)m[String(i.cod)]=Number(i.total)||0;});
+  return {m,t};
+}
+function gstCusto(cod){
+  const u=gstUCusto&&gstUCusto.itens&&gstUCusto.itens[String(cod)];
+  if(u&&Number(u.custo)>0)return Number(u.custo);
+  return custoMedioDe(cod)||0;
+}
+function gstUcTxt(uc,n){
+  const s=String(uc||'un');
+  if(Math.abs(Number(n))===1||/^(kg|g|l|ml|un|und|cx|pç|pc|pct|emb\.?)$/i.test(s)||/s$|\.$/.test(s))return s;
+  return /ão$/.test(s)?s.slice(0,-2)+'ões':s+'s';
+}
+function gstQU(q,u){return gstQ(q)+' '+gstUcTxt(u,Math.round((Number(q)||0)*100)/100);}
+function gstPedMontar(){
+  // um padrão por insumo: o da compra mais recente; empate, o mais comprado
+  const porCod={};
+  gstPnf.forEach(p=>{
+    if(!p||p.cod==null||!p.raiz||!getProd(p.cod))return;
+    const a=porCod[p.cod],h=p.historico||{},ha=(a&&a.historico)||{};
+    const du=String(h.ultima||''),da=String(ha.ultima||'');
+    if(!a||du>da||(du===da&&(h.compras||0)>(ha.compras||0)))porCod[p.cod]=p;
+  });
+  const cont=gstUltContagem(),forn={};
+  Object.values(porCod).forEach(p=>{const r=String(p.raiz);(forn[r]=forn[r]||{raiz:r,nome:gstFornNome(p.fornecedor),cfg:gstFornCfg(r),ps:[]}).ps.push(p);});
+  const mins=(gstCfg.pedido&&gstCfg.pedido.min)||{};
+  return Object.values(forn).map(f=>{
+    f.ent=gstEntregas(f.cfg.dias);f.dias=gstDiasACobrir(f.ent);
+    f.itens=f.ps.map(p=>{
+      const cod=String(p.cod),prod=getProd(cod),un=gstUnTxt(prod.unidade);
+      const it={cod,nome:gstNome(prod.nome),un,temDem:!!demItem(cod)};
+      if(cont&&cont.m[cod]!=null){it.tem=cont.m[cod];it.fonte='contagem de '+new Date(cont.t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});}
+      else{const e=estoqueSaiposDe(cod);it.tem=e==null?null:Math.max(0,e);it.fonte=e==null?null:'Saipos';}
+      let soma=0;if(it.temDem)f.dias.forEach(d=>{soma+=demDoDia(cod,d).m;});
+      it.usaDia=it.temDem&&f.dias.length?soma/f.dias.length:0;
+      if(it.temDem&&!it.usaDia){ // sem dia de serviço na janela: média da semana de serviço
+        const ds=demDiasServico();let s=0;ds.forEach(w=>{const x=demItem(cod).dow&&demItem(cod).dow[w];s+=x&&x.t?Number(x.t[0])||0:0;});it.usaDia=ds.length?s/ds.length:0;}
+      const mc=Number(mins[cod]);
+      if(isFinite(mc)&&mc>=0&&mins[cod]!=null){it.min=mc;it.minSug=false;}
+      else{it.min=it.temDem?Math.ceil(it.usaDia*10-1e-9)/10:0;it.minSug=true;}
+      it.previsto=it.temDem?soma:it.min; // sem histórico de venda, o consumo até a entrega é estimado pelo mínimo
+      const falta=Math.max(0,it.previsto+it.min-(it.tem||0));
+      const porUn=Number(p.porUn)>0?Number(p.porUn):0,uc=String(p.unCompra||'').trim();
+      if(porUn&&uc&&dnorm(uc)!==dnorm(un)){it.uc=uc==='emb'?'emb.':uc;it.porUn=porUn;it.passo=1;}
+      else{it.uc=un;it.porUn=1;it.passo=ehContavel(prod.unidade)||!/^(kg|l)$/i.test(un)?1:0.5;}
+      it.sug=Math.ceil(falta/it.porUn/it.passo-1e-9)*it.passo;
+      it.custo=gstCusto(cod);
+      return it;
+    }).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+    f.ult=gstPedidos.find(x=>x.fornecedor&&String(x.fornecedor.raiz)===f.raiz)||null;
+    return f;
+  }).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+}
+function gstPedN(it){const a=gstPedAdj[it.cod];if(gstPedFora[it.cod])return 0;return a!=null?a:it.sug;}
+function gstPedContaTxt(it){
+  const p=[];
+  p.push(it.tem==null?'Estoque desconhecido':`Tem ${gstQU(it.tem,it.un)}`+(it.fonte&&it.fonte!=='Saipos'?` (${it.fonte})`:''));
+  p.push(it.temDem?`usa ${gstQU(Math.round(it.usaDia*10)/10,it.un)} por dia`:'sem histórico de venda');
+  p.push(it.min>0?`mínimo ${gstQU(it.min,it.un)}${it.minSug?' (sugerido)':''}`:'sem mínimo definido');
+  if(it.porUn!==1)p.push(`1 ${it.uc} = ${gstQU(it.porUn,it.un)}`);
+  return p.join(' · ');
+}
+function gstPedSel(f){return f.itens.map(it=>({it,n:gstPedN(it)})).filter(x=>x.n>0);}
+function gstPedTotal(sel){return sel.reduce((s,x)=>s+x.n*x.it.porUn*(x.it.custo||0),0);}
+function gstPedTexto(f,sel){
+  const hoje=new Date();
+  let t=`*Pedido GESTO* · ${hoje.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}\n${f.nome}\n\n`;
+  t+=sel.map(x=>`• ${gstQ(x.n)} ${gstUcTxt(x.it.uc,x.n)} · ${x.it.nome}`).join('\n');
+  if(f.ent)t+=`\n\nEntrega: ${GST_DOW[f.ent.d1.getDay()]}, ${gstDM(gstDataStr(f.ent.d1))}`;
+  t+=`\n\nObrigado!${currentUserNome?'\n'+currentUserNome:''}`;
+  return t;
+}
+function gstPedFornHTML(f){
+  const sel=gstPedSel(f),fora=f.itens.filter(it=>!(gstPedN(it)>0)),edit=!!gstPedEdit[f.raiz],tot=gstPedTotal(sel);
+  const tel=gstTelWa(f.cfg.tel);
+  const diasTxt=f.cfg.dias.length?'Entrega: '+f.cfg.dias.slice().sort().map(w=>DOW_CURTO[w]).join(' · '):'Dias de entrega não definidos';
+  let h=`<div class="gst-f" data-raiz="${esc(f.raiz)}"><div class="gst-f-h"><div style="flex:1;min-width:0"><div class="gst-f-n">${esc(f.nome)}</div>
+      <div class="gst-f-s">${esc(diasTxt)} · ${tel?'WhatsApp '+esc(gstTelFmt(f.cfg.tel)):'sem telefone'}</div></div>
+      <button class="gst-btn gst-mini" data-gst="fcfg:${esc(f.raiz)}"><i class="ti ti-settings"></i> Configurar</button></div>`;
+  const hojeEnviado=f.ult&&f.ult.dia===hojeStr()&&!gstPedReabrir[f.raiz];
+  if(hojeEnviado){
+    const hr=new Date(f.ult.ts).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    return h+`<div class="gst-f-ok"><div class="gst-st gst-bom" style="justify-content:flex-start"><i></i>Pedido de hoje feito</div>
+      <div class="gst-i-c">${(f.ult.itens||[]).length} ite${(f.ult.itens||[]).length===1?'m':'ns'} · ${gstBRL(f.ult.total)} · ${f.ult.canal==='whatsapp'?'enviado por WhatsApp':'copiado'} às ${hr}</div></div>
+      <div class="gst-f-b"><button class="gst-btn" data-gst="ver:${esc(f.ult.id)}">Ver pedido</button><button class="gst-btn" data-gst="reabrir:${esc(f.raiz)}">Fazer outro pedido</button></div></div>`;
+  }
+  h+=`<div class="gst-f-cob">${f.ent
+    ?`Pedindo hoje, chega ${GST_DOW[f.ent.d1.getDay()]} (${gstDM(gstDataStr(f.ent.d1))}) e precisa durar até a entrega seguinte, ${GST_DOW[f.ent.d2.getDay()]} (${gstDM(gstDataStr(f.ent.d2))}): ${f.dias.length} dia${f.dias.length===1?'':'s'} de serviço.`
+    :`Sem dias de entrega definidos, a conta cobre os próximos 7 dias (${f.dias.length} de serviço). Toque em "Configurar" para acertar.`}</div>`;
+  if(!sel.length)h+='<div class="gst-vazio">Nada a pedir agora: o estoque cobre até a entrega seguinte.</div>';
+  h+=sel.map(x=>{const it=x.it;
+    return `<div class="gst-i"><div class="gst-i-t"><div class="gst-i-n">${esc(it.nome)}</div>
+        <button class="gst-i-c gst-i-min" data-gst="min:${esc(it.cod)}">${esc(gstPedContaTxt(it))} <i class="ti ti-pencil"></i></button></div>
+      ${edit?`<div class="gst-stp"><button data-gst="menos:${esc(it.cod)}" aria-label="Diminuir"><i class="ti ti-minus"></i></button>
+          <span><b>${gstQ(x.n)}</b>${esc(gstUcTxt(it.uc,x.n))}</span><button data-gst="mais:${esc(it.cod)}" aria-label="Aumentar"><i class="ti ti-plus"></i></button></div>
+        <button class="gst-x" data-gst="tirar:${esc(it.cod)}" aria-label="Tirar do pedido"><i class="ti ti-x"></i><span>Tirar</span></button>`
+      :`<div class="gst-i-q"><b>${gstQ(x.n)}</b> ${esc(gstUcTxt(it.uc,x.n))}${x.n!==it.sug?'<small>ajustado</small>':''}</div>`}</div>`;}).join('');
+  if(fora.length){
+    h+=`<details class="gst-fora"${edit?' open':''}><summary>Fora deste pedido (${fora.length})</summary>${fora.map(it=>
+      `<div class="gst-i"><div class="gst-i-t"><div class="gst-i-n">${esc(it.nome)}</div>
+        <button class="gst-i-c gst-i-min" data-gst="min:${esc(it.cod)}">${esc(gstPedContaTxt(it))} <i class="ti ti-pencil"></i></button></div>
+        <button class="gst-btn gst-mini" data-gst="incluir:${esc(it.cod)}">Incluir</button></div>`).join('')}</details>`;
+  }
+  h+=`<div class="gst-f-tot"><span>Total estimado <small>pelo último custo</small></span><b>${gstBRL(tot)}</b></div>
+    <div class="gst-f-b">
+      <button class="gst-btn" data-gst="edit:${esc(f.raiz)}"><i class="ti ti-${edit?'check':'adjustments-horizontal'}"></i> ${edit?'Pronto':'Ajustar'}</button>
+      ${sel.length?(tel?`<a class="gst-btn gst-btn-p" data-gst="wa:${esc(f.raiz)}" target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${encodeURIComponent(gstPedTexto(f,sel))}"><i class="ti ti-brand-whatsapp"></i> Enviar por WhatsApp</a>`
+        :`<button class="gst-btn gst-btn-p" data-gst="copiar:${esc(f.raiz)}"><i class="ti ti-copy"></i> Copiar pedido</button>`):''}
+    </div>
+    ${sel.length&&tel?`<button class="gst-link" data-gst="copiar:${esc(f.raiz)}">Só copiar o texto</button>`:''}
+    ${f.ult?`<div class="gst-leg">Último pedido: ${new Date(f.ult.ts).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})} · ${(f.ult.itens||[]).length} itens · ${gstBRL(f.ult.total)}</div>`:''}
+  </div>`;
+  return h;
+}
+function renderGestaoPedido(){return '<div id="g-ped" class="gst"><div class="empty" style="padding:16px"><span>Montando o pedido sugerido…</span></div></div>';}
+async function wireGestaoPedido(c){
+  const el=c.querySelector('#g-ped');if(!el)return;
+  try{await gstCarregar();}catch(e){el.innerHTML=`<div class="wb"><div style="font-size:14px;color:#92400E">Não consegui montar o pedido: ${esc(e.message)}</div></div>`;return;}
+  if(el.isConnected)gstRenderPedido(el);
+}
+function gstRenderPedido(el){
+  el=el||document.getElementById('g-ped');if(!el)return;
+  const fs=gstPedMontar();
+  let h='';
+  if(!fs.length){
+    h=`<div class="empty"><i class="ti ti-truck-delivery" style="font-size:34px;opacity:.5"></i>
+      <span><b style="font-weight:500;color:var(--tx1)">Ainda não dá para sugerir pedido.</b><br>O app conhece os fornecedores pelas notas de compra lançadas no Saipos. Quando as notas forem lidas (Gestão › Receitas › Conferir compras), cada fornecedor aparece aqui com o que comprar.</span></div>`;
+  }else{
+    h=`<div class="tipb" style="font-size:13px">Quanto pedir = o que deve ser usado até a entrega seguinte + o mínimo − o que tem hoje. A conta de cada item está escrita embaixo do nome; toque nela para mudar o mínimo.</div>
+      <div class="gst-fs">${fs.map(gstPedFornHTML).join('')}</div>`;
+  }
+  h+=`<div class="sec" style="margin-top:6px">Últimos pedidos</div>`;
+  h+=gstPedidos.length?gstPedidos.slice(0,8).map(p=>{
+    const q=new Date(p.ts||0);
+    return `<div class="row" data-gst="ver:${esc(p.id)}"><i class="ti ti-${p.canal==='whatsapp'?'brand-whatsapp':'copy'}" style="font-size:22px;color:var(--acc);width:28px;text-align:center;flex-shrink:0"></i>
+      <div style="flex:1;min-width:0"><div style="font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc((p.fornecedor&&p.fornecedor.nome)||'Fornecedor')}</div>
+      <div style="font-size:13px;color:var(--tx2)">${q.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})} às ${q.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · ${(p.itens||[]).length} ite${(p.itens||[]).length===1?'m':'ns'} · ${gstBRL(p.total)}${p.userNome?' · '+esc(p.userNome):''}</div></div>
+      <i class="ti ti-chevron-right" style="color:var(--tx2)"></i></div>`;}).join('')
+    :'<div class="gst-vazio">Nenhum pedido feito por aqui ainda. Os pedidos enviados ou copiados ficam guardados nesta lista.</div>';
+  el.innerHTML=h;
+  const itDe=cod=>{for(const f of fs){const it=f.itens.find(x=>x.cod===cod);if(it)return it;}return null;};
+  gstClique(el,(a,arg,e)=>{
+    const f=fs.find(x=>x.raiz===arg);
+    if(a==='fcfg'){if(f)gstAbrirFornCfg(f);return;}
+    if(a==='min'){const it=itDe(arg);if(it)gstAbrirMin(it);return;}
+    if(a==='ver'){gstVerPedido(arg);return;}
+    if(a==='wa'||a==='copiar'){
+      if(!f)return;const sel=gstPedSel(f);
+      if(!sel.length){e.preventDefault();showToast('Nenhum item no pedido.');return;}
+      const txt=gstPedTexto(f,sel);
+      if(a==='copiar')gstCopiar(txt).then(ok=>showToast(ok?'Pedido copiado. É só colar na conversa com o fornecedor.':'Não consegui copiar. Abra o pedido na lista abaixo e copie o texto.'));
+      // no 'wa' o próprio <a target="_blank"> abre o WhatsApp; aqui só guardamos o pedido
+      gstPedGuardar(f,sel,txt,a==='wa'?'whatsapp':'copiar');
+      return;
+    }
+    if(a==='edit')gstPedEdit[arg]=!gstPedEdit[arg];
+    else if(a==='reabrir')gstPedReabrir[arg]=true;
+    else{
+      const it=itDe(arg);if(!it)return;
+      if(a==='mais'||a==='menos'){const n=Math.max(0,Math.round((gstPedN(it)+(a==='mais'?it.passo:-it.passo))*100)/100);gstPedAdj[it.cod]=n;if(!n)gstPedFora[it.cod]=true;}
+      else if(a==='tirar')gstPedFora[it.cod]=true;
+      else if(a==='incluir'){delete gstPedFora[it.cod];if(!(gstPedN(it)>0))gstPedAdj[it.cod]=it.sug>0?it.sug:it.passo;}
+      else return;
+    }
+    gstRenderPedido(el);
+  });
+}
+async function gstPedGuardar(f,sel,texto,canal){
+  const doc={tipo:'pedido',status:'na',ts:Date.now(),dia:hojeStr(),uid:currentUser?currentUser.uid:null,userNome:currentUserNome||'',
+    fornecedor:{raiz:f.raiz,nome:f.nome},canal,total:+gstPedTotal(sel).toFixed(2),texto,
+    itens:sel.map(x=>({cod:String(x.it.cod),nome:x.it.nome,qtd:x.n,un:x.it.uc,qtdBase:+(x.n*x.it.porUn).toFixed(3),unBase:x.it.un,custo:x.it.custo||null}))};
+  try{
+    const ref=await db.collection(DIARIO_COL).add(doc);
+    gstPedidos.unshift({id:ref.id,...doc});
+    sel.forEach(x=>{delete gstPedAdj[x.it.cod];});
+    delete gstPedReabrir[f.raiz];delete gstPedEdit[f.raiz];
+    if(canal==='whatsapp')showToast('Pedido guardado em "Últimos pedidos"');
+    gstRenderPedido();
+  }catch(e){showToast('O pedido não ficou guardado no app: '+e.message,{type:'err'});}
+}
+function gstVerPedido(id){
+  const p=gstPedidos.find(x=>x.id===id);if(!p)return;
+  const q=new Date(p.ts||0);
+  const txt=p.texto||(p.itens||[]).map(i=>`• ${gstQ(i.qtd)} ${i.un} · ${i.nome}`).join('\n');
+  const bg=abrirSheetDin((p.fornecedor&&p.fornecedor.nome)||'Pedido',
+    `<div class="gst-leg" style="margin:0 0 8px">${q.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})} às ${q.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · ${p.canal==='whatsapp'?'enviado por WhatsApp':'copiado'}${p.userNome?' por '+esc(p.userNome):''} · total estimado ${gstBRL(p.total)}</div>
+     <div class="gst-recado">${esc(txt).replace(/\*([^*\n]+)\*/g,'<b>$1</b>')}</div>`,
+    `<button class="bs" id="gst-p-cp"><i class="ti ti-copy"></i> Copiar de novo</button>`);
+  bg.querySelector('#gst-p-cp').addEventListener('click',async()=>{showToast(await gstCopiar(txt)?'Pedido copiado':'Não consegui copiar.');});
+}
+function gstAbrirFornCfg(f){
+  let dias=f.cfg.dias.slice();
+  const h=`<div class="gst-campo"><span>Dias em que este fornecedor entrega</span>
+      <div class="gst-dows">${[0,1,2,3,4,5,6].map(w=>`<button type="button" class="${dias.includes(w)?'on':''}" data-w="${w}">${DOW_CURTO[w]}</button>`).join('')}</div>
+      <small>O pedido é calculado para durar até a entrega seguinte.</small></div>
+    <label class="gst-campo"><span>WhatsApp do fornecedor</span>
+      <div class="gst-campo-l"><input class="fi" id="gst-f-tel" type="tel" inputmode="tel" placeholder="(51) 99999-0000" value="${esc(gstTelFmt(f.cfg.tel))}" autocomplete="off"/></div>
+      <small>Com DDD. Sem telefone, o botão vira "Copiar pedido".</small></label>
+    <div id="gst-f-st" class="gst-st-msg"></div>`;
+  const bg=abrirSheetDin(f.nome,h,'<button class="bp" id="gst-f-ok"><i class="ti ti-check"></i> Guardar</button>');
+  bg.querySelectorAll('.gst-dows button').forEach(b=>b.addEventListener('click',()=>{const w=+b.dataset.w;dias=dias.includes(w)?dias.filter(x=>x!==w):dias.concat(w);b.classList.toggle('on',dias.includes(w));}));
+  bg.querySelector('#gst-f-ok').addEventListener('click',async()=>{
+    const st=bg.querySelector('#gst-f-st'),tel=String(bg.querySelector('#gst-f-tel').value||'').replace(/\D/g,'');
+    if(tel&&(tel.length<10||tel.length>13)){st.textContent='Confira o telefone: precisa do DDD e do número (10 ou 11 dígitos).';return;}
+    const novo={dias:dias.slice().sort(),tel};
+    try{
+      await db.collection(RASCUNHO_COL).doc(DIARIO_CFG_DOC).set({pedido:{forn:{[f.raiz]:novo}}},{merge:true});
+      gstCfg.pedido=gstCfg.pedido||{};gstCfg.pedido.forn=gstCfg.pedido.forn||{};gstCfg.pedido.forn[f.raiz]=novo;
+      fecharSheetDin();showToast('Fornecedor guardado');gstRenderPedido();
+    }catch(e){st.textContent='Não consegui guardar: '+e.message;}
+  });
+}
+function gstAbrirMin(it){
+  const h=`<div class="gst-leg" style="margin:0 0 10px">${esc(gstPedContaTxt(it))}</div>
+    <label class="gst-campo"><span>Mínimo que precisa ter sempre (${esc(it.un)})</span>
+      <div class="gst-campo-l"><input class="fi" id="gst-min-v" type="text" inputmode="decimal" value="${it.minSug?'':esc(gstQ(it.min))}" placeholder="${it.minSug&&it.min?'sugerido: '+esc(gstQ(it.min)):'ex.: 2'}" autocomplete="off"/><em>${esc(it.un)}</em></div>
+      <small>É a reserva de segurança: o pedido sempre repõe até sobrar isto na véspera da entrega seguinte. Em branco, o app usa o gasto de um dia.</small></label>
+    <div id="gst-min-st" class="gst-st-msg"></div>`;
+  const bg=abrirSheetDin(it.nome,h,'<button class="bp" id="gst-min-ok"><i class="ti ti-check"></i> Guardar mínimo</button>');
+  bg.querySelector('#gst-min-ok').addEventListener('click',async()=>{
+    const st=bg.querySelector('#gst-min-st'),bruto=String(bg.querySelector('#gst-min-v').value||'').trim();
+    const v=bruto===''?null:parseNumBR(bruto);
+    if(v!==null&&(!isFinite(v)||v<0)){st.textContent='Digite um número (zero ou mais) ou deixe em branco.';return;}
+    try{
+      await db.collection(RASCUNHO_COL).doc(DIARIO_CFG_DOC).set({pedido:{min:{[it.cod]:v===null?firebase.firestore.FieldValue.delete():v}}},{merge:true});
+      gstCfg.pedido=gstCfg.pedido||{};gstCfg.pedido.min=gstCfg.pedido.min||{};
+      if(v===null)delete gstCfg.pedido.min[it.cod];else gstCfg.pedido.min[it.cod]=v;
+      delete gstPedAdj[it.cod];
+      fecharSheetDin();showToast('Mínimo guardado');gstRenderPedido();
+    }catch(e){st.textContent='Não consegui guardar: '+e.message;}
+  });
+}
+// barra de abas da Gestão: volta a mostrar a aba ativa (o re-render zerava a rolagem)
+// e liga a seta/sombra da direita enquanto houver aba escondida daquele lado
+function gstTabsRolagem(c){
+  const w=c.querySelector('.gst-tabs-w'),t=w&&w.querySelector('.gst-tabs');if(!t)return;
+  const on=t.querySelector('.ntab.on');
+  if(on)t.scrollLeft=Math.max(0,on.offsetLeft-(t.clientWidth-on.offsetWidth)/2);
+  const upd=()=>{w.classList.toggle('mais-d',t.scrollLeft+t.clientWidth<t.scrollWidth-4);w.classList.toggle('mais-e',t.scrollLeft>4);};
+  t.addEventListener('scroll',upd,{passive:true});upd();
+  const s=w.querySelector('.gst-tabs-seta');if(s)s.addEventListener('click',()=>{t.scrollBy({left:t.clientWidth*0.6,behavior:'smooth'});});
+}
 // .
 // .
 // .
