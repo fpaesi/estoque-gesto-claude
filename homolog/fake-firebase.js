@@ -222,9 +222,7 @@
     ms:function(deltaDias,hora,min){var d=new Date();d.setDate(d.getDate()+(deltaDias||0));if(hora!=null)d.setHours(hora,min||0,0,0);return d.getTime();},
     papel:function(){try{return localStorage.getItem(CHAVE_USER)||'gestor';}catch(e){return 'gestor';}},
     trocarPapel:function(k){try{localStorage.setItem(CHAVE_USER,k);}catch(e){}location.reload();},
-    reiniciar:function(){try{Object.keys(localStorage).forEach(function(k){localStorage.removeItem(k);});}catch(e){}
-      try{indexedDB.databases&&indexedDB.databases().then(function(l){l.forEach(function(d){indexedDB.deleteDatabase(d.name);});});}catch(e){}
-      location.reload();}};
+    reiniciar:function(){Promise.resolve(window.HML_LIMPAR?window.HML_LIMPAR():null).then(function(){location.reload();},function(){location.reload();});}};
   function chamavel(nome){return function(dados){
     return new Promise(function(ok){setTimeout(function(){
       var f=HML.funcoes[nome];

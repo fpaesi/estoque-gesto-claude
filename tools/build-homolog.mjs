@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Empacota a homologação numa pasta fechada (index.html + scripts + ícones),
-// para publicar onde não dá para buscar ../index.html nem o CDN de ícones.
+// para publicar onde não dá para buscar app/index.html nem o CDN de ícones.
 //
 // Uso:  node tools/build-homolog.mjs <pasta-de-saída> [pasta-com-tabler-icons/dist]
 // No GitHub Pages não precisa disto: basta abrir /homolog/.
@@ -15,9 +15,9 @@ const saida = process.argv[2];
 const icones = process.argv[3];
 if (!saida) { console.error('Informe a pasta de saída.'); process.exit(1); }
 mkdirSync(saida, { recursive: true });
-const html = transformar(readFileSync(join(raiz, 'index.html'), 'utf8'), { iconesLocais: !!icones });
+const html = transformar(readFileSync(join(raiz, 'homolog', 'app', 'index.html'), 'utf8'), { modo: 'exemplo', iconesLocais: !!icones });
 writeFileSync(join(saida, 'index.html'), html);
-for (const f of arquivos) if (f !== 'transformar.js') copyFileSync(join(raiz, 'homolog', f), join(saida, f));
+for (const f of arquivos('exemplo')) copyFileSync(join(raiz, 'homolog', f), join(saida, f));
 if (icones) {
   mkdirSync(join(saida, 'icones', 'fonts'), { recursive: true });
   copyFileSync(join(icones, 'tabler-icons.min.css'), join(saida, 'icones', 'tabler-icons.min.css'));
