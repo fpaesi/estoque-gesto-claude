@@ -632,6 +632,52 @@ body.tab-l .tsd-brand{display:flex;flex-direction:column;align-items:flex-start;
 /* v201: touch-action não é herdado e para em cada área com rolagem (.content, modais, listas) — por isso vale em TODOS os elementos */
 *,*::before,*::after{touch-action:manipulation}html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* ==HML-CSS:inicio== CSS novo do bloco "inicio" entra logo abaixo desta linha */
+/* Início por urgência: cartão com borda esquerda colorida + status em ponto e palavra + botão da ação */
+.ini-st{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;line-height:1.3}
+.ini-st .pt,.ini-sync .pt{width:8px;height:8px;border-radius:50%;background:currentColor;flex-shrink:0}
+.ini-st.verm{color:#B42F18}.ini-st.lar{color:#92400E}.ini-st.verde{color:#2F5A14}.ini-st.cin{color:var(--tx2)}
+.atv.ini-urg{border-left:4px solid var(--bd3);flex-wrap:wrap;cursor:pointer;padding:12px 14px 12px 12px;gap:10px 12px}
+.atv.ini-urg.verm{border-left-color:#B42F18}
+.atv.ini-urg.lar{border-left-color:#D97706}
+.atv.ini-urg.verde{border-left-color:#3B6D11!important;border-left-width:4px!important;background:var(--bg1)!important}
+.atv.ini-urg.lar.critica{box-shadow:none;padding-left:12px}
+.atv.ini-urg .ini-urg-tx{flex:1 1 150px;min-width:0}
+.atv.ini-urg .atv-nome{margin-top:2px}
+.atv.ini-urg .atv-sub{font-size:13px;display:block;line-height:1.4}
+.ini-urg-bt{flex:0 0 auto;min-height:44px;padding:0 16px;border:1px solid var(--acc);background:var(--acc);color:#fff;font-family:inherit;font-size:14.5px;font-weight:500;border-radius:0;cursor:pointer;white-space:nowrap}
+.ini-urg-bt.sec2{background:var(--bg1);color:var(--acc)}
+.sug-usar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:5px 0;cursor:pointer;border-bottom:.5px solid var(--bd3)}
+.sug-usar .n{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sug-usar .s{font-size:13px;color:#92400E}
+.sug-usar .a{font-size:13px;color:var(--acc);white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.ini-sync{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--tx2);margin-top:6px;background:none;border:0;padding:0;font-family:inherit;text-align:left}
+.ini-sync.ok{color:#2F5A14}.ini-sync.sav{color:var(--acc)}.ini-sync.off{color:#92400E}.ini-sync.err{color:#B42F18}
+.ini-sync.sav .pt{animation:iniPisca 1s ease-in-out infinite}
+@keyframes iniPisca{50%{opacity:.25}}
+button.ini-sync{min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin-top:0}
+.ini-gest{background:var(--bg1);border:.5px solid var(--bd3)}
+.ini-gest-row{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;cursor:pointer}
+.ini-gest-row+.ini-gest-row{border-top:.5px solid var(--bd3)}
+.ini-gest-row .nm{font-size:16px;color:var(--tx1)}
+.ini-gest-row .ini-st{font-weight:400;margin-top:2px}
+.ini-vazio{font-size:14px;color:var(--tx2);padding:10px 2px}
+/* Validades (Manuseio › Acompanhar): lote com ações */
+.etq-lote{background:var(--bg1);border:.5px solid var(--bd3);border-left:4px solid var(--bd3);padding:11px 14px 11px 12px}
+.etq-lote.vencido{border-left-color:#B42F18}.etq-lote.hoje{border-left-color:#D97706}.etq-lote.prox{border-left-color:#3B6D11}
+.etq-lote .lt{display:flex;align-items:flex-start;gap:10px}
+.etq-lote .ln{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.etq-lote .ls{font-size:13px;color:var(--tx2);margin-top:1px;line-height:1.4}
+.etq-lote .la{display:flex;gap:8px;margin-top:9px}
+.etq-lote .la button{flex:1;max-width:260px;min-height:44px;border-radius:0;font-family:inherit;font-size:14.5px;font-weight:500;cursor:pointer;border:1px solid var(--bd3);background:var(--bg1);color:var(--tx1);padding:0 10px}
+.etq-lote .la button.bx{border-color:#B42F18;color:#B42F18}
+.etq-bx-val{font-size:14.5px;margin-top:10px;padding:10px 12px;background:var(--bg2)}
+/* "A etiqueta saiu?" — pergunta leve, sem travar a tela */
+.etq-saiu{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:9000;width:min(400px,calc(100vw - 20px));background:#1C1B18;color:#fff;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.etq-saiu .q{font-size:15.5px;font-weight:500}.etq-saiu .d{font-size:13px;opacity:.8;margin-top:2px}
+.etq-saiu .b{display:flex;gap:8px;margin-top:10px}
+.etq-saiu .b button{flex:1;min-height:44px;border-radius:0;font-family:inherit;font-size:14.5px;font-weight:500;cursor:pointer;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff}
+.etq-saiu .b button.s{background:#fff;color:#1C1B18;border-color:#fff}
+@media print{.etq-saiu{display:none}}
 /* . */
 /* . */
 /* . */
@@ -5798,10 +5844,13 @@ function renderInicio(c){
   c.innerHTML='<div class="empty"><span>Carregando o seu dia…</span></div>';
   const wants=[ensureRotinasCfg(),carregarDiarioHoje()];
   if(isAdminRole())wants.push(carregarFila());
+  // validades: espera no máximo 1,2 s pelos lotes; o que faltar chega depois (iniCargaPreguicosa)
+  wants.push(Promise.race([iniCarregarLotes(),new Promise(r=>setTimeout(r,1200))]));
   Promise.all(wants).then(()=>{
     if(homeTabId!=='inicio')return;
     const el=document.getElementById('home-cnt');
     if(el)renderInicioBody(el);
+    iniCargaPreguicosa();
   });
 }
 function renderInicioBody(c){
@@ -5818,6 +5867,7 @@ function renderInicioBody(c){
       <div><div class="gesto-logo gl-dia">${GESTO_LOGO}</div>
         <div class="oi">${saudacao()}${nome?', '+esc(nome):''}</div>
         <div class="dt">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'})}${currentUserSetor&&!isAdminRole()?' · '+esc(currentUserSetor):''}${isAdminRole()&&currentUserSetoresG&&currentUserSetoresG.length?' · '+esc(currentUserSetoresG.join(' / ')):''}<span class="ver-tag">· ${APP_VERSION}</span></div>
+        ${iniSyncHTML()}
       </div>
       <button id="btn-conta" title="Minha conta" aria-label="Minha conta" style="width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.18);color:#fff;font-size:14.5px;font-weight:500;cursor:pointer;font-family:inherit;flex-shrink:0">${esc(initials)}</button>
     </div>
@@ -5839,6 +5889,8 @@ function renderInicioBody(c){
       <div class="atv-sub" style="color:#A14444">${esc(quais)} — última ${fmtAtraso(pior.horas)} (${new Date(pior.ts).toLocaleDateString('pt-BR')}). Deveria rodar sozinha todo dia às 5h.</div></div>
       <span class="atv-cta" style="color:#B91C1C">Atualizar →</span></div>`);
   }
+  // Agora, por urgência: vencidos / vencem hoje (vermelho) → rotinas atrasadas (laranja) → sugestão (verde)
+  autos.push(...iniUrgCardsHTML(sts));
   const meuLocal=currentUser?locais.find(l=>{
     const r=rascunhos[l.id];const cnt=counts[l.id]||{};
     const done=Object.values(cnt).filter(x=>x.touched).length;
@@ -5853,40 +5905,43 @@ function renderInicioBody(c){
       <div style="flex:1;min-width:0"><div class="atv-nome">Continuar contagem: ${locIco(meuLocal.icon)} ${esc(meuLocal.nome)}</div><div class="atv-sub">${done}/${total} itens contados</div></div>
       <span class="atv-cta">Continuar →</span></div>`);
   }
-  if(isAdminRole()&&filaPend.length){
-    autos.push(`<div class="atv" data-auto="fila">
-      <div class="atv-ico"><i class="ti ti-send" style="font-size:20px;color:#854F0B"></i></div>
-      <div style="flex:1;min-width:0"><div class="atv-nome">Fila de lançamento no Saipos</div><div class="atv-sub">${filaPend.length} registro${filaPend.length>1?'s':''} aguardando</div></div>
-      <span class="atv-cta">Abrir →</span></div>`);
-  }
+  // a fila do Saipos saiu daqui: fica no bloco fixo "Para o gestor decidir" (iniGestorHTML)
   // v137: sugestão de produção · v190: "Sugestão de hoje" (produção + manuseio)
   const sug=sugestoesHoje();
-  if(sug.length){
+  const usar=iniUsarPrimeiro(); // o que vence hoje vem antes de mandar produzir
+  if(sug.length||usar.length){
     const linhas=sug.slice(0,6).map((x,i)=>`<div class="sug-lin" data-sug="${i}" style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:5px 0;cursor:pointer">
         <div style="min-width:0"><div style="font-size:14.5px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.nome)}</div>
         <div style="font-size:12px">${sugSubHTML(x)}</div></div>
         <div style="font-size:12.5px;font-weight:400;white-space:nowrap">${sugAlvoHTML(x)} →</div></div>`).join('');
     const nP=sug.filter(x=>x.tipo==='produzir').length,nM=sug.length-nP;
-    const sub=[nP?`${nP} produzir`:null,nM?`${nM} manusear`:null].filter(Boolean).join(' · ');
-    autos.push(`<div class="atv" data-auto="produzir" style="border-color:#FCD34D;background:#FEF9E7;align-items:stretch;flex-direction:column;gap:6px">
+    const sub=[usar.length?`${usar.length} usar primeiro`:null,nP?`${nP} produzir`:null,nM?`${nM} manusear`:null].filter(Boolean).join(' · ');
+    const nSug=sug.length+usar.length;
+    autos.push(`<div class="atv ini-urg verde" data-auto="produzir" style="border-color:#FCD34D;background:#FEF9E7;align-items:stretch;flex-direction:column;flex-wrap:nowrap;gap:6px;cursor:default">
       <div style="display:flex;align-items:center;gap:10px">
         <div class="atv-ico" style="background:#fff"><i class="ti ti-chef-hat" style="font-size:20px;color:#854F0B"></i></div>
-        <div style="flex:1;min-width:0"><div class="atv-nome" style="color:#5B3A06">Sugestão de hoje · ${sug.length} ite${sug.length>1?'ns':'m'}</div>
-        <div class="atv-sub" style="color:#8A6520">${sub} · conforme o congelador</div></div></div>
-      <div style="border-top:.5px solid #FCD34D;padding-top:4px">${linhas}${sug.length>6?`<div style="font-size:12px;padding-top:3px">e mais ${sug.length-6}…</div>`:''}</div>
+        <div style="flex:1;min-width:0"><div class="atv-nome" style="color:#5B3A06">Sugestão de hoje · ${nSug} ite${nSug>1?'ns':'m'}</div>
+        <div class="atv-sub" style="color:#8A6520">${sub}${sug.length?' · conforme o congelador':''}</div></div></div>
+      <div style="border-top:.5px solid #FCD34D;padding-top:4px">${iniUsarPrimeiroHTML(usar)}${linhas}${sug.length>6?`<div style="font-size:12px;padding-top:3px">e mais ${sug.length-6}…</div>`:''}</div>
     </div>`);
   }
   if(autos.length)h+=`<div class="sec">Agora</div>`+autos.join('');
+  h+=iniGestorHTML(); // bloco fixo "Para o gestor decidir" (só gestor)
 
   // Atividades do dia (rotinas) — v98: agrupadas por categoria
-  h+=`<div class="sec">Atividades de hoje${rots.length?` · ${conc}/${rots.length}`:''}</div>`;
+  // As atrasadas já subiram para "Agora"; aqui ficam "Mais tarde" (no prazo) e "Feitas hoje".
   if(!rots.length){
-    h+=`<div class="empty"><i class="ti ti-calendar-check" style="font-size:33px;opacity:.3"></i><span>Nenhuma rotina para hoje</span>${isAdminRole()?`<span style="font-size:13px;line-height:1.5">Monte o checklist da operação em <strong>Gestão › Rotinas</strong>: abertura, produção, conferência, fechamento…</span><button class="empty-cta" id="btn-ir-rotinas">Criar rotinas →</button>`:''}</div>`;
+    h+=`<div class="sec">Atividades de hoje</div><div class="empty"><i class="ti ti-calendar-check" style="font-size:33px;opacity:.3"></i><span>Nenhuma rotina para hoje</span>${isAdminRole()?`<span style="font-size:13px;line-height:1.5">Monte o checklist da operação em <strong>Gestão › Rotinas</strong>: abertura, produção, conferência, fechamento…</span><button class="empty-cta" id="btn-ir-rotinas">Criar rotinas →</button>`:''}</div>`;
   } else {
     const stsOrd=sts.slice().sort((a,b)=>ordemCat(a.r.cat)-ordemCat(b.r.cat)||((a.r.hora||'99:99').localeCompare(b.r.hora||'99:99')));
-    const temCats=stsOrd.some(x=>x.r.cat);
+    const pendR=stsOrd.filter(x=>x.st.estado==='pendente'),feitasR=stsOrd.filter(x=>x.st.estado==='concluida');
+    if(!pendR.length&&!atra)h+=`<div class="sec">Mais tarde</div><div class="ini-vazio">Nada mais para hoje. Tudo feito.</div>`;
+    [['Mais tarde',pendR],['Feitas hoje',feitasR]].forEach(([tit,lst])=>{
+    if(!lst.length)return;
+    h+=`<div class="sec">${tit} · ${lst.length}</div>`;
+    const temCats=tit==='Mais tarde'&&lst.some(x=>x.r.cat);
     let lastCat='__init__';
-    stsOrd.forEach(({r,st})=>{
+    lst.forEach(({r,st})=>{
       if(temCats&&(r.cat||null)!==lastCat){
         lastCat=r.cat||null;
         const doCat=stsOrd.filter(x=>(x.r.cat||null)===lastCat);
@@ -5904,6 +5959,7 @@ function renderInicioBody(c){
         <div style="flex:1;min-width:0"><div class="atv-nome">${esc(r.nome)}</div>${subBits.length?`<div class="atv-sub">${subBits.join(' · ')}</div>`:''}</div>
         ${badge}
       </div>`;
+    });
     });
   }
 
@@ -5957,6 +6013,7 @@ function renderInicioBody(c){
   if(ir)ir.addEventListener('click',()=>{gestaoTabId='rotinas';homeTab('gestao');});
   const bc=c.querySelector('#btn-conta');
   if(bc)bc.addEventListener('click',abrirUserMenu);
+  iniWire(c); // cartões de validade, "Usar primeiro" e atalhos do gestor
 }
 // Toque numa atividade: vinculadas abrem o módulo; próprias abrem a execução
 function abrirAtividade(id){
@@ -6644,7 +6701,7 @@ function renderDiarioBody(c){
       ${n?`<span class="bdg" style="background:${t.bg};color:${t.cor}">${n} hoje</span>`:''}
       <i class="ti ti-chevron-right" style="color:var(--tx2)"></i></div>`;
   });
-  const regsHoje=diarioHoje.filter(r=>r.tipo!=='rotina'); // v91: execuções de rotina ficam na tela Início
+  const regsHoje=diarioHoje.filter(r=>r.tipo!=='rotina'&&r.tipo!=='etq_baixa'); // v91: execuções de rotina ficam na tela Início
   h+=`<div class="sec">Registros de hoje · ${regsHoje.length}</div>`;
   if(!regsHoje.length)h+='<div class="empty" style="padding:20px"><span>Nenhum registro hoje ainda.</span></div>';
   else h+=regsHoje.map(r=>regLinhaHTML(r)).join('');
@@ -6652,7 +6709,7 @@ function renderDiarioBody(c){
   if(diarioHistOpen){
     h+='<div id="diario-hist-wrap">';
     const grupos={};
-    diarioHist.filter(r=>r.dataDia!==hojeStr()&&r.tipo!=='rotina').forEach(r=>{(grupos[r.dataDia]=grupos[r.dataDia]||[]).push(r);});
+    diarioHist.filter(r=>r.dataDia!==hojeStr()&&r.tipo!=='rotina'&&r.tipo!=='etq_baixa').forEach(r=>{(grupos[r.dataDia]=grupos[r.dataDia]||[]).push(r);});
     const dias=Object.keys(grupos).sort().reverse();
     if(!dias.length)h+='<div class="empty" style="padding:16px"><span>Sem registros no período.</span></div>';
     dias.forEach(d=>{
@@ -6990,11 +7047,11 @@ async function etqImprimirIOS(labels){
   const file=new File([blob],'etiquetas-gesto.pdf',{type:'application/pdf'});
   if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
     try{await navigator.share({files:[file],title:'Etiquetas GESTO'});return true;}
-    catch(e){if(e&&e.name==='AbortError')return false;}
+    catch(e){if(e&&e.name==='AbortError')return 'cancelado';} // fechou a folha sem escolher nada
   }
   // fallback: abre o PDF numa aba — o usuário usa Compartilhar › Imprimir do Safari
   const url=URL.createObjectURL(blob);window.open(url,'_blank');setTimeout(()=>URL.revokeObjectURL(url),60000);
-  return true;
+  return 'aba'; // não dá para saber se imprimiu: etqAbrirPreview pergunta
 }
 function etqImprimir(labels){
   if(ETQ_IOS){etqImprimirIOS(labels);return true;}
@@ -7023,11 +7080,30 @@ function etqImprimir(labels){
 // v163: sem tela de pré-visualização — o Fabio pediu um toque a menos. Manda
 // direto para o diálogo de impressão do aparelho (que já mostra a página) e o
 // onOk grava o registro no diário em seguida.
+// Registro só DEPOIS de imprimir. Antes o onOk rodava na hora, e quem cancelava
+// a folha do iOS deixava no diário uma etiqueta que nunca existiu (e que depois
+// "vencia" na tela de validades).
+//  · iOS com folha de compartilhamento: navigator.share rejeita com AbortError
+//    quando a pessoa fecha a folha → não grava. Se ela escolher "Imprimir" e
+//    cancelar lá dentro, o iOS não avisa: nesse caso o registro fica.
+//  · window.print (computador/Android) e PDF em aba: não há como saber → pergunta
+//    "A etiqueta saiu?" numa faixa leve (etqPerguntarSaiu).
+// A chamada de impressão continua SÍNCRONA dentro do toque (v176/v177): nada de
+// await antes dela.
 async function etqAbrirPreview(labels,titulo,onOk){
-  etqImprimir(labels);
-  if(ETQ_IOS)showToast('Toque em "Imprimir" na folha que abriu e escolha a impressora',{type:'ok',duration:5000});
-  else showToast(labels.length+' etiqueta'+(labels.length!==1?'s':'')+' enviada'+(labels.length!==1?'s':'')+' para a impressora',{type:'ok'});
-  if(onOk){try{await onOk();}catch(e){showToast('Impresso, mas não consegui registrar: '+e.message,{type:'err'});}}
+  const n=labels.length;
+  if(ETQ_IOS){
+    const p=etqImprimirIOS(labels);
+    showToast('Toque em "Imprimir" na folha que abriu e escolha a impressora',{type:'ok',duration:5000});
+    const r=await p;
+    if(r===false)return; // PDF não ficou pronto: o aviso já apareceu
+    if(r==='cancelado'){showToast('Impressão cancelada. Nada foi registrado.',{duration:4500});return;}
+    if(r==='aba'){etqPerguntarSaiu(n,onOk);return;}
+    if(onOk){try{await onOk();}catch(e){showToast('Impresso, mas não consegui registrar: '+e.message,{type:'err'});}}
+    return;
+  }
+  if(!etqImprimir(labels))return; // não abriu a impressão (aviso já apareceu): nada a registrar
+  etqPerguntarSaiu(n,onOk);
 }
 async function etqRegistrar(regs){
   for(const r of regs)await salvarRegistroDiario({tipo:'etiqueta',status:'na',...r});
@@ -7094,46 +7170,16 @@ function etqSegHTML(){
   return `<div class="etq-seg" id="etq-modo" style="margin-bottom:8px"><div class="${etqModo==='registrar'?'on':''}" data-em="registrar"><i class="ti ti-printer" style="font-size:14.5px"></i> Registrar</div><div class="${etqModo==='acompanhar'?'on':''}" data-em="acompanhar"><i class="ti ti-table" style="font-size:14.5px"></i> Acompanhar</div></div>`;
 }
 function etqWireSeg(c){c.querySelectorAll('[data-em]').forEach(el=>el.addEventListener('click',()=>{etqModo=el.dataset.em;renderEtq();}));}
-// Tabela de acompanhamento: manuseios dos últimos 14 dias, ordenados pela validade
-// (o que vence primeiro no topo), com filtro por evento. Só leitura; a correção
-// continua pelo menu ⋯ do registro no Diário.
+// Acompanhamento: lotes em aberto dos últimos 14 dias, separados em Vencidos ·
+// Vencem hoje · Próximos dias, com filtro por evento. Lote vencido ganha "Dar
+// baixa" e "Já foi usado" (ver etqBaixar, no bloco "inicio" no fim do script).
 async function renderEtqAcomp(c){
   c.innerHTML=etqSegHTML()+'<div class="empty" style="padding:20px"><span>Carregando…</span></div>';
   etqWireSeg(c);
   if(diarioHistDias<14)diarioHistDias=14;
   await carregarDiarioHist(diarioHistDias);
   if(etqModo!=='acompanhar')return;
-  const vistos=new Set();
-  const regs=[...diarioHoje,...diarioHist].filter(r=>{
-    if(r.tipo!=='etiqueta'||r.status==='cancelado'||!r.item||!r.item.cod)return false;
-    if(vistos.has(r.id))return false;vistos.add(r.id);return true;
-  });
-  const evDe=r=>r.evento||(r.origem==='producao'||r.origem==='reimpressao'?'produzir':'abrir');
-  const evsPresentes=ETQ_EV_ORD.filter(e=>regs.some(r=>evDe(r)===e));
-  if(etqAcEv&&!evsPresentes.includes(etqAcEv))etqAcEv=null;
-  const lista=regs.filter(r=>!etqAcEv||evDe(r)===etqAcEv).sort((a,b)=>(a.validade||0)-(b.validade||0));
-  const agora=Date.now(),fimHoje=new Date();fimHoje.setHours(23,59,59,999);
-  const st=r=>!r.validade?['—','var(--bg2)','var(--tx2)']:r.validade<agora?['vencido','#FCEBEB','#A32D2D']:r.validade<=fimHoje.getTime()?['vence hoje','#FAEEDA','#854F0B']:['ok','#EAF3DE','#27500A'];
-  const nVenc=lista.filter(r=>r.validade&&r.validade<agora).length,nHoje=lista.filter(r=>r.validade&&r.validade>=agora&&r.validade<=fimHoje.getTime()).length,nEtq=lista.reduce((s,r)=>s+(Number(r.qtd)||0),0);
-  let h=etqSegHTML();
-  h+=`<div style="font-size:13px;color:var(--tx2);margin-bottom:6px">Últimos ${diarioHistDias} dias · ${lista.length} manuseio${lista.length!==1?'s':''} · ${nEtq} etiqueta${nEtq!==1?'s':''}${nVenc?` · <b style="color:#A32D2D">${nVenc} vencido${nVenc!==1?'s':''}</b>`:''}${nHoje?` · <b style="color:#854F0B">${nHoje} vence${nHoje!==1?'m':''} hoje</b>`:''}</div>`;
-  if(evsPresentes.length>1)h+=`<div class="chips" style="padding:0 0 6px"><span class="chip ${etqAcEv?'':'on'}" data-ae="">Todos</span>${evsPresentes.map(e=>`<span class="chip ${etqAcEv===e?'on':''}" data-ae="${e}"><i class="ti ${ETQ_EVENTOS[e].icon}" style="font-size:13px"></i>${esc(ETQ_EVENTOS[e].nome)}</span>`).join('')}</div>`;
-  if(!lista.length)h+='<div class="empty" style="padding:20px"><span>Nenhum manuseio registrado no período.</span></div>';
-  else h+=lista.map(r=>{
-    const [rot,bg,cor]=st(r);const e=evDe(r);
-    const q=r.abertura?new Date(r.abertura):(r.ts?new Date(r.ts):null);
-    return `<div class="row" style="align-items:flex-start">
-      <div style="width:34px;height:34px;border-radius:0;background:#EDE9FE;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ${ETQ_EVENTOS[e].icon}" style="font-size:18.5px;color:#5B21B6"></i></div>
-      <div style="flex:1;min-width:0"><div style="font-size:15.5px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.item.nome)}</div>
-      <div style="font-size:12.5px;color:var(--tx2);margin-top:1px">${esc(ETQ_EVENTOS[e].nome)}${r.cons&&ETQ_CONS[r.cons]?' · '+ETQ_CONS[r.cons].nome:''} · ${r.qtd||0} etiq.${q?' · '+etqFmtDH(q):''}${r.userNome?' · '+esc(r.userNome):''}</div>
-      <div style="font-size:12.5px;color:var(--tx2)">Validade: <b style="color:${cor}">${r.validade?etqFmtDH(new Date(r.validade)):'—'}</b></div></div>
-      <span class="bdg" style="background:${bg};color:${cor};white-space:nowrap">${rot}</span></div>`;
-  }).join('');
-  h+=`<button class="bg_" id="etq-ac-mais" style="width:100%;margin-top:6px">Carregar mais dias</button>`;
-  c.innerHTML=h;
-  etqWireSeg(c);
-  c.querySelectorAll('[data-ae]').forEach(el=>el.addEventListener('click',()=>{etqAcEv=el.dataset.ae||null;renderEtqAcomp(c);}));
-  const bm=c.querySelector('#etq-ac-mais');if(bm)bm.addEventListener('click',()=>{diarioHistDias+=14;renderEtqAcomp(c);});
+  etqAcompDesenhar(c); // seções Vencidos · Vencem hoje · Próximos dias, com ações (bloco "inicio")
 }
 function etqItensDisponiveis(){return CATALOGO.filter(x=>x.grupo&&etqGrupoAtivo(x.grupo)&&!etqPrazos(x.cod).bloq);}
 function renderEtq(){
@@ -11941,6 +11987,348 @@ function tabEtqMarcar(){
   document.body.classList.toggle('etq-pane',!!(isTabL()&&tabEtqSel));
 }
 // ==HML-JS:inicio== funções novas do bloco "inicio" entram logo abaixo desta linha
+// ══ BLOCO "inicio": Início por urgência · selo de sync · validades com ação ══
+// ── Selo de sincronização no cabeçalho do Início ─────────────────────────────
+// Lê o mesmo syncState da barra de baixo (getSyncHTML). A barra só aparece
+// quando a tela tem botão; aqui o selo fica sempre à vista.
+function iniSyncInfo(){
+  if(!navigator.onLine)return {cls:'off',txt:'Sem internet · salvo no aparelho'};
+  if(syncState==='syncing')return {cls:'sav',txt:'Salvando…'};
+  if(syncState==='error')return {cls:'err',txt:'Erro ao salvar · tentar de novo',retry:true};
+  if(syncState==='synced')return {cls:'ok',txt:'Tudo salvo'};
+  return {cls:'loc',txt:'Salvo no aparelho'};
+}
+function iniSyncHTML(){
+  const s=iniSyncInfo();
+  return s.retry
+    ?`<button type="button" class="ini-sync ${s.cls}" id="ini-sync"><span class="pt"></span>${s.txt}</button>`
+    :`<div class="ini-sync ${s.cls}" id="ini-sync" role="status"><span class="pt"></span>${s.txt}</div>`;
+}
+function iniSyncAtualizar(){const el=document.getElementById('ini-sync');if(el)el.outerHTML=iniSyncHTML();}
+// setSyncState é chamado em vários pontos do app: embrulha em vez de editar cada um.
+(function(){const orig=setSyncState;setSyncState=function(s){orig(s);try{iniSyncAtualizar();}catch(e){}};})();
+document.addEventListener('click',async e=>{
+  if(!e.target.closest('button.ini-sync'))return;
+  setSyncState('syncing');
+  try{await salvarNuvem();if(syncState!=='synced')setSyncState('error');}
+  catch(err){setSyncState('error');}
+});
+
+// ── Lotes com validade (etiquetas do diário) ─────────────────────────────────
+// Um lote = um registro tipo:'etiqueta' com validade. Como só gestor ATUALIZA o
+// diário (firestore.rules), encerrar um lote é um documento NOVO:
+//   · "Já foi usado" → { tipo:'etq_baixa', status:'na', etqId, motivo:'usado' }
+//   · "Dar baixa"    → { tipo:'desperdicio', motivo:'Vencido', etqId, qtd } — é
+//     um desperdício de verdade: entra na fila do Saipos como qualquer outro.
+// A lista de lotes ignora toda etiqueta que tenha um desses apontando para ela.
+// Se o gestor cancelar o desperdício no Diário, o lote volta a aparecer.
+const ETQ_BAIXA_TIPO='etq_baixa';
+const INI_LOTES_DIAS=14; // mesma janela inicial do Acompanhar
+let iniLotes={em:0,regs:[],carregando:null};
+let etqBaixasLocais=[];          // baixas gravadas nesta sessão (valem antes de recarregar o diário)
+const etqBaixaPend=new Map();    // etqId → [docs] esperando o "Desfazer" do toast expirar
+async function iniCarregarLotes(force){
+  if(!firebaseReady||!currentUser)return;
+  if(!force&&iniLotes.em&&Date.now()-iniLotes.em<300000)return;
+  if(iniLotes.carregando)return iniLotes.carregando;
+  iniLotes.carregando=(async()=>{
+    try{
+      const snap=await db.collection(DIARIO_COL).where('dataDia','>=',diaStrOffset(INI_LOTES_DIAS)).get();
+      iniLotes.regs=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.tipo==='etiqueta'||r.tipo===ETQ_BAIXA_TIPO||r.etqId);
+      iniLotes.em=Date.now();
+    }catch(e){console.warn('lotes:',e);}
+    finally{iniLotes.carregando=null;}
+  })();
+  return iniLotes.carregando;
+}
+function etqRegsConhecidos(){
+  const vistos=new Set(),out=[];
+  [diarioHoje,diarioHist,iniLotes.regs,etqBaixasLocais].forEach(l=>(l||[]).forEach(r=>{
+    if(r.id){if(vistos.has(r.id))return;vistos.add(r.id);}
+    out.push(r);
+  }));
+  return out;
+}
+function etqLotes(){
+  const regs=etqRegsConhecidos(),fora=new Set();
+  regs.forEach(r=>{if(r.etqId&&r.status!=='cancelado'&&(r.tipo===ETQ_BAIXA_TIPO||r.tipo==='desperdicio'))fora.add(r.etqId);});
+  etqBaixaPend.forEach((v,k)=>fora.add(k));
+  return regs.filter(r=>r.tipo==='etiqueta'&&r.status!=='cancelado'&&r.id&&r.item&&r.item.cod&&!fora.has(r.id));
+}
+function etqLoteEstado(r,agora){
+  if(!r.validade)return 'prox';
+  if(r.validade<agora)return 'vencido';
+  const fim=new Date(agora);fim.setHours(23,59,59,999);
+  return r.validade<=fim.getTime()?'hoje':'prox';
+}
+function etqLotesResumo(){
+  const agora=Date.now(),o={vencido:[],hoje:[],prox:[]};
+  etqLotes().forEach(r=>o[etqLoteEstado(r,agora)].push(r));
+  Object.keys(o).forEach(k=>o[k].sort((a,b)=>(a.validade||0)-(b.validade||0)));
+  return o;
+}
+function etqEvDe(r){return r.evento||(r.origem==='producao'||r.origem==='reimpressao'?'produzir':'abrir');}
+// Quanto havia no lote: nº de etiquetas × porção cadastrada (a pessoa confere antes de dar baixa).
+function etqLoteQtdEst(r){
+  const n=Number(r.qtd)||1;
+  try{const p=etqPorcao(r.item.cod);return +(n*(p&&p.q?p.q:1)).toFixed(3);}catch(e){return n;}
+}
+function etqLoteValor(r,qtd){
+  if(!isAdminRole())return null;
+  const c=custoMedioDe(r.item.cod);
+  return c?c*(qtd!=null?qtd:etqLoteQtdEst(r)):null;
+}
+function etqHoraCurta(ms){return new Date(ms).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
+function etqNomesResumo(lista,max){
+  const u=[...new Set(lista.map(r=>r.item.nome))];
+  return u.slice(0,max||3).join(', ')+(u.length>(max||3)?' e mais '+(u.length-(max||3)):'');
+}
+
+// ── Baixa de lote, com Desfazer ──────────────────────────────────────────────
+// Ninguém apaga do diário, então o registro só é gravado quando o toast some
+// (ou quando o app vai para o fundo). Até lá o lote já sai da lista.
+function etqRefrescarTelas(){
+  const se=document.getElementById('s-etq');
+  if(se&&se.classList.contains('on')&&etqModo==='acompanhar'){const c=document.getElementById('etq-cnt');if(c)etqAcompDesenhar(c);}
+  const sh=document.getElementById('s-home');
+  if(sh&&sh.classList.contains('on')&&homeTabId==='inicio'){const el=document.getElementById('home-cnt');if(el&&el.querySelector('.dia-head'))renderInicioBody(el);}
+}
+function etqBaixaGravar(id){
+  const docs=etqBaixaPend.get(id);if(!docs)return;
+  etqBaixaPend.delete(id);
+  docs.forEach(d=>{
+    const local={...d,_local:true};
+    etqBaixasLocais.push(local); // vale na hora, mesmo sem internet (o Firestore manda depois)
+    salvarRegistroDiario(d).then(nid=>{local.id=nid;}).catch(e=>{
+      etqBaixasLocais=etqBaixasLocais.filter(x=>x!==local);
+      showToast('Não consegui salvar a baixa: '+e.message,{type:'err'});
+      etqRefrescarTelas();
+    });
+  });
+}
+function etqBaixaGravarTudo(){
+  if(!etqBaixaPend.size)return;
+  // tira o toast junto: um "Desfazer" que sobrasse na tela já não desfaria nada
+  document.querySelectorAll('#toast-wrap .toast').forEach(t=>{if(t._onGone)t._onGone();t.remove();});
+  [...etqBaixaPend.keys()].forEach(etqBaixaGravar);
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')etqBaixaGravarTudo();});
+window.addEventListener('pagehide',etqBaixaGravarTudo);
+function etqBaixar(r,modo,qtd){
+  const item={cod:r.item.cod,nome:r.item.nome,unidade:r.item.unidade||null,grupo:r.item.grupo||null};
+  let doc,msg;
+  if(modo==='descarte'){
+    doc={tipo:'desperdicio',item,qtd,motivo:'Vencido',destino:null,fotoURL:null,etqId:r.id,
+      obs:'Lote vencido em '+etqFmtD(new Date(r.validade))+' · baixa pela tela de validades'};
+    const v=etqLoteValor(r,qtd);
+    msg='Baixa registrada: '+r.item.nome+(v?' · '+brlNum(v)+' de perda':'');
+  }else{
+    doc={tipo:ETQ_BAIXA_TIPO,status:'na',etqId:r.id,motivo:'usado',item,validade:r.validade||null};
+    msg='Lote encerrado: '+r.item.nome;
+  }
+  etqBaixaPend.set(r.id,[doc]);
+  etqRefrescarTelas();
+  showToast(msg,{type:'ok',duration:6000,
+    undo:()=>{etqBaixaPend.delete(r.id);etqRefrescarTelas();},
+    onExpire:()=>etqBaixaGravar(r.id)});
+}
+function etqAbrirBaixa(id){
+  const r=etqLotes().find(x=>x.id===id);if(!r)return;
+  const un=unidSigla(r.item.unidade)||'';
+  const est=etqLoteQtdEst(r),custo=isAdminRole()?custoMedioDe(r.item.cod):null;
+  const bg=abrirSheetDin('Dar baixa · vencido',`
+    <div style="font-size:17px;font-weight:500">${esc(r.item.nome)}</div>
+    <div style="font-size:14px;color:var(--tx2);margin-top:2px">Venceu ${esc(etqFmtDH(new Date(r.validade)))} · ${Number(r.qtd)||1} etiqueta${(Number(r.qtd)||1)>1?'s':''}</div>
+    <label style="display:block;font-size:14px;color:var(--tx2);margin:14px 0 4px" for="etq-bx-q">Quanto vai para o lixo${un?' ('+esc(un.toLowerCase())+')':''}</label>
+    <input class="fi" id="etq-bx-q" inputmode="decimal" autocomplete="off" style="width:100%;font-size:18px;min-height:48px" value="${esc(fmtNum(est))}"/>
+    <div style="font-size:13px;color:var(--tx2);margin-top:4px">Sugerido pelo nº de etiquetas. Ajuste para o que sobrou de verdade.</div>
+    ${custo?`<div class="etq-bx-val">Valor da perda: <b id="etq-bx-v"></b></div>`:''}
+    <div style="font-size:14px;color:var(--tx2);margin-top:10px">Fica no Diário como desperdício · motivo <b style="color:var(--tx1)">Vencido</b>.</div>
+    <div id="etq-bx-st" style="font-size:14px;color:#B42F18;min-height:18px;margin-top:6px"></div>`,
+    `<button class="bp" id="etq-bx-ok" style="background:#B42F18"><i class="ti ti-trash"></i> Dar baixa</button>`);
+  const q=bg.querySelector('#etq-bx-q'),v=bg.querySelector('#etq-bx-v');
+  const pinta=()=>{if(!v)return;const n=parseNumBR(q.value);v.textContent=(isFinite(n)&&n>0)?brlNum(n*custo):'—';};
+  q.addEventListener('input',pinta);pinta();
+  bg.querySelector('#etq-bx-ok').addEventListener('click',()=>{
+    const n=parseNumBR(q.value);
+    if(!isFinite(n)||n<=0){bg.querySelector('#etq-bx-st').textContent='Informe a quantidade.';return;}
+    fecharSheetDin();
+    etqBaixar(r,'descarte',n);
+  });
+}
+
+// ── Manuseio › Acompanhar: Vencidos · Vencem hoje · Próximos dias ────────────
+function etqLoteHTML(r,estado){
+  const e=etqEvDe(r),ev=ETQ_EVENTOS[e]||ETQ_EVENTOS.abrir;
+  const q=r.abertura?new Date(r.abertura):(r.ts?new Date(r.ts):null);
+  const val=r.validade?new Date(r.validade):null;
+  const st=estado==='vencido'?['verm','Vencido']:estado==='hoje'?['lar','Vence hoje']:['verde','No prazo'];
+  const quando=!val?'sem validade':estado==='vencido'?'desde '+etqFmtDH(val):estado==='hoje'?'às '+etqHoraCurta(r.validade):'até '+etqFmtCurto(val)+' às '+etqHoraCurta(r.validade);
+  const valor=estado==='vencido'?etqLoteValor(r):null;
+  const acoes=estado==='vencido'
+    ?`<div class="la"><button type="button" class="bx" data-lb="descarte" data-lid="${esc(r.id)}">Dar baixa</button><button type="button" data-lb="usado" data-lid="${esc(r.id)}">Já foi usado</button></div>`
+    :estado==='hoje'?`<div class="la"><button type="button" data-lb="usado" data-lid="${esc(r.id)}">Já foi usado</button></div>`:'';
+  return `<div class="etq-lote ${estado}">
+    <div class="lt"><i class="ti ${ev.icon}" style="font-size:20px;color:var(--tx2);width:24px;text-align:center;flex-shrink:0;margin-top:1px"></i>
+      <div style="flex:1;min-width:0"><div class="ln">${esc(r.item.nome)}</div>
+        <div class="ini-st ${st[0]}"><span class="pt"></span>${st[1]} · ${esc(quando)}</div>
+        <div class="ls">${esc(ev.nome)}${r.cons&&ETQ_CONS[r.cons]?' · '+ETQ_CONS[r.cons].nome:''} · ${r.qtd||0} etiq.${q?' · '+etqFmtDH(q):''}${r.userNome?' · '+esc(r.userNome):''}${valor?' · <b style="color:var(--tx1)">≈ '+brlNum(valor)+'</b>':''}</div>
+      </div></div>${acoes}</div>`;
+}
+function etqAcompDesenhar(c){
+  const todos=etqLotes();
+  const evsPresentes=ETQ_EV_ORD.filter(e=>todos.some(r=>etqEvDe(r)===e));
+  if(etqAcEv&&!evsPresentes.includes(etqAcEv))etqAcEv=null;
+  const agora=Date.now(),g={vencido:[],hoje:[],prox:[]};
+  todos.filter(r=>!etqAcEv||etqEvDe(r)===etqAcEv).forEach(r=>g[etqLoteEstado(r,agora)].push(r));
+  Object.keys(g).forEach(k=>g[k].sort((a,b)=>(a.validade||0)-(b.validade||0)));
+  const n=g.vencido.length+g.hoje.length+g.prox.length;
+  let h=etqSegHTML();
+  h+=`<div style="font-size:13px;color:var(--tx2);margin-bottom:6px">Últimos ${diarioHistDias} dias · ${n} lote${n!==1?'s':''} em aberto. Lote usado ou com baixa sai desta lista.</div>`;
+  if(evsPresentes.length>1)h+=`<div class="chips" style="padding:0 0 6px"><span class="chip ${etqAcEv?'':'on'}" data-ae="">Todos</span>${evsPresentes.map(e=>`<span class="chip ${etqAcEv===e?'on':''}" data-ae="${e}"><i class="ti ${ETQ_EVENTOS[e].icon}" style="font-size:13px"></i>${esc(ETQ_EVENTOS[e].nome)}</span>`).join('')}</div>`;
+  if(!n)h+='<div class="empty" style="padding:20px"><span>Nenhum lote em aberto no período.</span></div>';
+  const sec=(tit,lista,estado)=>{
+    if(!lista.length)return '';
+    let extra='';
+    if(estado==='vencido'&&isAdminRole()){const tot=lista.reduce((s,r)=>s+(etqLoteValor(r)||0),0);if(tot>0)extra=`<span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--tx2)">≈ ${brlNum(tot)} parados</span>`;}
+    return `<div class="sec" style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span>${tit} · ${lista.length}</span>${extra}</div>`+lista.map(r=>etqLoteHTML(r,estado)).join('');
+  };
+  h+=sec('Vencidos',g.vencido,'vencido')+sec('Vencem hoje · usar primeiro',g.hoje,'hoje')+sec('Próximos dias',g.prox,'prox');
+  h+=`<button class="bg_" id="etq-ac-mais" style="width:100%;margin-top:6px">Carregar mais dias</button>`;
+  c.innerHTML=h;
+  etqWireSeg(c);
+  c.querySelectorAll('[data-ae]').forEach(el=>el.addEventListener('click',()=>{etqAcEv=el.dataset.ae||null;etqAcompDesenhar(c);}));
+  c.querySelectorAll('[data-lb]').forEach(el=>el.addEventListener('click',()=>{
+    if(el.dataset.lb==='descarte'){etqAbrirBaixa(el.dataset.lid);return;}
+    const r=etqLotes().find(x=>x.id===el.dataset.lid);if(r)etqBaixar(r,'usado');
+  }));
+  const bm=c.querySelector('#etq-ac-mais');if(bm)bm.addEventListener('click',()=>{diarioHistDias+=14;renderEtqAcomp(c);});
+}
+function abrirValidades(){abrirEtq();etqModo='acompanhar';renderEtq();try{window.scrollTo(0,0);}catch(e){}}
+
+// ── "A etiqueta saiu?" ───────────────────────────────────────────────────────
+// Fora da folha de compartilhamento do iOS não dá para saber se a impressão foi
+// cancelada (window.print não avisa). Então o registro espera uma resposta de
+// um toque, numa faixa que não trava a tela. Se a pessoa imprimir outra coisa
+// sem responder, a anterior conta como impressa.
+let etqSaiuPend=null;
+function etqPerguntarSaiu(n,onOk){
+  if(!onOk)return;
+  if(etqSaiuPend)etqSaiuResponder(true);
+  etqSaiuPend={n,onOk};
+  const el=document.createElement('div');
+  el.className='etq-saiu';el.id='etq-saiu';el.setAttribute('role','alertdialog');
+  el.innerHTML=`<div class="q">${n>1?'As '+n+' etiquetas saíram?':'A etiqueta saiu?'}</div>
+    <div class="d">Só entra no controle de validade o que foi impresso.</div>
+    <div class="b"><button type="button" data-saiu="0">Não saiu</button><button type="button" class="s" data-saiu="1">Saiu</button></div>`;
+  document.body.appendChild(el);
+  el.querySelectorAll('[data-saiu]').forEach(b=>b.addEventListener('click',()=>etqSaiuResponder(b.dataset.saiu==='1')));
+}
+async function etqSaiuResponder(saiu){
+  const p=etqSaiuPend;etqSaiuPend=null;
+  const el=document.getElementById('etq-saiu');if(el)el.remove();
+  if(!p)return;
+  if(!saiu){showToast('Nada foi registrado. É só imprimir de novo.');return;}
+  try{await p.onOk();showToast(p.n+' etiqueta'+(p.n!==1?'s':'')+' no controle de validade',{type:'ok'});}
+  catch(e){showToast('Impresso, mas não consegui registrar: '+e.message,{type:'err'});}
+}
+
+// ── Início: cartões de "Agora" por urgência ──────────────────────────────────
+function iniUrgCardsHTML(sts){
+  const out=[],l=etqLotesResumo();
+  const cardVal=(lista,rot,tit)=>`<div class="atv ini-urg verm" data-ini="validades">
+      <div class="ini-urg-tx"><div class="ini-st verm"><span class="pt"></span>${rot}</div>
+        <div class="atv-nome">${tit}</div><div class="atv-sub">${esc(etqNomesResumo(lista,3))}</div></div>
+      <button type="button" class="ini-urg-bt">Ver e dar baixa</button></div>`;
+  const nv=l.vencido.length,nh=l.hoje.length;
+  if(nv)out.push(cardVal(l.vencido,'Vencido',nv===1?'1 item vencido':nv+' itens vencidos'));
+  if(nh)out.push(cardVal(l.hoje,'Vence hoje',nh===1?'1 item vence hoje':nh+' itens vencem hoje'));
+  sts.filter(x=>x.st.estado==='atrasada')
+    .sort((a,b)=>(b.r.critico?1:0)-(a.r.critico?1:0)||(a.r.hora||'').localeCompare(b.r.hora||''))
+    .forEach(({r})=>{
+      const itens=r.itens||[];
+      const feitos=(typeof rotinaAtual!=='undefined'&&rotinaAtual&&rotinaAtual.id===r.id)?itens.filter(it=>rotChk[it.id]).length:0;
+      const bits=['Era até '+esc(r.hora||''),itens.length?feitos+' de '+itens.length+' ite'+(itens.length>1?'ns':'m'):null,r.setor&&r.setor!=='Todos'?esc(r.setor):null,r.exigeFoto?'pede foto':null].filter(Boolean);
+      out.push(`<div class="atv ini-urg lar${r.critico?' critica':''}" data-rot="${r.id}">
+        <div class="ini-urg-tx"><div class="ini-st lar"><span class="pt"></span>Atrasada${r.critico?' · não pode faltar':''}</div>
+          <div class="atv-nome">${esc(r.nome)}</div><div class="atv-sub">${bits.join(' · ')}</div></div>
+        <button type="button" class="ini-urg-bt">Fazer agora</button></div>`);
+    });
+  return out;
+}
+// "Usar primeiro": o que vence hoje aparece na Sugestão de hoje antes de mandar produzir.
+function iniUsarPrimeiro(){
+  const porCod=new Map();
+  etqLotesResumo().hoje.forEach(r=>{const k=String(r.item.cod);if(!porCod.has(k))porCod.set(k,r);});
+  return [...porCod.values()];
+}
+function iniUsarPrimeiroHTML(lista){
+  return lista.slice(0,4).map(r=>`<div class="sug-usar" data-ini="validades">
+      <div style="min-width:0"><div class="n">Usar primeiro: ${esc(r.item.nome)}</div>
+      <div class="s">vence hoje às ${etqHoraCurta(r.validade)}</div></div><div class="a">Ver →</div></div>`).join('')
+    +(lista.length>4?`<div class="sug-usar" data-ini="validades"><div class="n" style="color:var(--tx2)">e mais ${lista.length-4} para usar hoje</div><div class="a">Ver →</div></div>`:'');
+}
+// ── Início: bloco fixo do gestor ─────────────────────────────────────────────
+// Custos a conferir vêm de 2 documentos + 1 coleção pequena (os mesmos de
+// Gestão › Receitas › Conferir compras). Carrega depois que a tela já apareceu.
+let iniGestor={em:0,ok:false,carregando:null};
+async function iniCarregarGestor(){
+  if(!isAdminRole()||!firebaseReady||!currentUser)return;
+  if(iniGestor.em&&Date.now()-iniGestor.em<300000)return;
+  if(iniGestor.carregando)return iniGestor.carregando;
+  iniGestor.carregando=(async()=>{
+    try{
+      const [u,a,cf]=await Promise.all([
+        db.collection('gestao').doc('ultimo_custo').get().catch(()=>null),
+        db.collection('gestao').doc('padroes_alertas').get().catch(()=>null),
+        db.collection(CONF_COL).get().catch(()=>null)]);
+      if(u)RC_UCUSTO=u.exists?u.data():null;
+      if(a)RC_PALERTAS=a.exists?a.data():null;
+      if(cf){RC_CONF={};cf.forEach(d=>{RC_CONF[d.id]=d.data();});}
+      iniGestor.ok=!!(u||a);iniGestor.em=Date.now();
+    }catch(e){console.warn('início gestor:',e);}
+    finally{iniGestor.carregando=null;}
+  })();
+  return iniGestor.carregando;
+}
+function iniCustosN(){
+  if(!iniGestor.ok&&!rcComprasCarregadoEm)return null;
+  try{return rcCustosAConferir().length;}catch(e){return null;}
+}
+function iniGestorHTML(){
+  if(!isAdminRole())return '';
+  const nc=iniCustosN(),nf=filaPend.length;
+  const stC=nc==null?['cin','Conferindo…']:nc?['lar',nc+' a conferir']:['verde','Nada a conferir'];
+  const stF=nf?['lar',nf+' aguardando']:['verde','Nada pendente'];
+  return `<div class="sec">Para o gestor decidir</div><div class="ini-gest">
+    <div class="ini-gest-row" data-ini="custos" role="button" tabindex="0">
+      <div style="flex:1;min-width:0"><div class="nm">Custos de nota a conferir</div><div class="ini-st ${stC[0]}"><span class="pt"></span>${stC[1]}</div></div>
+      <span class="atv-cta">Conferir →</span></div>
+    <div class="ini-gest-row" data-auto="fila" role="button" tabindex="0">
+      <div style="flex:1;min-width:0"><div class="nm">Registros para lançar no Saipos</div><div class="ini-st ${stF[0]}"><span class="pt"></span>${stF[1]}</div></div>
+      <span class="atv-cta">Abrir →</span></div></div>`;
+}
+function iniAssinatura(){
+  const l=etqLotesResumo();
+  return [l.vencido.map(r=>r.id).join(','),l.hoje.map(r=>r.id).join(','),iniCustosN()].join('|');
+}
+// Carga preguiçosa: a tela já está desenhada; só redesenha se algo mudou.
+function iniCargaPreguicosa(){
+  const antes=iniAssinatura();
+  Promise.all([iniCarregarLotes(),iniCarregarGestor()]).then(()=>{
+    if(homeTabId!=='inicio'||iniAssinatura()===antes)return;
+    const el=document.getElementById('home-cnt');
+    if(el&&el.querySelector('.dia-head'))renderInicioBody(el);
+    if(typeof tabMarcarRotina==='function')tabMarcarRotina();
+  }).catch(()=>{});
+}
+function iniWire(c){
+  c.querySelectorAll('[data-ini]').forEach(el=>el.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(el.dataset.ini==='validades')abrirValidades();
+    else if(el.dataset.ini==='custos'){gestaoTabId='receitas';rcGTab='compras';homeTab('gestao');}
+  }));
+}
 // .
 // .
 // .
