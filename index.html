@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="color-scheme" content="light">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#544B00">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GESTO">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -642,6 +648,19 @@ body.tab-l .tsd-brand{display:flex;flex-direction:column;align-items:flex-start;
 /* . */
 /* . */
 /* ==HML-CSS:ux== CSS novo do bloco "ux" entra logo abaixo desta linha */
+/* v203 — legibilidade, foco e alvos de toque (sobrescreve regras antigas sem mexer nelas) */
+:root{--tx2:#5A5954}
+.srch,.fi,.ii,select.fi,textarea.fi{border-color:#8F8D83}
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible,[tabindex]:focus-visible,.ntab:focus-visible,.chip:focus-visible,.row:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:0}
+.tbtn{min-width:44px;min-height:44px;justify-content:center}
+.pwd-eye,.forgot-link{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+.srch-clear{width:32px;height:32px}
+.srch-clear::after{content:"";position:absolute;inset:-6px}
+.st-pend,.atv-badge{font-size:12.5px}
+#nova-versao{position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top,0px));z-index:400;background:var(--tx1);color:#fff;border:0;padding:12px 16px;font:inherit;font-size:14.5px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:8px;max-width:94%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media (min-width:700px) and (orientation:portrait){#app{max-width:720px}}
 /* . */
 /* . */
 /* . */
@@ -2135,6 +2154,8 @@ try {
   firebase.initializeApp(FIREBASE_CONFIG);
   auth = firebase.auth();
   db = firebase.firestore();
+  // v203: fila offline do Firestore. Tem que vir antes de qualquer leitura ou escrita.
+  try{ if(db.enablePersistence) db.enablePersistence({synchronizeTabs:true}).then(()=>{window.__persistOk=true;}).catch(e=>console.warn('Persistência offline indisponível:',e&&e.code)); }catch(e){}
   storage = firebase.storage();
   try { functionsSvc = firebase.functions(); } catch(e){ functionsSvc = null; }
   firebaseReady = true;
@@ -2189,7 +2210,7 @@ function showToast(msg,opts={}){
   t.innerHTML=`<i class="ti ${ico} t-ico"></i><div class="t-msg"></div>${opts.undo?'<button class="t-undo">Desfazer</button>':''}`;
   t.querySelector('.t-msg').textContent=msg;
   let done=false;
-  const dur=opts.duration||(opts.undo?5000:3200);
+  const dur=opts.duration||(opts.undo?8000:5000); // v203: 3,2 s era pouco para quem está de mãos ocupadas
   const gone=()=>{if(done)return;done=true;clearTimeout(timer);if(opts.onExpire)opts.onExpire();};
   t._onGone=gone;
   const timer=setTimeout(()=>{gone();t.classList.add('leaving');setTimeout(()=>t.remove(),200);},dur);
@@ -2428,7 +2449,7 @@ async function carregarNuvem(){
   }catch(e){
     console.warn('Erro ao carregar da nuvem:',e);
     setSyncState('error');
-    mostrarErroBanner('Erro ao conectar com a nuvem. Verifique as Regras do Firestore.');
+    mostrarErroBanner('Erro ao conectar com a nuvem. Verifique a internet e tente de novo. Se continuar, avise o gestor.');
     // v112: mesmo sem nuvem, a contagem do aparelho não pode sumir da tela.
     // Sem isso o funcionário reabria o app offline, via counts={} e recomeçava
     // a contagem por cima do que já tinha feito.
@@ -2545,7 +2566,7 @@ async function salvarRascunhoImediato(lid, tentativa=1){
       // Retry automático com backoff
       setTimeout(()=>salvarRascunhoImediato(lid, tentativa+1), tentativa*4000);
     } else {
-      mostrarErroBanner('Não foi possível salvar na nuvem. Verifique as Regras do Firestore.');
+      mostrarErroBanner('Não foi possível salvar na nuvem. Verifique a internet e tente de novo. Se continuar, avise o gestor.');
     }
   }
 }
@@ -2743,7 +2764,7 @@ async function marcarRascunhoConcluido(lid){
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     });
     if(rascunhos[lid])rascunhos[lid].status='concluido';
-  }catch(e){console.warn('Erro ao marcar concluído:',e);}
+  }catch(e){console.warn('Erro ao marcar concluído:',e);mostrarErroBanner('O local foi finalizado neste aparelho, mas ainda não chegou à nuvem. Verifique a internet.');}
 }
 
 // ── Fechamento & Exportação ───────────────────────────────────────────────────
@@ -2835,7 +2856,7 @@ async function executarFechamento(){
       });
     }catch(e){
       console.warn('Erro ao salvar fechamento:',e);
-      mostrarErroBanner('Erro ao salvar confirmação. Verifique as Regras do Firestore.');
+      mostrarErroBanner('Erro ao salvar confirmação. Verifique a internet e tente de novo. Se continuar, avise o gestor.');
     }
   }
   // Salva a contagem final consolidada (com itens zerados) no histórico
@@ -2907,7 +2928,7 @@ function salvarContagemFinal(nome,quando){
   try{localStorage.setItem(SK_HIST,JSON.stringify(historico));}catch(e){}
   if(currentUser&&firebaseReady){
     db.collection(HIST_COL).doc(entry.id).set(entry)
-      .catch(e=>console.warn('Erro ao salvar contagem final na nuvem:',e));
+      .catch(e=>{console.warn('Erro ao salvar contagem final na nuvem:',e);mostrarErroBanner('O fechamento ficou salvo só neste aparelho. Verifique a internet e abra o Histórico de novo.');});
   }
 }
 
@@ -10531,7 +10552,7 @@ function salvarHistorico(){
       .then(()=>ocultarErroBanner())
       .catch(e=>{
         console.warn('Erro ao finalizar rascunho:',e);
-        mostrarErroBanner('Erro ao salvar finalização. Verifique as Regras do Firestore e tente novamente.');
+        mostrarErroBanner('Erro ao salvar finalização. Verifique a internet e tente de novo. Se continuar, avise o gestor.');
         // Retry após 5s
         setTimeout(()=>db.collection(RASCUNHO_COL).doc(lid).set(payloadFinal).catch(()=>{}),5000);
       });
@@ -11868,6 +11889,69 @@ function tabEtqMarcar(){
 // .
 // .
 // ==HML-JS:ux== funções novas do bloco "ux" entram logo abaixo desta linha
+// v203 — bloco transversal: gravação que não trava sem rede, app instalável e aviso de versão nova.
+
+// 1) Com a fila offline ligada, set/update/add/commit só resolvem quando o SERVIDOR
+// confirma. Sem rede (ou com rede ruim) o botão ficava preso em "Salvando…" para
+// sempre, embora o registro já estivesse na fila do aparelho. Aqui a espera tem
+// teto: sem internet a tela segue na hora; com internet, depois de 6 s. O envio
+// continua em segundo plano e, se o servidor recusar depois, a pessoa é avisada.
+(function(){
+  if(typeof firebase==='undefined'||!firebase.firestore||!firebase.firestore.DocumentReference)return; // homologação: banco de mentira
+  const F=firebase.firestore;
+  let avisouFila=0;
+  function semTravar(p,valor){
+    if(!window.__persistOk)return p; // sem fila durável não dá para prometer nada
+    let resolvido=false;
+    const real=Promise.resolve(p).then(v=>{resolvido=true;return v;});
+    return new Promise((ok,err)=>{
+      const teto=setTimeout(()=>{
+        if(resolvido)return;
+        resolvido='fila';ok(valor);
+        if(Date.now()-avisouFila>20000){avisouFila=Date.now();try{showToast(navigator.onLine?'Internet lenta: ficou salvo no aparelho e será enviado em seguida.':'Sem internet: ficou salvo no aparelho e será enviado quando a rede voltar.',{icon:'ti-cloud-off'});}catch(e){}}
+        try{setSyncState('local');}catch(e){}
+      },navigator.onLine?6000:300);
+      real.then(v=>{clearTimeout(teto);if(resolvido==='fila'){try{setSyncState('synced');}catch(e){}}else ok(v);},
+        e=>{clearTimeout(teto);if(resolvido==='fila'){console.warn('Gravação recusada depois de entrar na fila:',e);try{mostrarErroBanner('Um registro salvo no aparelho não foi aceito pelo servidor. Confira os registros de hoje e avise o gestor.');}catch(x){}}else err(e);});
+    });
+  }
+  const D=F.DocumentReference.prototype,C=F.CollectionReference.prototype,B=F.WriteBatch&&F.WriteBatch.prototype;
+  ['set','update','delete'].forEach(m=>{const o=D[m];if(typeof o==='function')D[m]=function(){return semTravar(o.apply(this,arguments));};});
+  if(typeof C.add==='function'&&typeof C.doc==='function'){C.add=function(d){const r=this.doc();return r.set(d).then(()=>r);};}
+  if(B&&typeof B.commit==='function'){const o=B.commit;B.commit=function(){return semTravar(o.apply(this,arguments));};}
+})();
+
+// 2) App instalável e que reabre sem internet (service worker). Fora da homologação.
+const EM_HOMOLOGACAO=typeof window.HML!=='undefined';
+if(!EM_HOMOLOGACAO&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Service worker não registrado:',e));});
+}
+
+// 3) Aviso de versão nova. Um tablet podia ficar semanas numa versão antiga sem
+// ninguém notar. Lê só o começo do arquivo publicado (o <title> traz a versão).
+async function conferirVersaoNova(){
+  if(EM_HOMOLOGACAO||!navigator.onLine||document.getElementById('nova-versao'))return;
+  try{
+    const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-1500'}});
+    if(!r.ok)return;
+    const m=(await r.text()).slice(0,4000).match(/<title>Gesto Operação (v\d+)<\/title>/);
+    if(!m||m[1]===APP_VERSION)return;
+    if(parseInt(m[1].slice(1),10)<=parseInt(APP_VERSION.slice(1),10))return;
+    const b=document.createElement('button');b.id='nova-versao';b.type='button';
+    b.innerHTML='<i class="ti ti-refresh"></i> <span></span>';
+    b.querySelector('span').textContent='Nova versão '+m[1]+' · toque para atualizar';
+    b.addEventListener('click',async()=>{
+      try{if(typeof salvarNuvem==='function')await salvarNuvem();}catch(e){}
+      try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update();}catch(e){}
+      location.reload();
+    });
+    document.body.appendChild(b);
+  }catch(e){/* sem rede ou servidor sem suporte: tenta na próxima */}
+}
+let _verUltima=0;
+function agendarConferirVersao(){if(Date.now()-_verUltima<30*60*1000)return;_verUltima=Date.now();conferirVersaoNova();}
+setTimeout(agendarConferirVersao,20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)agendarConferirVersao();});
 // .
 // .
 // .
