@@ -638,6 +638,81 @@ body.tab-l .tsd-brand{display:flex;flex-direction:column;align-items:flex-start;
 /* . */
 /* . */
 /* ==HML-CSS:producao== CSS novo do bloco "producao" entra logo abaixo desta linha */
+/* producao:ini */
+/* v203 producao: aviso de erro com "Tentar de novo" (gravação em lote e leituras) */
+.prod-erro{display:flex;flex-direction:column;gap:8px;background:#FEE2E2;border:1px solid #FCA5A5;color:#7F1D1D;padding:10px 12px;font-size:14.5px;line-height:1.4;text-align:left}
+.prod-erro .bs{min-height:44px;background:#fff;border-color:#FCA5A5;color:#7F1D1D;font-weight:500;font-family:inherit}
+/* v203 producao: modo cozinha (receita publicada, um passo por tela) */
+.rcz-ver{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;background:var(--acc-bg);color:var(--acc-tx);border:1px solid var(--acc-bd);font-size:14.5px;font-family:inherit;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.rcz-ver:active{background:var(--acc-bd)}
+#s-rcoz .topbar .tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcz-prog{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--bg1);border-bottom:1px solid var(--bd3);flex-shrink:0;min-height:34px}
+.rcz-bar{flex:1;display:flex;gap:3px;min-width:60px}
+.rcz-bar i{flex:1;height:6px;background:var(--bd3)}
+.rcz-bar i.f{background:var(--acc)}
+.rcz-selo{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--acc-tx);white-space:nowrap}
+.rcz-selo.off{display:none}
+.rcz-outros{font-size:12.5px;color:#92400E;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rcz-outros:empty{display:none}
+.rcz-rot{font-size:12.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.06em}
+.rcz-mise,.rcz-passo{display:flex;flex-direction:column;gap:12px}
+.rcz-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.rcz-step{display:flex;align-items:center;gap:8px}
+.rcz-step button{width:64px;height:64px;flex-shrink:0;border:1px solid var(--bd3);background:var(--bg2);color:var(--tx1);font-size:30px;font-family:inherit;cursor:pointer}
+.rcz-step button:disabled{opacity:.35}
+.rcz-nrec{flex:1;text-align:center;display:flex;flex-direction:column}
+.rcz-nrec b{font-size:38px;font-weight:500;line-height:1.1}
+.rcz-nrec span{font-size:14px;color:var(--tx2)}
+.rcz-sub{font-size:14px;color:var(--tx2);text-align:center}
+.rcz-uts{display:flex;flex-wrap:wrap;gap:6px}
+.rcz-uts span{border:1px solid var(--bd3);background:var(--bg1);padding:8px 12px;font-size:17px}
+.rcz-ings{display:flex;flex-direction:column;border:1px solid var(--bd3);background:var(--bg1)}
+.rcz-ing-r{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:none;border-bottom:1px solid var(--bd3);background:none;font-family:inherit;font-size:18px;color:var(--tx1);text-align:left;width:100%}
+.rcz-ing-r:last-child{border-bottom:none}
+button.rcz-ing-r{cursor:pointer}
+.rcz-ing-r .n{flex:1;min-width:0}
+.rcz-ing-r b{font-weight:500;white-space:nowrap}
+.rcz-ck{width:24px;height:24px;border:1.5px solid var(--tx2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff}
+.rcz-ing-r.ok .rcz-ck{background:var(--acc);border-color:var(--acc)}
+.rcz-ing-r.ok .n,.rcz-ing-r.ok b{color:var(--tx2);text-decoration:line-through}
+.rcz-midia{background:#111;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rcz-midia img,.rcz-midia video{display:block;width:100%;max-height:38vh;object-fit:contain}
+.rcz-txt{display:flex;flex-direction:column;gap:10px;min-width:0}
+.rcz-n{font-size:14px;color:var(--acc-tx);text-transform:uppercase;letter-spacing:.08em;font-weight:500}
+.rcz-texto{font-size:24px;line-height:1.42;color:var(--tx1);white-space:pre-wrap;overflow-wrap:break-word}
+.rcz-ing{background:var(--acc-bg);color:var(--acc-tx);padding:0 5px;font-weight:500;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rcz-aten{background:#FEF3C7;border:1px solid #FDE68A;color:#92400E;padding:10px 12px;font-size:19px;line-height:1.35;display:flex;gap:8px;align-items:flex-start}
+.rcz-extras{display:flex;flex-direction:column;gap:10px;min-width:0}
+.rcz-timer-b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;border:1px solid var(--acc);background:var(--bg1);color:var(--acc-tx);font-size:18px;font-family:inherit;cursor:pointer}
+.rcz-timer{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--acc);background:var(--acc-bg);padding:10px 12px}
+.rcz-timer.fim{border-color:#C0341D;background:#FEE2E2}
+.rcz-timer-v{font-size:40px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tx1)}
+.rcz-timer.fim .rcz-timer-v,.rcz-timer.fim .rcz-rot{color:#B91C1C}
+.rcz-timer .bs{width:auto;min-width:96px;min-height:60px;font-family:inherit}
+.rcz-nav{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.rcz-nav .rcz-b{min-height:64px;font-size:18px;font-family:inherit;width:100%;min-width:0}
+.rcz-nav .bp.rcz-b{font-weight:500}
+body.tab-l #s-rcoz .content{padding:18px 26px}
+body.tab-l #s-rcoz .bbar{padding-left:26px;padding-right:26px}
+body.tab-l #s-rcoz .rcz-nav .rcz-b{min-height:72px;font-size:21px}
+body.tab-l .rcz-mise{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;align-items:start}
+body.tab-l .rcz-passo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:16px 30px;align-items:start}
+body.tab-l .rcz-passo .rcz-midia{grid-column:1;grid-row:1}
+body.tab-l .rcz-passo .rcz-extras{grid-column:1;grid-row:2}
+body.tab-l .rcz-passo .rcz-txt{grid-column:2;grid-row:1/span 2}
+body.tab-l .rcz-passo.sem-midia{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+body.tab-l .rcz-passo.sem-midia .rcz-txt{grid-column:1;grid-row:1/span 2}
+body.tab-l .rcz-passo.sem-midia .rcz-extras{grid-column:2;grid-row:1}
+body.tab-l .rcz-passo.so-texto{grid-template-columns:minmax(0,1fr)}
+body.tab-l .rcz-midia img,body.tab-l .rcz-midia video{max-height:46vh}
+body.tab-l .rcz-texto{font-size:35px;line-height:1.36}
+body.tab-l .rcz-n{font-size:17px}
+body.tab-l .rcz-aten{font-size:24px}
+body.tab-l .rcz-ing-r{font-size:23px;min-height:58px}
+body.tab-l .rcz-uts span{font-size:21px}
+body.tab-l .rcz-timer-v{font-size:52px}
+body.tab-l .rcz-timer-b{font-size:21px;min-height:68px}
+/* producao:fim */
 /* . */
 /* . */
 /* . */
@@ -7640,22 +7715,18 @@ async function salvarDregErro(){
   if(!cods.length){st.style.color='#C0341D';st.textContent='Toque no motivo do prato que saiu errado.';return;}
   const faltando=cods.filter(c=>!erroMotivoOk(dregErro[c])||!dregErro[c].destino);
   if(faltando.length){st.style.color='#C0341D';st.textContent='Falta motivo ou destino em '+faltando.length+' prato'+(faltando.length>1?'s':'')+'.';return;}
-  const btn=document.getElementById('dreg-erro-salvar');btn.disabled=true;btn.textContent='Salvando…';
-  try{
-    for(const cod of cods){
-      const v=dregErro[cod];
-      const item=CARDAPIO.find(x=>String(x.cod)===String(cod))||{};
-      await salvarRegistroDiario({tipo:'erro',item:{cod:String(cod),nome:v.nome||item.nome||'',unidade:'UN',grupo:item.cat||''},
-        qtd:v.qtd,motivo:v.motivo==='Outro'?String(v.motivoOutro||'').trim():v.motivo,
-        motivoTipo:v.motivo,destino:v.destino});
-    }
-    dregErro={};
-    showToast('Erro registrado.',{type:'ok'});
-    fecharDreg();
-  }catch(e){
-    st.style.color='#C0341D';st.textContent='Erro: '+e.message;
-    btn.disabled=false;btn.innerHTML='<i class="ti ti-check"></i> Registrar erro';
-  }
+  const btn=document.getElementById('dreg-erro-salvar');
+  // v203: um db.batch() só (entra tudo ou nada) + trava de toque duplo — ver prodSalvarLote
+  const regs=cods.map(cod=>{
+    const v=dregErro[cod];
+    const item=CARDAPIO.find(x=>String(x.cod)===String(cod))||{};
+    return {tipo:'erro',item:{cod:String(cod),nome:v.nome||item.nome||'',unidade:'UN',grupo:item.cat||''},
+      qtd:v.qtd,motivo:v.motivo==='Outro'?String(v.motivoOutro||'').trim():v.motivo,
+      motivoTipo:v.motivo,destino:v.destino};
+  });
+  await prodSalvarLote({fluxo:'erro',btn,st,regs,retry:salvarDregErro,
+    rotulo:()=>{btn.innerHTML='<i class="ti ti-check"></i> Registrar erro';},
+    ok:()=>{dregErro={};showToast('Erro registrado.',{type:'ok'});fecharDreg();}});
 }
 function renderDreg(){
   if(dregTipo==='erro')return renderDregErro();
@@ -7811,15 +7882,15 @@ async function salvarDreg(){
   if(dregTipo==='erro'&&!dregDestino){st.textContent='Escolha o destino.';return;}
   const btn=document.getElementById('dreg-salvar');
   btn.disabled=true;btn.textContent='Salvando…';
-  let fotoURL=null;
+  let fotoURL=null,fotoFalhou=false; // v203: foto que não subiu deixa de ser silêncio
   if(dregFotoBlob&&storage&&currentUser){
     try{
       const path='diario/'+currentUser.uid+'/'+Date.now()+'.jpg';
       const ref=storage.ref(path);
-      await ref.put(dregFotoBlob,{contentType:dregFotoTipo||'image/jpeg'});
-      fotoURL=await ref.getDownloadURL();
-    }catch(e){console.warn('foto diario:',e);}
-  }
+      await prodComPrazo(ref.put(dregFotoBlob,{contentType:dregFotoTipo||'image/jpeg'}),30000);
+      fotoURL=await prodComPrazo(ref.getDownloadURL(),15000);
+    }catch(e){console.warn('foto diario:',e);fotoFalhou=true;}
+  }else if(dregFotoBlob)fotoFalhou=true;
   try{
     await salvarRegistroDiario({
       tipo:dregTipo,
@@ -7831,6 +7902,7 @@ async function salvarDreg(){
       fotoURL,
     });
     fecharDreg();
+    if(fotoFalhou)showToast('Registro salvo, mas a foto não foi enviada. Mostre a foto ao gestor.',{type:'err',icon:'ti-camera-off',duration:8000});
   }catch(e){
     st.textContent='Erro ao salvar: '+e.message;
     btn.disabled=false;btn.innerHTML='<i class="ti ti-check"></i> '+DIARIO_TIPOS[dregTipo].verbo;
@@ -8120,20 +8192,15 @@ async function salvarDconf(){
   itens.forEach(x=>{const q=dconfPendente(x.cod);if(q>0)mov.push({x,q});});
   const st=document.getElementById('dconf-status');
   if(!mov.length){st.style.color='#C0341D';st.textContent='Marque o que saiu do congelador.';return;}
-  const btn=document.getElementById('dconf-salvar');btn.disabled=true;btn.textContent='Salvando…';
-  try{
-    for(const m of mov){
-      await salvarRegistroDiario({tipo:'consumo',status:'na',
-        item:{cod:m.x.cod,nome:m.x.nome,unidade:m.x.unidade,grupo:m.x.grupo},
-        qtd:m.q,saldoAntes:saldoDe(m.x.cod)});
-      await ajustarSaldo(m.x.cod,-m.q);
-    }
-    showToast('Saída registrada.',{type:'ok'});
-    fecharDreg();
-  }catch(e){
-    st.style.color='#C0341D';st.textContent='Erro: '+e.message;
-    btn.disabled=false;btn.innerHTML='<i class="ti ti-check"></i> Registrar consumo';
-  }
+  const btn=document.getElementById('dconf-salvar');
+  // v203: consumo de todos os itens + baixa do saldo num db.batch() só — ver prodSalvarLote
+  const regs=mov.map(m=>({tipo:'consumo',status:'na',
+    item:{cod:m.x.cod,nome:m.x.nome,unidade:m.x.unidade,grupo:m.x.grupo},
+    qtd:m.q,saldoAntes:saldoDe(m.x.cod)}));
+  const deltas={};mov.forEach(m=>{deltas[String(m.x.cod)]=-m.q;});
+  await prodSalvarLote({fluxo:'consumo',btn,st,regs,deltas,retry:salvarDconf,
+    rotulo:()=>{btn.innerHTML='<i class="ti ti-check"></i> Registrar consumo';},
+    ok:()=>{showToast('Saída registrada.',{type:'ok'});fecharDreg();}});
 }
 // Saldo é somado/subtraído com increment: dois celulares mexendo no mesmo item
 // ao mesmo tempo não se sobrescrevem.
@@ -8331,7 +8398,7 @@ function dprodReal(cod){const v=dprodVal(cod);
   const q=parseQtdDiario(v.real);return isFinite(q)?q:dprodEsperado(cod);}
 function ehContavel(un){return ['PÇ','UN','PC'].includes(String(un||'').toUpperCase());}
 
-function abrirDprod(){tabDprodSel=null;dprodVals={};dprodFiltro=new Set();dprodBusca='';show('s-dprod');renderDprod();}
+function abrirDprod(){tabDprodSel=null;dprodVals={};dprodFiltro=new Set();dprodBusca='';show('s-dprod');renderDprod();rczCarregar();} // v203: receitas publicadas para o "Ver receita"
 function renderDprod(){
   const c=document.getElementById('dprod-cnt');
   const bb=document.getElementById('dprod-bbar');
@@ -8383,11 +8450,11 @@ function renderDprodLista(){
   if(!el)return;
   const itens=dprodItens();
   if(!itens.length){
-    el.innerHTML=`<div class="empty" style="padding:20px"><span>${dprodBusca?'Nenhum item com esse nome.':'Nenhum item neste filtro.'}</span></div>`;
+    el.innerHTML=rczAvisoHTML()+`<div class="empty" style="padding:20px"><span>${dprodBusca?'Nenhum item com esse nome.':'Nenhum item neste filtro.'}</span></div>`;
     tabDprodDecorate(); // v186
     atualizarDprodBar();return;
   }
-  let lastG=null,h='';
+  let lastG=null,h=rczAvisoHTML(); // v203: receitas não carregaram → aviso com "Tentar de novo"
   itens.forEach(x=>{
     if(x.grupo!==lastG){h+=`<div class="gsep">${esc(x.grupo)}</div>`;lastG=x.grupo;}
     h+=`<div class="pcard" id="dprod-pc-${esc(x.cod)}">${dprodCardHTML(x)}</div>`;
@@ -8406,6 +8473,7 @@ function dprodCardHTML(x){
       <div style="margin-top:5px">${y
         ? `<span class="sb-cnt"><i class="ti ti-scale" style="font-size:11px"></i>1 receita = ${fmtNum(y)} ${esc(unidExtenso(x.unidade,y))}</span>`
         : `<span class="sb-dec"><i class="ti ti-pencil" style="font-size:11px"></i>Sem ficha — digitar em ${esc(x.unidade)}</span>`}</div></div>
+      ${rczBotaoHTML(x.cod)}
     </div>`;
   if(!y){ // fallback: item sem rendimento sincronizado — modo antigo, quantidade na unidade base
     const dv=v.val!=null?v.val:'';
@@ -8442,6 +8510,7 @@ function rerenderDprodCard(cod){
 }
 function wireDprodCards(root){
   wireDprodEtq(root); // v162
+  rczWire(root); // v203: "Ver receita" abre o modo cozinha
   root.querySelectorAll('.dprod-minus').forEach(el=>el.addEventListener('click',()=>dprodStep(el.dataset.cod,-0.5)));
   root.querySelectorAll('.dprod-plus').forEach(el=>el.addEventListener('click',()=>dprodStep(el.dataset.cod,0.5)));
   // v123: o teclado numérico do celular entrega ponto; a casa escreve com vírgula.
@@ -8511,30 +8580,29 @@ async function salvarDprod(imprimir){
       desvio:+(real-esperado).toFixed(4),
       qtd:esperado};             // o que vai para o Saipos: a receita inteira
   });
-  const btn=document.getElementById('dprod-salvar');btn.disabled=true;btn.textContent='Salvando…';
+  const btn=document.getElementById('dprod-salvar');
   // v162: etiquetas montadas ANTES de salvar — depois do fecharDreg o estado da tela se vai
   const etqs=(imprimir!==false)?dprodEtqPendentes():[];
-  try{
-    const naConferencia=confListaCods().map(String);
-    for(const r of regs){
-      await salvarRegistroDiario(r);
-      // v136: a produção entra no saldo da conferência pelo que SAIU DE VERDADE
-      // (o real da conferência de rendimento), não pelo que a ficha prometia
-      if(naConferencia.includes(String(r.item.cod)))await ajustarSaldo(r.item.cod,(r.real!=null?r.real:r.qtd));
-    }
-    fecharDreg();
-    if(etqs.length){
-      const labels=etqs.flatMap(e=>e.labels);
-      etqAbrirPreview(labels,'Produção',async()=>{
-        await etqRegistrar(etqs.map(e=>e.reg));
-        await carregarDiarioHoje();
-        if(homeTabId==='diario')homeTab('diario');
-      });
-    }
-  }catch(e){
-    st.style.color='#C0341D';st.textContent='Erro: '+e.message;
-    btn.disabled=false;btn.innerHTML='<i class="ti ti-check"></i> Registrar produção';
-  }
+  // v136: a produção entra no saldo da conferência pelo que SAIU DE VERDADE
+  // (o real da conferência de rendimento), não pelo que a ficha prometia
+  const naConferencia=confListaCods().map(String);
+  const deltas={};
+  regs.forEach(r=>{const k=String(r.item.cod);if(naConferencia.includes(k))deltas[k]=(deltas[k]||0)+Number(r.real!=null?r.real:r.qtd);});
+  // v203: registros + saldo num db.batch() só (entra tudo ou nada) — ver prodSalvarLote
+  await prodSalvarLote({fluxo:'producao',btn,outrosBtns:[document.getElementById('dprod-salvar-sem')],st,regs,deltas,
+    retry:()=>salvarDprod(imprimir),
+    rotulo:()=>{btn.innerHTML='<i class="ti ti-check"></i> Registrar produção';atualizarDprodBar();},
+    ok:()=>{
+      fecharDreg();
+      if(etqs.length){
+        const labels=etqs.flatMap(e=>e.labels);
+        etqAbrirPreview(labels,'Produção',async()=>{
+          await etqRegistrar(etqs.map(e=>e.reg));
+          await carregarDiarioHoje();
+          if(homeTabId==='diario')homeTab('diario');
+        });
+      }
+    }});
 }
 
 // ══ v193: RECEITAS — criador de receitas (Gestão › Receitas) ══════════════════
@@ -8693,7 +8761,7 @@ function rcStatus(cod){
 function renderGestaoReceitas(){return '<div id="g-rec"><div class="empty" style="padding:16px"><span>Carregando receitas…</span></div></div>';}
 async function wireGestaoReceitas(c){
   const el=c.querySelector('#g-rec');if(!el)return;
-  try{await rcCarregar();}catch(e){el.innerHTML=`<div class="wb"><div style="font-size:14px;color:#92400E">Não consegui carregar as receitas: ${esc(e.message)}</div></div>`;return;}
+  try{await rcCarregar();}catch(e){console.warn('receitas:',e);rcErroLista(el);return;} // v203: erro com "Tentar de novo"
   rcRenderGestao(el);
 }
 function rcRenderGestao(el){
@@ -8817,7 +8885,7 @@ function rcAbrirPeso(cod,depois){
 
 // ── Receita (lista de passos) ──────────────────────────────────────────────
 async function abrirReceita(cod){
-  try{await rcCarregar();}catch(e){}
+  try{await rcCarregar();}catch(e){if(!rcCarregadoEm){rcErroAbrir(cod);return;}} // v203: sem leitura, não abre vazio
   const d=RC_RECEITAS[String(cod)]||{};
   const base=d.rascunho||d.publicada||{passos:[]};
   rcAtual={cod:String(cod),versao:d.versao||0,utensilios:rcLimpo(base.utensilios||[]),passos:rcLimpo(base.passos||[]).map(p=>({...p,texto:rcTextoParaEdicao(p.texto),ingredientes:p.ingredientes||[]}))};
@@ -11864,6 +11932,358 @@ function tabEtqMarcar(){
 // .
 // .
 // ==HML-JS:producao== funções novas do bloco "producao" entram logo abaixo desta linha
+// producao:ini
+// ══ v203 (bloco producao) ═════════════════════════════════════════════════════
+// 1) GRAVAÇÃO EM LOTE, SEM DUPLICAR. Erro de prato, saída do congelador e
+//    produção gravavam um documento por vez; se a rede caía no meio, tentar de
+//    novo repetia o que já tinha entrado. Agora tudo vai num db.batch() só:
+//    entra inteiro ou não entra. Os ids dos registros são sorteados UMA vez por
+//    lote e reaproveitados na nova tentativa — se o primeiro já está no banco,
+//    o lote inteiro entrou e nada é gravado de novo (cobre o caso "gravou, mas
+//    a resposta se perdeu").
+let prodLoteTrava=false;
+const prodLotePend={}; // fluxo → {sig,dia,ids}
+function prodRegPronto(reg){ // mesmos campos que salvarRegistroDiario preenche
+  const r={...reg,ts:Date.now(),dataDia:hojeStr(),uid:currentUser?currentUser.uid:null,userNome:currentUserNome||'',setor:currentUserSetor||null};
+  if(!r.status)r.status=r.tipo==='conferencia'?'na':'pendente';
+  Object.keys(r).forEach(k=>{if(r[k]===undefined)delete r[k];});
+  return r;
+}
+function prodComPrazo(p,ms){
+  return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>{const e=new Error('prod-tempo');e.code='prod-tempo';rej(e);},ms))]);
+}
+async function prodGravarLote(fluxo,regs,deltas){
+  if(!firebaseReady||!currentUser){const e=new Error('sem-login');e.code='sem-login';throw e;}
+  deltas=deltas||{};
+  const sig=JSON.stringify([regs,deltas]),dia=hojeStr();
+  let pend=prodLotePend[fluxo];
+  if(pend&&pend.sig===sig&&pend.dia===dia){
+    // nova tentativa do MESMO lote: confere antes de gravar
+    const d=await prodComPrazo(db.collection(DIARIO_COL).doc(pend.ids[0]).get(),15000);
+    if(d.exists){
+      delete prodLotePend[fluxo];
+      if(Object.keys(deltas).length){ // o saldo local foi desfeito na falha: relê o do banco
+        try{const sd=await db.collection(RASCUNHO_COL).doc(SALDOS_DOC).get();if(sd.exists)saldos={...sd.data()};}catch(e){}
+      }
+      return {jaGravado:true};
+    }
+  }else{
+    pend=prodLotePend[fluxo]={sig,dia,ids:regs.map(()=>db.collection(DIARIO_COL).doc().id)};
+  }
+  const b=db.batch();
+  regs.forEach((r,i)=>b.set(db.collection(DIARIO_COL).doc(pend.ids[i]),prodRegPronto(r)));
+  const ks=Object.keys(deltas).filter(k=>deltas[k]);
+  const antes={};
+  if(ks.length){
+    const inc={};
+    ks.forEach(k=>{inc[k]=firebase.firestore.FieldValue.increment(deltas[k]);antes[k]=saldos[k];});
+    b.set(db.collection(RASCUNHO_COL).doc(SALDOS_DOC),inc,{merge:true});
+    ks.forEach(k=>{saldos[k]=saldoDe(k)+deltas[k];}); // otimista, como o ajustarSaldo
+  }
+  try{await prodComPrazo(b.commit(),15000);}
+  catch(e){ks.forEach(k=>{if(antes[k]===undefined)delete saldos[k];else saldos[k]=antes[k];});throw e;}
+  delete prodLotePend[fluxo];
+  return {jaGravado:false};
+}
+function prodMsgErro(e){
+  const c=(e&&e.code)||'';
+  if(c==='permission-denied')return 'Seu acesso não permite fazer este registro. Fale com o gestor.';
+  if(c==='sem-login')return 'O app ainda está entrando na sua conta. Espere um instante e toque em Tentar de novo.';
+  if(c==='prod-tempo')return 'A internet não respondeu. Toque em Tentar de novo: o app confere antes e não grava em dobro.';
+  return 'Não deu para salvar agora. Confira a internet e toque em Tentar de novo. Nada ficou gravado pela metade.';
+}
+function prodErroTentar(el,msg,retry){
+  if(!el)return;
+  el.style.color='';
+  el.innerHTML=`<div class="prod-erro" role="alert"><span>${esc(msg)}</span><button class="bs" type="button">Tentar de novo</button></div>`;
+  el.querySelector('button').addEventListener('click',()=>{el.textContent='';retry();});
+}
+// o = {fluxo, btn, outrosBtns, st, regs, deltas, rotulo:()=>restaura o botão, ok:async()=>depois de gravar, retry}
+async function prodSalvarLote(o){
+  if(prodLoteTrava)return; // toque duplo
+  prodLoteTrava=true;
+  const btns=[o.btn].concat(o.outrosBtns||[]).filter(Boolean);
+  btns.forEach(b=>{b.disabled=true;});
+  if(o.btn)o.btn.textContent='Salvando…';
+  if(o.st){o.st.style.color='var(--tx2)';o.st.textContent='';}
+  try{
+    await prodGravarLote(o.fluxo,o.regs,o.deltas);
+  }catch(e){
+    console.warn('lote '+o.fluxo+':',e);
+    prodLoteTrava=false;
+    btns.forEach(b=>{b.disabled=false;});
+    if(o.rotulo)o.rotulo();
+    prodErroTentar(o.st,prodMsgErro(e),o.retry);
+    return;
+  }
+  prodLoteTrava=false;
+  await o.ok();
+}
+// 2) LEITURA QUE FALHOU NÃO É "NADA PARA MOSTRAR": estado de erro com retry.
+function prodErroLeituraHTML(msg,acao){
+  return `<div class="prod-erro" role="alert"><span>${esc(msg)}</span><button class="bs" type="button" onclick="${acao}">Tentar de novo</button></div>`;
+}
+function rcErroAbrir(cod){ // criador de receitas: sem a leitura, abrir vazio faria parecer "sem receita"
+  rcAtual=null;rcSujo=false;show('s-rec');
+  document.getElementById('rec-tt').textContent=rcNome(cod);
+  document.getElementById('rec-ts').textContent='';
+  document.getElementById('rec-cnt').innerHTML=prodErroLeituraHTML('Não consegui abrir esta receita. Ela não foi apagada: confira a internet e tente de novo.',`abrirReceita('${esc(String(cod))}')`);
+  document.getElementById('rec-bbar').innerHTML='';
+}
+function rcErroLista(el){
+  el.innerHTML=prodErroLeituraHTML('Não consegui carregar as receitas. Confira a internet e tente de novo.','rcTentarLista()');
+}
+function rcTentarLista(){
+  const el=document.getElementById('g-rec');if(!el)return;
+  el.innerHTML='<div class="empty" style="padding:16px"><span>Carregando receitas…</span></div>';
+  wireGestaoReceitas(el.parentElement||document);
+}
+
+// 3) MODO COZINHA — a receita publicada chega a quem produz.
+// Abre pelo "Ver receita" do card de Produção. Só LÊ (receitas/{cod}.publicada e
+// pesos_unidade, que toda a equipe ativa pode ler). Um passo por tela, letra
+// grande, quantidades já multiplicadas pelo número de receitas, tela sempre
+// acesa (Wake Lock). No fim devolve para o card da Produção, que já sabe
+// perguntar "quantas saíram" e imprimir etiquetas — nada disso é refeito aqui.
+let rcz=null,rczCarga={estado:'nao',em:0,p:null},rczWake=null,rczTick=null;
+try{TAB_SCR_MOD['s-rcoz']='diario';}catch(e){}
+function rczCarregar(force){
+  if(!firebaseReady||!currentUser)return Promise.resolve();
+  if(rczCarga.estado==='carregando')return rczCarga.p;
+  if(!force&&rczCarga.estado==='ok'&&Date.now()-rczCarga.em<120000)return Promise.resolve();
+  const p=(async()=>{
+    try{
+      const [r,ps]=await Promise.all([db.collection(REC_COL).get(),db.collection(PESO_COL).get()]);
+      const rec={},pes={};
+      r.forEach(d=>{rec[d.id]=d.data();});ps.forEach(d=>{pes[d.id]=d.data();});
+      RC_RECEITAS=rec;RC_PESOS=pes;
+      rczCarga={estado:'ok',em:Date.now(),p:null};
+    }catch(e){console.warn('receitas (modo cozinha):',e);rczCarga={estado:'erro',em:Date.now(),p:null};}
+    rczAposCarga();
+  })();
+  rczCarga={estado:'carregando',em:Date.now(),p};
+  rczAposCarga();
+  return p;
+}
+function rczAposCarga(){
+  const tela=document.getElementById('s-dprod'),lista=document.getElementById('dprod-lista');
+  if(!tela||!tela.classList.contains('on')||!lista)return;
+  const ae=document.activeElement;
+  if(ae&&lista.contains(ae)&&ae.tagName==='INPUT')return; // não derruba o teclado de quem está digitando
+  renderDprodLista();
+}
+function rczAvisoHTML(){
+  if(rczCarga.estado!=='erro')return '';
+  return prodErroLeituraHTML('Não consegui carregar as receitas. Dá para registrar a produção normalmente; para ver o passo a passo, tente de novo.','rczCarregar(true)');
+}
+function rczPublicada(cod){const d=RC_RECEITAS[String(cod)];const p=d&&d.publicada;return p&&Array.isArray(p.passos)&&p.passos.length?p:null;}
+function rczBotaoHTML(cod){
+  return rczPublicada(cod)?`<button class="rcz-ver" type="button" data-rcz="${esc(cod)}"><i class="ti ti-book"></i> Ver receita</button>`:'';
+}
+function rczWire(root){
+  root.querySelectorAll('[data-rcz]').forEach(b=>b.addEventListener('click',()=>abrirModoCozinha(b.dataset.rcz)));
+}
+function rczTela(){
+  let s=document.getElementById('s-rcoz');if(s)return s;
+  s=document.createElement('div');s.id='s-rcoz';s.className='scr';
+  s.innerHTML=`<div class="topbar">
+      <button class="tbtn" id="rcz-sair" aria-label="Voltar para a Produção"><span style="font-size:24px;line-height:1">←</span></button>
+      <div style="text-align:center;min-width:0;flex:1"><div class="tt" id="rcz-tt">Receita</div><div class="ts" id="rcz-ts"></div></div>
+      <span style="width:32px"></span>
+    </div>
+    <div class="rcz-prog"><div class="rcz-bar" id="rcz-bar"></div><span class="rcz-outros" id="rcz-outros"></span><span class="rcz-selo off" id="rcz-selo"></span></div>
+    <div class="content" id="rcz-cnt"></div>
+    <div class="bbar" id="rcz-bbar"></div>`;
+  document.getElementById('s-dprod').insertAdjacentElement('afterend',s);
+  s.querySelector('#rcz-sair').addEventListener('click',()=>rczSair(false));
+  // saiu da tela por qualquer caminho (menu lateral do iPad, Início…): solta a tela e os cronômetros
+  new MutationObserver(()=>{if(rcz&&!s.classList.contains('on'))rczEncerrar();}).observe(s,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&rcz)rczWakePedir();});
+  return s;
+}
+function abrirModoCozinha(cod){
+  const pub=rczPublicada(cod);
+  if(!pub){showToast('Este item ainda não tem receita publicada.');return;}
+  const v=dprodVals[cod]||{};
+  rcz={cod:String(cod),pub,rec:Number(v.rec)>0?Number(v.rec):1,idx:-1,sep:new Set(),timers:{}};
+  rczTela();show('s-rcoz');rczRender();rczWakePedir();
+  try{window.scrollTo(0,0);}catch(e){}
+  if(!rczTick)rczTick=setInterval(rczTique,500);
+}
+// ── tela sempre acesa ────────────────────────────────────────────────────────
+async function rczWakePedir(){
+  if(!rcz)return;
+  if(!('wakeLock' in navigator)){rczSeloPintar();return;} // aparelho sem suporte: segue sem o selo
+  if(rczWake||document.visibilityState!=='visible'){rczSeloPintar();return;}
+  try{
+    const w=await navigator.wakeLock.request('screen');
+    if(!rcz){try{w.release();}catch(e){}return;} // saiu enquanto pedia
+    rczWake=w;
+    w.addEventListener('release',()=>{if(rczWake===w)rczWake=null;rczSeloPintar();}); // o sistema solta ao trocar de app
+  }catch(e){rczWake=null;} // bateria fraca, modo economia…
+  rczSeloPintar();
+}
+function rczWakeSoltar(){const w=rczWake;rczWake=null;if(w){try{w.release();}catch(e){}}}
+function rczSeloPintar(){
+  const el=document.getElementById('rcz-selo');if(!el)return;
+  if(rczWake){el.className='rcz-selo';el.innerHTML='<i class="ti ti-sun"></i> Tela sempre acesa';}
+  else{el.className='rcz-selo off';el.textContent='';}
+}
+function rczEncerrar(){
+  rcz=null;rczWakeSoltar();
+  if(rczTick){clearInterval(rczTick);rczTick=null;}
+  const m=document.querySelector('#rcz-cnt video');if(m){try{m.pause();}catch(e){}}
+}
+// ── contas ───────────────────────────────────────────────────────────────────
+function rczQtd(i){return Number(i.qtdBase)>0?rcQtdTxt(i.cod,Number(i.qtdBase)*rcz.rec,i.un):'';}
+function rczTotais(){
+  const m=new Map();
+  rcz.pub.passos.forEach(p=>(p.ingredientes||[]).forEach(i=>{
+    const k=String(i.cod),a=m.get(k)||{cod:k,qtdBase:0,un:i.un};
+    a.qtdBase+=Number(i.qtdBase)||0;m.set(k,a);
+  }));
+  return [...m.values()];
+}
+function rczTextoHTML(p){
+  return String(p.texto||'').split(/(@\{\d+\}|@\[[^\]]+\])/g).map(t=>{
+    let cod=null;
+    const a=t.match(/^@\{(\d+)\}$/),b=t.match(/^@\[([^\]]+)\]$/);
+    if(a)cod=a[1];
+    else if(b){cod=rcCodPorNome(b[1],p.ingredientes);if(!cod)return esc(b[1].toLowerCase());}
+    else return esc(t);
+    const i=(p.ingredientes||[]).find(x=>String(x.cod)===String(cod));
+    const q=i?rczQtd(i):'';
+    return `<span class="rcz-ing">${esc(rcNomeCurto(cod).toLowerCase())}${q?' · '+esc(q):''}</span>`;
+  }).join('');
+}
+function rczMMSS(ms){const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+// ── desenho ──────────────────────────────────────────────────────────────────
+function rczRender(){
+  if(!rcz)return;
+  const s=rczTela(),c=s.querySelector('#rcz-cnt'),bb=s.querySelector('#rcz-bbar');
+  const passos=rcz.pub.passos,n=passos.length,i=rcz.idx,cod=rcz.cod,it=getProd(cod)||{};
+  const recTxt=`${fmtNum(rcz.rec)} ${rcz.rec===1?'receita':'receitas'}`;
+  s.querySelector('#rcz-tt').textContent=rcNomeCurto(cod);
+  s.querySelector('#rcz-ts').textContent=i<0?`Antes de começar · ${recTxt}`:`Passo ${i+1} de ${n} · ${recTxt}`;
+  s.querySelector('#rcz-bar').innerHTML=passos.map((p,k)=>`<i class="${k<=i?'f':''}"></i>`).join('');
+  rczSeloPintar();
+  if(i<0){
+    const y=rendimentoDe(cod),tot=rczTotais(),uts=rcz.pub.utensilios||[];
+    const tempo=passos.reduce((a,p)=>a+(Number(p.timerMin)||0),0);
+    c.innerHTML=`<div class="rcz-mise">
+      <div class="rcz-col">
+        <div class="pcard" style="gap:8px">
+          <div class="rcz-rot">Quantas receitas você vai fazer?</div>
+          <div class="rcz-step"><button type="button" data-rczd="-0.5" aria-label="Menos meia receita" ${rcz.rec<=0.5?'disabled':''}>−</button>
+            <div class="rcz-nrec"><b>${fmtNum(rcz.rec)}</b><span>${rcz.rec===1?'receita':'receitas'}</span></div>
+            <button type="button" data-rczd="0.5" aria-label="Mais meia receita">+</button></div>
+          <div class="rcz-sub">${y?`deve render ${fmtNum(rcz.rec*y)} ${esc(unidExtenso(it.unidade,rcz.rec*y))} · `:''}${n} passo${n>1?'s':''}${tempo?` · ${fmtNum(tempo)} min de cronômetro`:''}</div>
+        </div>
+        ${uts.length?`<div class="sec">Utensílios</div><div class="rcz-uts">${uts.map(u=>`<span>${esc(u)}</span>`).join('')}</div>`:''}
+      </div>
+      <div class="rcz-col">
+        <div class="sec">Ingredientes para ${recTxt} · toque no que já separou</div>
+        ${tot.length?`<div class="rcz-ings">${tot.map(x=>`<button type="button" class="rcz-ing-r ${rcz.sep.has(x.cod)?'ok':''}" data-rczs="${esc(x.cod)}" aria-pressed="${rcz.sep.has(x.cod)}"><span class="rcz-ck">${rcz.sep.has(x.cod)?'✓':''}</span><span class="n">${esc(rcNomeCurto(x.cod).toLowerCase())}</span><b>${esc(rczQtd(x))}</b></button>`).join('')}</div>`
+          :'<div style="font-size:15px;color:var(--tx2)">Esta receita não lista ingredientes com quantidade.</div>'}
+      </div></div>`;
+    c.querySelectorAll('[data-rczd]').forEach(b=>b.addEventListener('click',()=>{
+      rcz.rec=Math.max(0.5,Math.round((rcz.rec+Number(b.dataset.rczd))*2)/2);rczRender();}));
+    c.querySelectorAll('[data-rczs]').forEach(b=>b.addEventListener('click',()=>{
+      const k=b.dataset.rczs;if(rcz.sep.has(k))rcz.sep.delete(k);else rcz.sep.add(k);
+      const on=rcz.sep.has(k);b.classList.toggle('ok',on);b.setAttribute('aria-pressed',on);b.querySelector('.rcz-ck').textContent=on?'✓':'';}));
+  }else{
+    const p=passos[i],src=rcMidiaSrc(p.midia),ings=(p.ingredientes||[]);
+    const temExtras=ings.length||p.timerMin;
+    const midia=!src?'':p.midia.tipo==='video'
+      ?`<div class="rcz-midia"><video src="${esc(src)}" controls playsinline muted loop preload="metadata"></video></div>`
+      :`<div class="rcz-midia"><img src="${esc(src)}" alt="Foto do passo ${i+1}"/></div>`;
+    c.innerHTML=`<div class="rcz-passo ${src?'com-midia':'sem-midia'} ${!src&&!temExtras?'so-texto':''}">
+      ${midia}
+      <div class="rcz-txt"><div class="rcz-n">Passo ${i+1} de ${n}</div>
+        <div class="rcz-texto">${rczTextoHTML(p)}</div>
+        ${p.atencao?`<div class="rcz-aten"><i class="ti ti-alert-triangle" style="flex-shrink:0;margin-top:3px"></i><span>${esc(p.atencao)}</span></div>`:''}</div>
+      ${temExtras?`<div class="rcz-extras">
+        ${ings.length?`<div class="rcz-rot">Neste passo · ${recTxt}</div><div class="rcz-ings">${ings.map(x=>`<div class="rcz-ing-r"><span class="n">${esc(rcNomeCurto(x.cod).toLowerCase())}</span><b>${esc(rczQtd(x))}</b></div>`).join('')}</div>`:''}
+        <div id="rcz-timer-box"></div></div>`:''}
+    </div>`;
+    rczTimerPintar();
+  }
+  const fim=i>=n-1;
+  bb.innerHTML=`<div class="rcz-nav">
+      <button class="bs rcz-b" type="button" id="rcz-ant">${i<0?'Sair':'← Voltar'}</button>
+      <button class="bp rcz-b" type="button" id="rcz-prox">${i<0?'Começar · passo 1 →':!fim?'Próximo passo →':(ehContavel(it.unidade)?'Terminei · quantas saíram?':'Terminei · quanto rendeu?')}</button></div>`;
+  bb.querySelector('#rcz-ant').addEventListener('click',()=>{if(rcz.idx<0)rczSair(false);else rczIr(rcz.idx-1);});
+  bb.querySelector('#rcz-prox').addEventListener('click',()=>{if(rcz.idx>=n-1)rczSair(true);else rczIr(rcz.idx+1);});
+  rczOutrosPintar();
+}
+function rczIr(i){
+  if(!rcz)return;
+  rcz.idx=Math.max(-1,Math.min(rcz.pub.passos.length-1,i));
+  rczRender();
+  const c=document.getElementById('rcz-cnt');if(c)c.scrollTop=0;
+  try{window.scrollTo(0,0);}catch(e){}
+}
+// ── cronômetro do passo ──────────────────────────────────────────────────────
+function rczTimerPintar(){
+  const box=document.getElementById('rcz-timer-box');if(!box||!rcz||rcz.idx<0)return;
+  const i=rcz.idx,p=rcz.pub.passos[i],t=rcz.timers[i];
+  if(!p.timerMin){box.innerHTML='';return;}
+  if(!t){
+    box.innerHTML=`<button class="rcz-timer-b" type="button" id="rcz-t-ini"><i class="ti ti-clock"></i> Iniciar cronômetro · ${fmtNum(p.timerMin)} min</button>`;
+    box.querySelector('#rcz-t-ini').addEventListener('click',()=>{rcz.timers[i]={fim:Date.now()+Number(p.timerMin)*60000,avisado:false};rczTimerPintar();});
+    return;
+  }
+  const falta=Math.max(0,t.fim-Date.now());
+  box.innerHTML=`<div class="rcz-timer ${falta?'':'fim'}" role="timer"><div><div class="rcz-rot">${falta?'Cronômetro':'Tempo acabou'}</div><div class="rcz-timer-v" id="rcz-timer-v">${rczMMSS(falta)}</div></div>
+    <button class="bs" type="button" id="rcz-t-x">${falta?'Parar':'Zerar'}</button></div>`;
+  box.querySelector('#rcz-t-x').addEventListener('click',()=>{delete rcz.timers[i];rczTimerPintar();rczOutrosPintar();});
+}
+function rczOutrosPintar(){
+  const el=document.getElementById('rcz-outros');if(!el||!rcz)return;
+  const agora=Date.now();
+  el.textContent=Object.keys(rcz.timers).filter(k=>Number(k)!==rcz.idx).map(k=>{
+    const f=rcz.timers[k].fim-agora;return `passo ${Number(k)+1}: ${f>0?rczMMSS(f):'tempo acabou'}`;}).join(' · ');
+}
+function rczTique(){
+  if(!rcz)return;
+  const agora=Date.now();
+  Object.keys(rcz.timers).forEach(k=>{
+    const t=rcz.timers[k];
+    if(!t.avisado&&agora>=t.fim){
+      t.avisado=true;
+      showToast(`Tempo do passo ${Number(k)+1} acabou.`,{type:'err',icon:'ti-clock',duration:5000});
+      try{if(navigator.vibrate)navigator.vibrate([300,150,300,150,300]);}catch(e){}
+      if(Number(k)===rcz.idx)rczTimerPintar();
+    }
+  });
+  const v=document.getElementById('rcz-timer-v'),t=rcz.timers[rcz.idx];
+  if(v&&t)v.textContent=rczMMSS(Math.max(0,t.fim-agora));
+  rczOutrosPintar();
+}
+// ── sair: volta para o card da Produção, que cuida de "quantas saíram" e etiquetas
+function rczSair(concluir){
+  const cod=rcz?rcz.cod:null,rec=rcz?rcz.rec:0;
+  rczEncerrar();
+  const y=cod?rendimentoDe(cod):null;
+  if(concluir&&cod&&y){
+    const v=dprodVal(cod);
+    if(Number(v.rec)!==rec){v.rec=rec;if(!v.realTocado)v.real=null;v.etq=null;}
+  }
+  show('s-dprod');
+  if(cod&&!dprodItens().some(x=>String(x.cod)===String(cod))){dprodBusca='';dprodFiltro=new Set();}
+  renderDprod();
+  if(!cod)return;
+  if(isTabL())tabDprodSelect(cod);
+  const card=document.getElementById('dprod-pc-'+cod);
+  if(!card)return;
+  if(!isTabL()){try{card.scrollIntoView({block:'center'});}catch(e){}}
+  if(concluir){
+    const inp=card.querySelector('.dprod-real,.dprod-dec');
+    if(inp){try{inp.focus({preventScroll:true});inp.select();}catch(e){}}
+    showToast(y?'Confira quantas saíram e toque em Registrar.':'Digite quanto rendeu e toque em Registrar.',{type:'ok'});
+  }
+}
+// producao:fim
 // .
 // .
 // .
