@@ -630,6 +630,75 @@ body.tab-l .tsd-brand{display:flex;flex-direction:column;align-items:flex-start;
 /* . */
 /* . */
 /* ==HML-CSS:contagem== CSS novo do bloco "contagem" entra logo abaixo desta linha */
+/* contagem: início */
+/* contagem: alvos de toque de pelo menos 44 px (sobrescreve o CSS do topo) */
+#s-count .topbar button{min-width:44px;min-height:44px;justify-content:center}
+#s-count .slni{min-height:44px}
+#s-count .srch{padding-right:48px}
+#s-count .srch-clear{width:44px;height:44px;right:0;border-radius:0;background:none;color:var(--tx2);font-size:24px;font-weight:400;align-items:center;justify-content:center}
+#grupo-chips .chip{min-height:44px}
+#count-list .zb,#count-list .repob,#count-list .descob,#count-list .padb,#count-list .btn-obs-toggle{min-height:44px;min-width:44px}
+#count-list .btn-item-menu{width:44px!important;height:44px!important}
+#count-list .btn-assign{min-height:44px;padding:0 8px!important;font-size:13px!important}
+#count-list #btn-add-item-top{min-height:44px}
+#count-bbar .bg_{min-height:44px}
+/* contagem: referência, sugestão de padrão, alerta de anomalia e recontagem no cartão */
+.ctg-ref{display:flex;flex-direction:column;gap:6px}
+.ctg-ref:empty{display:none}
+.ctg-l{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ctg-l-t{font-size:14px;color:var(--tx2);line-height:1.35;min-width:0}
+.ctg-l-t strong{color:var(--tx1);font-weight:500}
+.ctg-eq{min-height:44px;padding:0 14px;border:1px solid var(--acc);background:var(--bg1);color:var(--acc);font-size:14.5px;font-family:inherit;cursor:pointer;border-radius:0;white-space:nowrap;flex-shrink:0}
+.ctg-pad{min-height:44px;width:100%;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px dashed var(--acc);background:var(--acc-bg);color:var(--acc-tx);font-size:14.5px;font-family:inherit;cursor:pointer;border-radius:0;text-align:left}
+.ctg-pad i{font-size:18px;flex-shrink:0}
+.ctg-pad strong{font-weight:500}
+.ctg-av{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;border:1px solid var(--warn-bd);background:var(--warn-bg);color:var(--warn-tx);font-size:14.5px;line-height:1.4}
+.ctg-av>i{font-size:20px;flex-shrink:0}
+.ctg-av-t{flex:1;min-width:170px}
+.ctg-av-b{display:flex;gap:8px;flex-wrap:wrap}
+.ctg-av-b button{min-height:44px;padding:0 14px;border:1px solid var(--bd3);background:var(--bg1);color:var(--tx1);font-size:14.5px;font-family:inherit;cursor:pointer;border-radius:0;white-space:nowrap}
+.ctg-av-b button:first-child{background:var(--acc);border-color:var(--acc);color:#fff}
+.ctg-av.rec{border-color:var(--acc-bd);background:var(--acc-bg);color:var(--acc-tx)}
+.pcard:has(.ctg-av.rec){border-left:4px solid var(--acc)}
+.ctg-st{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--tx2)}
+.ctg-dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex-shrink:0;background:var(--tx2)}
+.ctg-dot.ok{background:#3B6D11}
+.ctg-dot.falta{background:#B42318}
+.ctg-dot.sobra{background:#B7791F}
+.ctg-dot.off{background:none;border:1.5px solid var(--tx2)}
+.ctg-tag{display:inline-block;font-size:13px;line-height:1.2;padding:1px 6px;margin-left:4px;border:1px solid var(--acc);color:var(--acc);white-space:nowrap}
+.chip.ctg-chip-rec{gap:5px;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-tx);font-weight:500}
+.chip.ctg-chip-rec.on{background:var(--acc);color:#fff}
+body.tab-l .pcard.tab-sel .ctg-ref{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 22px}
+body.tab-l .pcard.tab-sel .ctg-av,body.tab-l .pcard.tab-sel .ctg-pad{flex-basis:100%}
+body.tab-l .pcard.tab-sel .ctg-l-t{font-size:15px}
+/* iPad deitado: a referência ocupa uma linha a mais; aperta o cartão e o teclado para continuarem cabendo */
+@media (max-height:900px){body.tab-l #count-list{padding-top:10px!important;gap:8px}body.tab-l #count-list .pcard.tab-sel{padding:12px 18px;gap:8px}body.tab-l #count-list .pcard.tab-sel .deci{font-size:40px;padding:2px 16px 6px}body.tab-l #count-list .pcard.tab-sel .cv{font-size:40px}body.tab-l #count-list .pcard.tab-sel .cbt{width:60px;height:60px}body.tab-l #count-list .pcard.tab-sel .decl{padding-top:6px}body.tab-l #count-list .tab-kp{gap:6px}body.tab-l #count-list .tab-kp button{height:48px}body.tab-l #count-list #tab-kp-wrap{gap:8px!important}body.tab-l #count-list .tab-nav button{min-height:46px}body.tab-l .pcard.tab-sel .ctg-ref{gap:6px 16px}}
+/* Estoque › Resumo: diferença para o Saipos */
+.ctg-dif{display:flex;flex-direction:column;gap:0;padding:0}
+.ctg-dif-top{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--bd3)}
+.ctg-dif-top>div{padding:12px 12px;border-right:1px solid var(--bd3);min-width:0}
+.ctg-dif-top>div:last-child{border-right:none}
+@media (max-width:520px){.ctg-dif-top{grid-template-columns:1fr 1fr}.ctg-dif-top>div:nth-child(2){border-right:none}.ctg-dif-top>div:last-child{grid-column:1/-1;border-top:1px solid var(--bd3)}}
+.ctg-dif-lbl{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--tx2)}
+.ctg-dif-v{font-size:16px;font-weight:600;color:var(--tx1);margin-top:3px;line-height:1.25}
+.ctg-dif-q{font-size:13px;color:var(--tx2);margin-top:2px}
+.ctg-dif-src{font-size:13px;color:var(--tx2);padding:10px 14px;line-height:1.45}
+.ctg-dif-r{display:flex;align-items:center;gap:8px 12px;padding:10px 14px;border-top:1px solid var(--bd3);flex-wrap:wrap}
+.ctg-dif-n{flex:1;min-width:190px}
+.ctg-dif-nome{font-size:15px;color:var(--tx1);line-height:1.3}
+.ctg-dif-sub{font-size:13px;color:var(--tx2);margin-top:2px}
+.ctg-dif-d{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--tx1);margin-top:4px;flex-wrap:wrap}
+.ctg-dif-d strong{font-weight:600}
+.ctg-rec-btn{min-height:44px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd3);background:var(--bg1);color:var(--acc);font-size:14px;font-family:inherit;cursor:pointer;border-radius:0;white-space:nowrap}
+.ctg-rec-btn.on{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-tx)}
+.ctg-dif-mais{min-height:44px;border:none;border-top:1px solid var(--bd3);background:none;color:var(--acc);font-size:14.5px;font-family:inherit;cursor:pointer;text-decoration:underline}
+.ctg-cega{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--bd3)}
+.ctg-dif>.ctg-dif-src+.ctg-cega{border-top:1px solid var(--bd3)}
+.ctg-cega-t{flex:1;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--tx2);line-height:1.4}
+.ctg-cega-t strong{font-size:15px;font-weight:400;color:var(--tx1)}
+.ctg-cega button{min-height:44px;min-width:124px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--bd3);background:var(--bg1);color:var(--tx1);font-size:14.5px;font-family:inherit;cursor:pointer;border-radius:0;flex-shrink:0}
+/* contagem: fim */
 /* . */
 /* . */
 /* . */
@@ -4199,23 +4268,9 @@ async function entrarContagem(lid,slId){
   if(rascunhoSaveTimers[lid]){clearTimeout(rascunhoSaveTimers[lid]);delete rascunhoSaveTimers[lid];}
   // Carrega rascunho mais recente do Firestore
   await carregarRascunho(lid);
-  // Pré-preenche itens não tocados com quantidades padrão salvas
-  const _defaults=qtdsPadrao[lid]||{};
-  if(Object.keys(_defaults).length){
-    if(!counts[lid])counts[lid]={};
-    getProdsLocal(lid).forEach(p=>{
-      if(!counts[lid][p.cod]?.touched&&_defaults[p.cod]!==undefined){
-        if(!counts[lid][p.cod])counts[lid][p.cod]={qty:0,qtyDec:'',note:'',touched:false,foto:null};
-        const def=_defaults[p.cod];
-        if(def.qty!==undefined)counts[lid][p.cod].qty=def.qty;
-        if(def.qtyDec!==undefined)counts[lid][p.cod].qtyDec=def.qtyDec;
-        counts[lid][p.cod].touched=true;
-        counts[lid][p.cod]._fromPadrao=true;
-        marcarDirty(lid,p.cod);
-      }
-    });
-    if((dirtyCods[lid]||new Set()).size)agendarSalvarRascunho(lid);
-  }
+  // contagem: a quantidade padrão virou sugestão no cartão (ctgRefHTML) e não
+  // marca mais o item como contado sozinha — só conta quando alguém confirma.
+  await ctgAoEntrar(lid);
   renderSlNav();renderCount();updTopbarProgress();
   // Cria rascunho inicial se ainda não existir para este local
   if(!rascunhos[lid]){
@@ -4286,15 +4341,17 @@ function renderCount(){
   const nFaltam=contaveis.length-done;
   if(!nFaltam)aSoFaltam=false;
   const chipFalta=nFaltam?`<div class="chip falta ${aSoFaltam?'on':''}" data-action="faltam" title="Mostrar apenas os itens ainda não contados">Faltam (${nFaltam})</div>`:'';
-  chipsEl.innerHTML=chipFalta+grupos.map(g=>{const n=g==='todos'?contaveis.length:contaveis.filter(p=>p.grupo===g).length;
+  chipsEl.innerHTML=chipFalta+ctgChipRecontarHTML(contaveis)+grupos.map(g=>{const n=g==='todos'?contaveis.length:contaveis.filter(p=>p.grupo===g).length;
     return `<div class="chip ${aGrupo===g?'on':''}" data-grupo="${g}" data-action="grupo">${g==='todos'?`Todos (${n})`:`${g} (${n})`}</div>`;
   }).join('');
   chipsEl.querySelectorAll('[data-action="grupo"]').forEach(el=>el.addEventListener('click',()=>setGrupo(el.dataset.grupo)));
   chipsEl.querySelector('[data-action="faltam"]')?.addEventListener('click',toggleSoFaltam);
+  chipsEl.querySelector('[data-action="recontar"]')?.addEventListener('click',ctgToggleSoRecontar);
   let filtrado=contaveis;
   if(aGrupo!=='todos')filtrado=filtrado.filter(p=>p.grupo===aGrupo);
   if(aSoFaltam)filtrado=filtrado.filter(p=>!cnt[p.cod]?.touched);
-  if(sTerm)filtrado=filtrado.filter(p=>p.nome.toLowerCase().includes(sTerm)||p.cod.includes(sTerm));
+  if(ctgSoRecontar)filtrado=filtrado.filter(p=>cnt[p.cod]?.recontar);
+  if(sTerm){const _q=dnorm(sTerm);filtrado=filtrado.filter(p=>dnorm(p.nome).includes(_q)||p.cod.includes(sTerm));} // contagem: busca sem acento
   let h='';
   if(semSpec.length)h+=`<div class="wb"><i class="ti ti-alert-triangle" style="font-size:20px;color:#D97706;flex-shrink:0"></i><div style="font-size:13px;color:#92400E"><strong>${semSpec.length} ${semSpec.length===1?'item':'itens'} sem especificação</strong> — contados em Unidade Saipos.${isAdminRole()?' <button id="btn-gestao-spec" style="font-size:13px;color:var(--acc);background:none;border:none;cursor:pointer;padding:0;text-decoration:underline">Cadastrar especificação →</button>':''}</div></div>`;
   if(!filtrado.length){
@@ -4389,6 +4446,7 @@ function renderCount(){
         <div style="margin-top:5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap">${specBadge}${subs.length?slTag:''}${fromPadraoTag}</div></div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">${checkIco}<button class="btn-item-menu" data-cod="${p.cod}" data-nome="${esc(p.nome)}" aria-label="Mais ações" style="background:var(--bg2);border:.5px solid var(--bd3);border-radius:var(--r2);width:34px;height:34px;cursor:pointer;color:var(--tx2);font-size:18.5px;line-height:1;display:flex;align-items:center;justify-content:center"><i class="ti ti-dots"></i></button></div></div>
       ${ei}
+      ${ctgRefHTML(p.cod)}
       ${linhaValorHTML(p.cod)}
       <div style="display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap">
         <button class="zb ${zbCls} btn-zero" data-cod="${p.cod}">${zbTxt}</button>
@@ -4427,13 +4485,14 @@ function renderCount(){
   cl.querySelectorAll('.btn-cam').forEach(el=>el.addEventListener('click',()=>triggerCam(el.dataset.cod)));
   cl.querySelectorAll('.btn-gal').forEach(el=>el.addEventListener('click',()=>triggerGal(el.dataset.cod)));
   cl.querySelectorAll('.btn-foto').forEach(el=>el.addEventListener('click',()=>openFotoModal(el.dataset.cod)));
-  cl.querySelectorAll('.btn-zero').forEach(el=>el.addEventListener('click',()=>zeroItem(el.dataset.cod)));
+  cl.querySelectorAll('.btn-zero').forEach(el=>el.addEventListener('click',()=>ctgZerar(el.dataset.cod)));
   cl.querySelectorAll('.btn-foto-opts').forEach(el=>el.addEventListener('click',()=>openFotoOpts(el.dataset.cod)));
   cl.querySelectorAll('.btn-obs-toggle').forEach(el=>el.addEventListener('click',()=>toggleCardExtra(el.dataset.cod)));
-  cl.querySelectorAll('.btn-repo').forEach(el=>el.addEventListener('click',()=>toggleReposicao(el.dataset.cod)));
-  cl.querySelectorAll('.btn-desc').forEach(el=>el.addEventListener('click',()=>toggleDescontinuar(el.dataset.cod)));
+  cl.querySelectorAll('.btn-repo').forEach(el=>el.addEventListener('click',()=>ctgDesmarcar(el.dataset.cod,'reposicao')));
+  cl.querySelectorAll('.btn-desc').forEach(el=>el.addEventListener('click',()=>ctgDesmarcar(el.dataset.cod,'descontinuar')));
   cl.querySelectorAll('.btn-item-menu').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();openItemMenu(el.dataset.cod,el.dataset.nome);}));
-  cl.querySelectorAll('.btn-padrao').forEach(el=>el.addEventListener('click',()=>toggleQtdPadrao(el.dataset.cod)));
+  cl.querySelectorAll('.btn-padrao').forEach(el=>el.addEventListener('click',()=>ctgRemoverPadrao(el.dataset.cod)));
+  ctgBind(cl);
   document.getElementById('btn-add-item-top')?.addEventListener('click',openAdicionarItem);
   document.getElementById('btn-gestao-spec')?.addEventListener('click',()=>{gestaoTabId='estoque';gestaoEstTabId='specs';homeTab('gestao');show('s-home');});
   tabCountDecorate(filtrado); // v186: lista + detalhe no iPad deitado
@@ -4513,7 +4572,7 @@ function auditValorHTML(lid,slId){
     return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:.5px solid var(--bd3)${a?';background:#FEF6F6;margin:0 -12px;padding-left:12px;padding-right:12px':''}">
       <div style="min-width:0;flex:1">
         <div style="font-size:14px;color:var(--tx1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.p.nome)}${a?`<span class="bdg" style="background:#FEE2E2;color:#991B1B;margin-left:6px;font-size:11px">${a}</span>`:''}</div>
-        <div style="font-size:11.5px;color:var(--tx2);margin-top:1px">${fmtNum(x.q)} ${esc(x.p.unidade)} × ${brlNum(x.custo)}${x.est!=null?` · Saipos: ${fmtNum(x.est)}`:''}</div>
+        <div style="font-size:11.5px;color:var(--tx2);margin-top:1px">${fmtNum(x.q)} ${esc(x.p.unidade)} × ${brlNum(x.custo)}${x.est!=null&&!ctgCega?` · Saipos: ${fmtNum(x.est)}`:''}</div>
       </div>
       <div style="font-size:14.5px;font-weight:500;white-space:nowrap;${a?'color:#B42318':''}">${brlNum(x.valor)}</div>
     </div>`;
@@ -4546,6 +4605,7 @@ function showAuditoria(onConfirm,scope='sublocal'){
   } else {
     h+=`<div class="cpv"><i class="ti ti-circle-check"></i> Nenhum item pendente ${isLocal?'neste local':'nesta etapa'}.</div>`;
   }
+  h+=ctgAuditHTML(aLocal,isLocal?'__local__':aSublocal); // contagem: recontagens pedidas e ainda não refeitas
   h+=auditValorHTML(aLocal,isLocal?'__local__':aSublocal); // v161: primeiro o dinheiro
   h+=auditSection('Quantidade zero',[...data.pendentes,...data.zerados],'ti-circle-zero','#92400E','Nenhum item zerado.');
   if(FOTOS_ENABLED)h+=auditSection('Sem foto',data.semFoto,'ti-photo-off','var(--tx2)','Todos os itens contados têm foto.');
@@ -4771,6 +4831,7 @@ function markTouched(cod){
   }
   top.appendChild(marca);
   atualizarValorItem(cod); // v160: o R$ do card acompanha a quantidade ao vivo
+  ctgAposValor(cod); // contagem: referência, alerta de anomalia e recontagem
   tabCountRow(cod); // v186: linha da lista lateral acompanha
 }
 function checkRowDone(cod){
@@ -10294,11 +10355,12 @@ function renderConsolidado(c){
   });});
   const entries=Object.entries(totais);
   if(!entries.length){
-    c.innerHTML=hHeader+'<div class="empty"><i class="ti ti-package" style="font-size:39.5px;opacity:.3"></i><span>Nenhum item contado ainda</span></div>'+hReset;
+    c.innerHTML=hHeader+ctgDifSaiposHTML()+'<div class="empty"><i class="ti ti-package" style="font-size:39.5px;opacity:.3"></i><span>Nenhum item contado ainda</span></div>'+hReset;
+    ctgDifSaiposBind(c);
     c.querySelector('#btn-reset-resumo')?.addEventListener('click',reiniciarContagemZero);
     return;
   }
-  let h=hHeader+`<div class="sec">${entries.length} itens contados</div><div class="card">`;
+  let h=hHeader+ctgDifSaiposHTML()+`<div class="sec">${entries.length} itens contados</div><div class="card">`;
   entries.forEach(([nome,d])=>{
     const fotoURL=fotoSrc(d.foto);
     const fEl=FOTOS_ENABLED&&fotoURL?`<img src="${esc(fotoURL)}" style="width:36px;height:36px;border-radius:var(--r2);object-fit:cover" alt="foto"/>`:'';
@@ -10356,6 +10418,7 @@ function renderConsolidado(c){
   }
 
   c.innerHTML=h+hReset;
+  ctgDifSaiposBind(c);
   document.getElementById('btn-copiar-lista')?.addEventListener('click',copiarListaCompras);
   document.getElementById('btn-copiar-desc')?.addEventListener('click',copiarListaDescontinuar);
   c.querySelector('#btn-reset-resumo')?.addEventListener('click',reiniciarContagemZero);
@@ -11665,7 +11728,7 @@ function tabEstadoCod(cod){
 }
 function tabCountRowHTML(p){
   const st=tabEstadoCod(p.cod),q=tabQtdTxt(p.cod);
-  return `<div class="tmd-r ${p.cod===tabCountSel?'sel':''}" id="tcr-${p.cod}" data-tcr="${p.cod}"><span class="tmd-dot ${st==='ok'?'ok':st==='zero'?'zero':''}"></span><div class="tmd-n">${esc(p.nome)}</div><span class="tmd-q ${q?'':'vazio'}">${q?esc(q):'—'}</span></div>`;
+  return `<div class="tmd-r ${p.cod===tabCountSel?'sel':''}" id="tcr-${p.cod}" data-tcr="${p.cod}"><span class="tmd-dot ${st==='ok'?'ok':st==='zero'?'zero':''}"></span><div class="tmd-n">${esc(p.nome)}${ctgTagLinha(p.cod)}</div><span class="tmd-q ${q?'':'vazio'}">${q?esc(q):'—'}</span></div>`;
 }
 function tabCountDecorate(lista){
   const side=document.getElementById('count-side');
@@ -11726,6 +11789,7 @@ function tabCountMover(delta){
 }
 function tabKp(k){
   const cod=tabCountSel;if(!cod)return;
+  if(k==='C')ctgAntesDeLimpar(cod); // contagem: Limpar ganha Desfazer
   const ae=document.activeElement;
   if(ae&&ae.classList&&ae.classList.contains('qty-input-inline'))ae.blur(); // fecha a digitação manual antes
   const spec=getSpec(aLocal,cod);
@@ -11856,6 +11920,431 @@ function tabEtqMarcar(){
 // .
 // .
 // ==HML-JS:contagem== funções novas do bloco "contagem" entram logo abaixo desta linha
+// contagem: início
+// ── contagem: referência ao contar, alerta de anomalia, desfazer, recontagem ──
+// e diferença para o Saipos. Tudo aqui é chamado por ganchos pequenos em
+// entrarContagem, renderCount, markTouched, tabKp, showAuditoria e renderConsolidado.
+var CTG_ANOM_VEZES_MAIOR=5;   // valor ≥ 5× a última contagem do item no local pede confirmação
+var CTG_ANOM_VEZES_MENOR=5;   // valor ≤ 1/5 da última contagem pede confirmação
+var CTG_ANOM_ESPERA_MS=900;   // espera a pessoa parar de digitar antes de perguntar
+var CTG_DIF_LINHAS=8;         // linhas da seção "Diferença para o Saipos" antes do "Mostrar mais"
+var CTG_CEGA_CAMPO='contagemCega'; // guardado em contagem_ativa/cfg_diario (gravação com merge)
+var ctgSoRecontar=false,ctgCega=false,ctgCegaLida=false;
+var ctgAnomVis={},ctgAnomTimers={},ctgHistIdx=null,ctgLocaisCache=null,ctgDifLimite=CTG_DIF_LINHAS;
+try{ctgCega=localStorage.getItem('gesto-ctg-cega')==='1';}catch(e){}
+
+// ── última contagem (historico é só-acréscimo; aqui só se lê) ────────────────
+// Fechamento de local grava {local, ts, itens:{cod:{qty,qtyDec,note}}}; o
+// fechamento geral grava {tipo:'final', itensFinal:[{cod,total,t,f}]} somando a
+// loja toda. O primeiro permite comparar o item NESTE local; o segundo só serve
+// de referência geral, sem "igual à última" nem alerta.
+function ctgIndiceHist(){
+  const h=Array.isArray(historico)?historico:[];
+  const chave=h.length+'|'+(h[0]?h[0].id:'');
+  if(ctgHistIdx&&ctgHistIdx.chave===chave)return ctgHistIdx;
+  const porLocal={},loja={};let finalTs=null,final=null;
+  h.slice().sort((a,b)=>String(b.ts||'').localeCompare(String(a.ts||''))).forEach(e=>{
+    if(!e)return;
+    if(e.tipo==='final'){
+      if(!final&&Array.isArray(e.itensFinal)){final=e;finalTs=e.ts;e.itensFinal.forEach(i=>{if(i&&i.t&&!i.f)loja[String(i.cod)]=Number(i.total)||0;});}
+      return;
+    }
+    if(!e.local||!e.itens)return;
+    const m=porLocal[e.local]||(porLocal[e.local]={});
+    Object.entries(e.itens).forEach(([cod,it])=>{if(!m[cod]&&it)m[cod]={qty:it.qty||0,qtyDec:it.qtyDec||'',ts:e.ts};});
+  });
+  ctgHistIdx={chave,porLocal,loja,finalTs,final};
+  return ctgHistIdx;
+}
+function ctgDiaMes(ts){
+  const d=new Date(ts);if(isNaN(d))return '';
+  return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+}
+function ctgUltima(lid,cod){
+  const r=(ctgIndiceHist().porLocal[lid]||{})[String(cod)];if(!r)return null;
+  const spec=getSpec(lid,cod),prod=getProd(cod);
+  const contador=!!(spec&&spec.modo==='contador');
+  const n=contador?(Number(r.qty)||0):(pf(r.qtyDec||0)||0);
+  const base=contador?(Number(calcV(lid,cod,n))||0):n;
+  const un=contador?(spec.unidContagem||spec.embalagem||''):(prod?prod.unidade:'');
+  return {n,base,contador,txt:(fmtNum(n)+' '+un).trim(),data:ctgDiaMes(r.ts)};
+}
+function ctgUltimaLoja(cod){
+  const ix=ctgIndiceHist();const t=ix.loja[String(cod)];
+  if(t===undefined)return null;
+  const prod=getProd(cod);
+  return {txt:(fmtNum(t)+' '+(prod?prod.unidade:'')).trim(),data:ctgDiaMes(ix.finalTs)};
+}
+function ctgPadrao(lid,cod){
+  const p=(qtdsPadrao[lid]||{})[cod];if(!p)return null;
+  const spec=getSpec(lid,cod),prod=getProd(cod);
+  const contador=!!(spec&&spec.modo==='contador');
+  const n=contador?(Number(p.qty)||0):(pf(p.qtyDec||0)||0);
+  const un=contador?(spec.unidContagem||spec.embalagem||''):(prod?prod.unidade:'');
+  return {n,txt:(fmtNum(n)+' '+un).trim()};
+}
+function ctgValorAtual(lid,cod){ // na unidade em que se conta (não convertida)
+  const d=(counts[lid]||{})[cod];if(!d)return 0;
+  const spec=getSpec(lid,cod);
+  return (spec&&spec.modo==='contador')?(Number(d.qty)||0):(pf(d.qtyDec||0)||0);
+}
+// em quais locais cada item é contado (a soma da loja depende disso)
+function ctgLocaisPorItem(){
+  if(ctgLocaisCache&&Date.now()-ctgLocaisCache.em<3000)return ctgLocaisCache.mapa;
+  const mapa={};
+  locais.forEach(l=>getProdsLocal(l.id).forEach(p=>{(mapa[p.cod]||(mapa[p.cod]=[])).push(l.id);}));
+  ctgLocaisCache={em:Date.now(),mapa};
+  return mapa;
+}
+
+// ── alerta de anomalia ───────────────────────────────────────────────────────
+function ctgAnomalia(lid,cod){
+  const d=(counts[lid]||{})[cod];if(!d||!d.touched)return null;
+  const u=ctgUltima(lid,cod);if(!u||!(u.base>0))return null;
+  const v=qtdBaseDe(lid,cod);if(!(v>0))return null;
+  if(d.anomOk!=null&&Math.abs(Number(d.anomOk)-v)<1e-6)return null; // já confirmado para este valor
+  const r=v/u.base;
+  if(r>=CTG_ANOM_VEZES_MAIOR-1e-9)return {tipo:'maior',txt:`${fmtNum(Math.floor(r+1e-9))} vezes a última contagem (${u.txt}). Está certo?`};
+  if(r<=1/CTG_ANOM_VEZES_MENOR+1e-9)return {tipo:'menor',txt:`${fmtNum(Math.floor(1/r+1e-9))} vezes menos que a última contagem (${u.txt}). Está certo?`};
+  return null;
+}
+
+// ── bloco de referência do cartão (celular) e do detalhe (iPad: é o mesmo cartão) ─
+function ctgRefInner(cod,aoVivo){
+  const lid=aLocal,d=(counts[lid]||{})[cod]||{};
+  let h='';
+  if(d.recontar)h+=`<div class="ctg-av rec"><i class="ti ti-refresh"></i><div class="ctg-av-t"><strong>Recontar.</strong> O gestor pediu para contar este item de novo.</div><div class="ctg-av-b"><button type="button" data-ctg="recok">Já contei, está certo</button></div></div>`;
+  else if(d.recontado)h+=`<div class="ctg-st"><span class="ctg-dot ok"></span>Recontado</div>`;
+  const an=ctgAnomalia(lid,cod);
+  if(an&&!aoVivo)ctgAnomVis[cod]=true;
+  if(an&&ctgAnomVis[cod])h+=`<div class="ctg-av anom" role="alert"><i class="ti ti-alert-triangle"></i><div class="ctg-av-t">${esc(an.txt)}</div><div class="ctg-av-b"><button type="button" data-ctg="anomok">Está certo</button><button type="button" data-ctg="anomfix">Corrigir</button></div></div>`;
+  const pad=!d.touched?ctgPadrao(lid,cod):null;
+  if(pad)h+=`<button type="button" class="ctg-pad" data-ctg="padrao"><i class="ti ti-bookmark"></i><span>Padrão: <strong>${esc(pad.txt)}</strong> · toque para confirmar</span></button>`;
+  const u=ctgUltima(lid,cod);
+  if(u){
+    const igual=d.touched&&Math.abs(ctgValorAtual(lid,cod)-u.n)<1e-6;
+    h+=`<div class="ctg-l"><div class="ctg-l-t">Última contagem: <strong>${esc(u.txt)}</strong>${u.data?` (${u.data})`:''}</div>${igual?'':`<button type="button" class="ctg-eq" data-ctg="igual">Igual à última</button>`}</div>`;
+  }else{
+    const ul=ctgUltimaLoja(cod);
+    if(ul)h+=`<div class="ctg-l"><div class="ctg-l-t">Última contagem: <strong>${esc(ul.txt)}</strong> na loja toda${ul.data?` (${ul.data})`:''}</div></div>`;
+  }
+  if(isAdminRole()&&!ctgCega){
+    const est=estoqueSaiposDe(cod);
+    if(est!=null){
+      const varios=(ctgLocaisPorItem()[cod]||[]).length>1;
+      h+=`<div class="ctg-l"><div class="ctg-l-t">Saipos espera: <strong>${esc(fmtNum(est))} ${esc(getProd(cod)?.unidade||'')}</strong>${varios?' somando todos os locais':''}</div></div>`;
+    }
+  }
+  return h;
+}
+function ctgRefHTML(cod){return `<div class="ctg-ref" id="cr-${cod}">${ctgRefInner(cod,false)}</div>`;}
+function ctgAtualizarRef(cod){
+  const el=document.getElementById('cr-'+cod);
+  if(el)el.innerHTML=ctgRefInner(cod,true);
+}
+// Chamado por markTouched a cada mudança de quantidade (±, digitação, teclado do iPad, zero).
+function ctgAposValor(cod){
+  const lid=aLocal,d=(counts[lid]||{})[cod];if(!d)return;
+  if(d.recontar){delete d.recontar;d.recontado=true;ctgAtualizarChipRecontar();} // quem chama já marca dirty e agenda o salvamento
+  if(d.anomOk!=null&&Math.abs(Number(d.anomOk)-qtdBaseDe(lid,cod))>=1e-6)delete d.anomOk;
+  clearTimeout(ctgAnomTimers[cod]);delete ctgAnomVis[cod];
+  ctgAtualizarRef(cod);
+  if(ctgAnomalia(lid,cod))ctgAnomTimers[cod]=setTimeout(()=>{
+    if(aLocal!==lid||!ctgAnomalia(lid,cod))return;
+    ctgAnomVis[cod]=true;ctgAtualizarRef(cod);
+  },CTG_ANOM_ESPERA_MS);
+}
+function ctgSalvarItem(lid,cod){marcarDirty(lid,cod);agendarSalvarRascunho(lid);}
+// aplica uma quantidade (na unidade de contagem) pelo mesmo caminho da digitação
+function ctgAplicarValor(cod,n){
+  if(!(n>0)){ctgZerarBase(cod);return;}
+  const spec=getSpec(aLocal,cod);
+  if(spec&&spec.modo==='contador'){commitQtyInput(cod,String(Math.round(n)));}
+  else{
+    const el=document.querySelector(`#pc-${cod} .inp-dec`);
+    if(el){el.value=String(Math.round(n*Math.pow(10,Number(el.dataset.casas)||0)));chgDecPos(cod,el);chgDecPosBlur();}
+  }
+  if(typeof tabKpNovo!=='undefined')tabKpNovo=true; // iPad: o próximo dígito começa um número novo
+}
+function ctgBind(cl){
+  if(!cl||cl._ctgBound)return;cl._ctgBound=true;
+  cl.addEventListener('click',e=>{
+    const b=e.target.closest('[data-ctg]');if(!b)return;
+    const card=b.closest('.pcard');if(!card||!card.id)return;
+    const cod=card.id.slice(3),lid=aLocal,a=b.dataset.ctg;
+    if(!counts[lid])counts[lid]={};
+    if(!counts[lid][cod])counts[lid][cod]={qty:0,qtyDec:'',note:'',touched:false,foto:null};
+    const d=counts[lid][cod];
+    if(a==='igual'){const u=ctgUltima(lid,cod);if(u)ctgAplicarValor(cod,u.n);}
+    else if(a==='padrao'){const p=ctgPadrao(lid,cod);if(p)ctgAplicarValor(cod,p.n);}
+    else if(a==='anomok'){d.anomOk=qtdBaseDe(lid,cod);delete ctgAnomVis[cod];ctgSalvarItem(lid,cod);ctgAtualizarRef(cod);}
+    else if(a==='anomfix'){
+      const spec=getSpec(lid,cod);
+      if(spec&&spec.modo==='contador'){if(isTabL())tabKpNovo=true;else openQtyInput(cod);}
+      else{
+        // maquininha: dígito novo entraria atrás do número errado; então volta a zero
+        // (item fica "não contado" até digitar de novo — zero digitado não conta)
+        const el=card.querySelector('.inp-dec');
+        if(el){el.value='0';chgDecPos(cod,el);if(!isTabL())el.focus();}
+        if(typeof tabKpNovo!=='undefined')tabKpNovo=true;
+      }
+    }
+    else if(a==='recok'){delete d.recontar;d.recontado=true;ctgSalvarItem(lid,cod);ctgAtualizarRef(cod);ctgAtualizarChipRecontar();tabCountRow(cod);}
+  });
+}
+
+// ── quantidade padrão: sugestão, não contagem ────────────────────────────────
+// Rascunhos abertos antes desta versão têm itens pré-preenchidos com touched=true
+// e _fromPadrao=true sem ninguém ter confirmado: voltam a "não contado" (o padrão
+// reaparece como sugestão). Se o valor já difere do padrão, alguém mexeu: fica.
+async function ctgAoEntrar(lid){
+  ctgSoRecontar=false;ctgAnomVis={};ctgLocaisCache=null;
+  const cnt=counts[lid]||{};let mudou=false;
+  Object.keys(cnt).forEach(cod=>{
+    const d=cnt[cod];if(!d||!d._fromPadrao)return;
+    const p=ctgPadrao(lid,cod);
+    if(d.touched&&p&&Math.abs(ctgValorAtual(lid,cod)-p.n)<1e-6){d.touched=false;d.qty=0;d.qtyDec='';}
+    delete d._fromPadrao;marcarDirty(lid,cod);mudou=true;
+  });
+  if(mudou)agendarSalvarRascunho(lid);
+  await ctgLerCega();
+}
+
+// ── contagem cega (config do gestor em cfg_diario, gravada com merge) ─────────
+async function ctgLerCega(){
+  if(ctgCegaLida||!isAdminRole()||!firebaseReady||!currentUser)return ctgCega;
+  ctgCegaLida=true;
+  try{
+    const doc=await db.collection(RASCUNHO_COL).doc(DIARIO_CFG_DOC).get();
+    ctgCega=!!(doc.exists&&doc.data()[CTG_CEGA_CAMPO]);
+    try{localStorage.setItem('gesto-ctg-cega',ctgCega?'1':'0');}catch(e){}
+  }catch(e){ctgCegaLida=false;}
+  return ctgCega;
+}
+async function ctgDefinirCega(v){
+  if(!isAdminRole())return;
+  const antes=ctgCega;ctgCega=!!v;ctgCegaLida=true;
+  try{localStorage.setItem('gesto-ctg-cega',ctgCega?'1':'0');}catch(e){}
+  try{
+    if(firebaseReady&&currentUser)await db.collection(RASCUNHO_COL).doc(DIARIO_CFG_DOC).set({[CTG_CEGA_CAMPO]:ctgCega},{merge:true});
+    showToast(ctgCega?'Contagem cega ligada: o esperado do Saipos não aparece ao contar':'Contagem cega desligada',{type:'ok',icon:'ti-eye-off'});
+  }catch(e){ctgCega=antes;showToast('Não consegui salvar a contagem cega. Tente de novo.',{type:'err'});}
+  ctgDifSaiposRedesenhar();
+}
+
+// ── desfazer ─────────────────────────────────────────────────────────────────
+function ctgFoto(lid,cod){const d=(counts[lid]||{})[cod];return d?JSON.parse(JSON.stringify(d)):null;}
+function ctgRestaurar(lid,cod,foto){
+  if(!counts[lid])counts[lid]={};
+  counts[lid][cod]=foto||{qty:0,qtyDec:'',note:'',touched:false,foto:null};
+  ctgSalvarItem(lid,cod);
+  if(lid===aLocal&&document.getElementById('s-count')?.classList.contains('on')){rerenderCountKeepScroll();updTopbarProgress();renderSlNav();}
+  showToast('Desfeito',{type:'ok'});
+}
+// zeroItem só zera o campo decimal quando existe especificação "decimal"; item
+// sem especificação também é digitado em decimal e ficava com o número antigo.
+function ctgZerarBase(cod){
+  zeroItem(cod);
+  if(getSpec(aLocal,cod))return;
+  const casas=casasDaUnidade(getProd(cod)?.unidade),d=counts[aLocal][cod];
+  d.qtyDec=fmtFixo(0,casas);
+  const di=document.querySelector(`.inp-dec[data-cod="${cod}"]`);if(di)di.value=fmtFixo(0,casas);
+  const dh=document.getElementById('dh-'+cod);if(dh)dh.textContent='';
+  markTouched(cod);ctgSalvarItem(aLocal,cod);
+}
+function ctgZerar(cod){
+  const lid=aLocal,antes=ctgFoto(lid,cod);
+  ctgZerarBase(cod);
+  if(typeof tabKpNovo!=='undefined')tabKpNovo=true;
+  showToast(`${getProd(cod)?.nome||'Item'}: marcado como zero`,{type:'ok',icon:'ti-circle-zero',undo:()=>ctgRestaurar(lid,cod,antes)});
+}
+// teclado do iPad: "Limpar" apagava o número sem volta
+function ctgAntesDeLimpar(cod){
+  const lid=aLocal,antes=ctgFoto(lid,cod);
+  if(!antes||!antes.touched||!(ctgValorAtual(lid,cod)>0))return;
+  setTimeout(()=>showToast('Número apagado',{type:'ok',icon:'ti-eraser',undo:()=>ctgRestaurar(lid,cod,antes)}),0);
+}
+// chips "Comprar ✓" / "Descontinuar ✓": um toque desmarca
+function ctgDesmarcar(cod,campo){
+  const f=campo==='reposicao'?toggleReposicao:toggleDescontinuar;
+  f(cod);
+  if((counts[aLocal]||{})[cod]?.[campo])return; // marcou (não é o caso do chip), nada a desfazer
+  showToast(campo==='reposicao'?'Marcação de compra removida':'Marcação de descontinuar removida',{type:'ok',icon:campo==='reposicao'?'ti-shopping-cart':'ti-ban',undo:()=>f(cod)});
+}
+function ctgRemoverPadrao(cod){
+  const lid=aLocal,antes=(qtdsPadrao[lid]||{})[cod];
+  toggleQtdPadrao(cod);
+  if(!antes||(qtdsPadrao[lid]||{})[cod])return;
+  showToast('Quantidade padrão removida',{type:'ok',icon:'ti-bookmark',undo:()=>{
+    if(!qtdsPadrao[lid])qtdsPadrao[lid]={};
+    qtdsPadrao[lid][cod]=antes;salvar();
+    if(lid===aLocal)rerenderCountKeepScroll();
+    showToast('Quantidade padrão de volta',{type:'ok',icon:'ti-bookmark'});
+  }});
+}
+
+// ── recontagem pedida pelo gestor ────────────────────────────────────────────
+// A marca mora no próprio item do rascunho do local (contagem_ativa/<local>,
+// counts.<cod>.recontar), que qualquer usuário ativo lê e grava: o contador vê
+// e, ao contar de novo, a marca sai.
+function ctgChipRecontarHTML(prods){
+  const cnt=counts[aLocal]||{};
+  const n=prods.filter(p=>cnt[p.cod]?.recontar).length;
+  if(!n){ctgSoRecontar=false;return '';}
+  return `<div class="chip ctg-chip-rec ${ctgSoRecontar?'on':''}" data-action="recontar" title="Mostrar só os itens que o gestor pediu para recontar"><i class="ti ti-refresh"></i>Recontar (${n})</div>`;
+}
+function ctgToggleSoRecontar(){
+  ctgSoRecontar=!ctgSoRecontar;renderCount();
+  const cl=document.getElementById('count-list');if(cl)cl.scrollTop=0;
+}
+function ctgAtualizarChipRecontar(){
+  const el=document.querySelector('#grupo-chips [data-action="recontar"]');if(!el||!aLocal)return;
+  const cnt=counts[aLocal]||{};
+  const n=getProdsSublocal(aLocal,aSublocal).filter(p=>cnt[p.cod]?.recontar).length;
+  el.innerHTML=n?`<i class="ti ti-refresh"></i>Recontar (${n})`:'<i class="ti ti-check"></i>Recontagem feita';
+}
+function ctgTagLinha(cod){return (counts[aLocal]||{})[cod]?.recontar?' <span class="ctg-tag">recontar</span>':'';}
+function ctgAuditHTML(lid,slId){
+  const prods=slId==='__local__'?getProdsLocal(lid):getProdsSublocal(lid,slId),cnt=counts[lid]||{};
+  const pend=prods.filter(p=>cnt[p.cod]?.recontar);
+  if(!pend.length)return '';
+  return `<div class="wb"><i class="ti ti-refresh" style="font-size:20px;color:#D97706;flex-shrink:0"></i><div style="font-size:13px;color:#92400E"><strong>${pend.length} ${pend.length===1?'item com recontagem pedida':'itens com recontagem pedida'}</strong> e ainda não contado${pend.length===1?'':'s'} de novo: ${esc(pend.slice(0,6).map(p=>p.nome).join(', '))}${pend.length>6?` e mais ${pend.length-6}`:''}.</div></div>`;
+}
+// lista [{lid,cod}] das recontagens ainda não feitas (para quem quiser avisar em outras telas)
+function ctgRecontagensPendentes(){
+  const out=[];
+  Object.entries(counts||{}).forEach(([lid,ps])=>Object.entries(ps||{}).forEach(([cod,d])=>{if(d&&d.recontar)out.push({lid,cod});}));
+  return out;
+}
+function ctgRecontagemPedida(cod){return ctgRecontagensPendentes().some(x=>x.cod===String(cod));}
+async function ctgGravarRecontar(lid,cod,ligar){
+  if(!counts[lid])counts[lid]={};
+  if(!counts[lid][cod])counts[lid][cod]={qty:0,qtyDec:'',note:'',touched:false,foto:null};
+  const d=counts[lid][cod];
+  if(ligar){d.recontar=true;delete d.recontado;}else delete d.recontar;
+  espelharCountsLocal();
+  if(!firebaseReady||!currentUser)return;
+  const FV=firebase.firestore.FieldValue,FP=firebase.firestore.FieldPath;
+  const ref=db.collection(RASCUNHO_COL).doc(lid);
+  try{
+    // só os dois campos do item: não mexe em quem está contando nem no resto do rascunho
+    await ref.update(new FP('counts',cod,'recontar'),ligar?true:FV.delete(),new FP('counts',cod,'recontado'),ligar?FV.delete():(d.recontado?true:FV.delete()));
+  }catch(e){
+    if(e&&e.code==='not-found'){if(ligar){marcarDirty(lid,cod);await salvarRascunhoImediato(lid);}} // local ainda sem rascunho
+    else{console.warn('recontagem:',e);showToast('Não consegui salvar o pedido de recontagem. Tente de novo.',{type:'err'});}
+  }
+}
+function ctgPedirRecontagem(cod){
+  if(!isAdminRole())return;
+  cod=String(cod);
+  const p=getProd(cod),nome=p?p.nome:cod;
+  const lids=(ctgLocaisPorItem()[cod]||[]).slice();
+  if(!lids.length){showToast('Este item não está em nenhum local de contagem.',{type:'err'});return;}
+  const ligados=lids.filter(lid=>(counts[lid]||{})[cod]?.recontar);
+  if(ligados.length){ // já pedido: o mesmo botão cancela
+    ligados.forEach(lid=>ctgGravarRecontar(lid,cod,false));
+    showToast(`Pedido de recontagem cancelado: ${nome}`,{type:'ok',icon:'ti-refresh',undo:()=>{ligados.forEach(lid=>ctgGravarRecontar(lid,cod,true));ctgDifSaiposRedesenhar();}});
+  }else{
+    lids.forEach(lid=>ctgGravarRecontar(lid,cod,true));
+    const onde=lids.map(lid=>getLocal(lid).nome);
+    showToast(`Recontagem pedida: ${nome} em ${onde.length>2?onde.length+' locais':onde.join(' e ')}`,{type:'ok',icon:'ti-refresh',undo:()=>{lids.forEach(lid=>ctgGravarRecontar(lid,cod,false));ctgDifSaiposRedesenhar();}});
+  }
+  ctgDifSaiposRedesenhar();
+}
+
+// ── diferença contado × Saipos ───────────────────────────────────────────────
+// De onde vem o "contado":
+//  1. contagem atual, se houver item já contado em TODOS os locais em que ele
+//     mora (somar um item contado só em parte dos locais daria "falta" falsa);
+//  2. senão, o fechamento geral mais recente do histórico (tipo 'final').
+function ctgContagemBase(){
+  const porItem=ctgLocaisPorItem(),totais={};let algum=false;
+  Object.keys(porItem).forEach(cod=>{
+    const lids=porItem[cod];
+    if(!lids.every(lid=>(counts[lid]||{})[cod]?.touched))return;
+    totais[cod]=+lids.reduce((s,lid)=>s+(qtdBaseDe(lid,cod)||0),0).toFixed(4);algum=true;
+  });
+  if(algum)return {fonte:'atual',quando:dataFimContagem?new Date(dataFimContagem).toISOString():null,nome:null,totais};
+  const ix=ctgIndiceHist();
+  if(ix.final&&Object.keys(ix.loja).length)return {fonte:'fechada',quando:ix.finalTs,nome:ix.final.nome||null,totais:{...ix.loja}};
+  return null;
+}
+// CONTRATO (usado também pelo painel do gestor): devolve
+//   [{cod,nome,un,contado,saipos,dif,valor}]
+// dif = contado − saipos (negativo = falta, positivo = sobra), na unidade do Saipos;
+// valor = dif × custo médio, em R$ (0 quando o item não tem custo na base);
+// só itens com estoque Saipos conhecido; ordenado por |valor| decrescente.
+// O array leva ainda .fonte ('atual' | 'fechada' | null), .quando (ISO ou null) e .nome.
+// Para quem não é gestor devolve [] (a regra do Firestore nem entrega o estoque).
+function diferencasContagem(){
+  const out=[];out.fonte=null;out.quando=null;out.nome=null;
+  if(!isAdminRole()||!Object.keys(ESTOQUE_SAIPOS||{}).length)return out;
+  const src=ctgContagemBase();if(!src)return out;
+  Object.entries(src.totais).forEach(([cod,contado])=>{
+    const saipos=estoqueSaiposDe(cod);if(saipos==null)return;
+    const p=getProd(cod);if(!p||isNaoControlado(cod))return;
+    const e=ESTOQUE_SAIPOS[String(cod)];if(e&&e.controla===false)return;
+    const dif=+(contado-saipos).toFixed(4);
+    const custo=custoMedioDe(cod);
+    out.push({cod:String(cod),nome:p.nome,un:p.unidade,contado,saipos,dif,valor:custo?+(dif*custo).toFixed(2):0});
+  });
+  out.sort((a,b)=>Math.abs(b.valor)-Math.abs(a.valor)||Math.abs(b.dif)-Math.abs(a.dif)||a.nome.localeCompare(b.nome,'pt-BR'));
+  out.fonte=src.fonte;out.quando=src.quando;out.nome=src.nome;
+  return out;
+}
+function ctgDifSaiposInner(){
+  const lista=diferencasContagem();
+  const cegaBtn=`<div class="ctg-cega"><div class="ctg-cega-t"><strong>Contagem cega</strong><span>Quando ligada, o esperado do Saipos não aparece no cartão do item na hora de contar.</span></div><button type="button" id="ctg-cega-btn" aria-pressed="${ctgCega?'true':'false'}"><span class="ctg-dot ${ctgCega?'ok':'off'}"></span>${ctgCega?'Ligada':'Desligada'}</button></div>`;
+  if(!lista.length)return `<div class="sec">Diferença para o Saipos</div><div class="card ctg-dif"><div class="ctg-dif-src">${Object.keys(ESTOQUE_SAIPOS||{}).length?'Ainda não há contagem para comparar com o Saipos. Aparece aqui quando um item estiver contado em todos os locais em que ele fica.':'O estoque do Saipos ainda não foi carregado.'}</div>${cegaBtn}</div>`;
+  const faltas=lista.filter(x=>x.dif<0),sobras=lista.filter(x=>x.dif>0),iguais=lista.length-faltas.length-sobras.length;
+  const vF=faltas.reduce((s,x)=>s+x.valor,0),vS=sobras.reduce((s,x)=>s+x.valor,0),saldo=vF+vS;
+  const dif=lista.filter(x=>x.dif!==0);
+  const mostra=dif.slice(0,ctgDifLimite);
+  const origem=lista.fonte==='atual'
+    ?`Contagem atual: ${lista.length} ${lista.length===1?'item já contado':'itens já contados'} em todos os locais em que ${lista.length===1?'fica':'ficam'}.`
+    :`Último fechamento${lista.nome?': '+esc(lista.nome):''}${lista.quando?' ('+ctgDiaMes(lista.quando)+')':''}. A contagem atual ainda não tem item completo.`;
+  const saiposEm=estoqueSaiposEm?` Estoque do Saipos de ${ctgDiaMes(estoqueSaiposEm)}.`:'';
+  const linha=x=>{
+    const falta=x.dif<0,ped=ctgRecontagemPedida(x.cod);
+    return `<div class="ctg-dif-r">
+      <div class="ctg-dif-n"><div class="ctg-dif-nome">${esc(x.nome)}</div>
+        <div class="ctg-dif-sub">Contado ${esc(fmtNum(x.contado))} ${esc(x.un)} · Saipos ${esc(fmtNum(x.saipos))} ${esc(x.un)}</div>
+        <div class="ctg-dif-d"><span class="ctg-dot ${falta?'falta':'sobra'}"></span>${falta?'falta':'sobra'} ${esc(fmtNum(Math.abs(x.dif)))} ${esc(x.un)}${x.valor?` · <strong>${brlNum(Math.abs(x.valor))}</strong>`:' · sem custo na base'}</div></div>
+      <button type="button" class="ctg-rec-btn ${ped?'on':''}" data-rec="${esc(x.cod)}">${ped?'<i class="ti ti-check"></i>Recontagem pedida':'<i class="ti ti-refresh"></i>Pedir recontagem'}</button>
+    </div>`;
+  };
+  return `<div class="sec">Diferença para o Saipos</div>
+  <div class="card ctg-dif">
+    <div class="ctg-dif-top">
+      <div><div class="ctg-dif-lbl"><span class="ctg-dot falta"></span>Falta</div><div class="ctg-dif-v">${brlNum(Math.abs(vF))}</div><div class="ctg-dif-q">${faltas.length} ${faltas.length===1?'item':'itens'}</div></div>
+      <div><div class="ctg-dif-lbl"><span class="ctg-dot sobra"></span>Sobra</div><div class="ctg-dif-v">${brlNum(vS)}</div><div class="ctg-dif-q">${sobras.length} ${sobras.length===1?'item':'itens'}</div></div>
+      <div><div class="ctg-dif-lbl">Saldo</div><div class="ctg-dif-v">${saldo<0?'falta ':saldo>0?'sobra ':''}${brlNum(Math.abs(saldo))}</div><div class="ctg-dif-q">${iguais} ${iguais===1?'item bate':'itens batem'}</div></div>
+    </div>
+    <div class="ctg-dif-src">${origem}${saiposEm} "Falta" = contamos menos do que o Saipos espera; "sobra" = contamos mais.</div>
+    ${mostra.map(linha).join('')}
+    ${dif.length>mostra.length?`<button type="button" class="ctg-dif-mais" id="ctg-dif-mais">Mostrar mais (${dif.length-mostra.length})</button>`:''}
+    ${cegaBtn}
+  </div>`;
+}
+function ctgDifSaiposHTML(){
+  if(!isAdminRole())return '';
+  return `<div id="ctg-dif-box" style="display:flex;flex-direction:column;gap:inherit">${ctgDifSaiposInner()}</div>`;
+}
+function ctgDifSaiposRedesenhar(){
+  const box=document.getElementById('ctg-dif-box');
+  if(box)box.innerHTML=ctgDifSaiposInner();
+}
+function ctgDifSaiposBind(c){
+  const box=c&&c.querySelector('#ctg-dif-box');if(!box)return;
+  box.addEventListener('click',e=>{
+    const r=e.target.closest('[data-rec]');
+    if(r){ctgPedirRecontagem(r.dataset.rec);return;}
+    if(e.target.closest('#ctg-dif-mais')){ctgDifLimite+=20;ctgDifSaiposRedesenhar();return;}
+    if(e.target.closest('#ctg-cega-btn')){ctgDefinirCega(!ctgCega);}
+  });
+  if(!ctgCegaLida){const era=ctgCega;ctgLerCega().then(v=>{if(v!==era)ctgDifSaiposRedesenhar();});}
+}
+// contagem: fim
 // .
 // .
 // .
