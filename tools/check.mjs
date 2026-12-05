@@ -6,7 +6,7 @@
 // e não existe fallback. Este script roda em segundos e torna isso impossível
 // de publicar sem querer.
 //
-// Uso:  node tools/check.mjs
+// Uso:  node tools/check.mjs [arquivo]
 // No push:  git config core.hooksPath tools/githooks   (uma vez por clone)
 
 import { readFileSync, writeFileSync, unlinkSync } from 'node:fs';
@@ -16,7 +16,9 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
-const arquivo = join(raiz, 'index.html');
+// sem argumento confere o app de produção (index.html); com argumento, o arquivo indicado
+// (ex.: node tools/check.mjs homolog/app/index.html — a versão em homologação)
+const arquivo = process.argv[2] ? join(process.cwd(), process.argv[2]) : join(raiz, 'index.html');
 const html = readFileSync(arquivo, 'utf8');
 
 const erros = [];

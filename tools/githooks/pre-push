@@ -6,7 +6,9 @@
 # parser decimal, fechamento). Para pular num caso excepcional: git push --no-verify
 
 echo "Verificando o app antes de publicar..."
-if ! node "$(git rev-parse --show-toplevel)/tools/check.mjs"; then
+RAIZ="$(git rev-parse --show-toplevel)"
+CANDIDATA="$RAIZ/homolog/app/index.html"
+if ! node "$RAIZ/tools/check.mjs" || { [ -f "$CANDIDATA" ] && ! (cd "$RAIZ" && node tools/check.mjs homolog/app/index.html); }; then
   echo "Push abortado. Corrija os erros acima (ou use --no-verify se souber o que está fazendo)."
   exit 1
 fi
