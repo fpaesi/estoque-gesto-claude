@@ -7021,7 +7021,8 @@ function etqPrazos(cod){
   let padrao=(ov.padrao&&dias[ov.padrao])?ov.padrao:null;
   if(!padrao)padrao=ETQ_CONS_ORD.find(c=>dias[c])||null;
   if(fab&&!padrao)padrao=ETQ_CONS[ov.padrao]?ov.padrao:'R';
-  return {dias,padrao,proprio:!!padrao,bloq,fab};
+  const vigiar=ov.vigiar===true||ov.vigiar==='1'||ov.vigiar==='true'; // item caro: vencido pede resposta
+  return {dias,padrao,proprio:!!padrao,bloq,fab,vigiar};
 }
 // ══ v185: EVENTOS DE MANUSEIO (Diário › Manuseio) ═══════════════════════════
 // A etiqueta é da TRANSIÇÃO de estado, não do item: cada manuseio que muda o
@@ -7348,9 +7349,9 @@ function etqSegHTML(){
   return `<div class="etq-seg" id="etq-modo" style="margin-bottom:8px"><div class="${etqModo==='registrar'?'on':''}" data-em="registrar"><i class="ti ti-printer" style="font-size:14.5px"></i> Registrar</div><div class="${etqModo==='acompanhar'?'on':''}" data-em="acompanhar"><i class="ti ti-table" style="font-size:14.5px"></i> Acompanhar</div></div>`;
 }
 function etqWireSeg(c){c.querySelectorAll('[data-em]').forEach(el=>el.addEventListener('click',()=>{etqModo=el.dataset.em;renderEtq();}));}
-// Acompanhamento: lotes em aberto dos últimos 14 dias, separados em Vencidos ·
-// Vencem hoje · Próximos dias, com filtro por evento. Lote vencido ganha "Dar
-// baixa" e "Já foi usado" (ver etqBaixar, no bloco "inicio" no fim do script).
+// Acompanhamento: lotes dos últimos 14 dias em Vencem hoje · Próximos dias, com
+// filtro por evento. Lote vencido some sozinho; só item vigiado fica em
+// "Vencidos" com "Dar baixa" e "Já foi usado" (ver etqLotes, no bloco "inicio").
 async function renderEtqAcomp(c){
   c.innerHTML=etqSegHTML()+'<div class="empty" style="padding:20px"><span>Carregando…</span></div>';
   etqWireSeg(c);
@@ -7667,7 +7668,7 @@ function renderGetqItens(el){
     const proc=PROC_GRUPOS.includes(x.grupo),cont=ehContavel(x.unidade);
     h+=`<div class="card getq-item" data-cod="${esc(cod)}" style="${pz.bloq?'opacity:.6':pz.padrao?'':'border-left:3px solid #F59E0B'}">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div style="font-size:15px;font-weight:400;line-height:1.25">${esc(x.nome)}</div>${pz.bloq?'<span class="sb-mis" style="flex-shrink:0;background:var(--bg2);color:var(--tx2);border-color:var(--bd3)">não etiquetar</span>':pz.fab?'<span class="sb-dec" style="flex-shrink:0">validade do fabricante</span>':pz.padrao?'':'<span class="sb-mis" style="flex-shrink:0">sem prazo</span>'}</div>
-      <div style="display:flex;gap:12px;margin:4px 0 6px;font-size:13px;color:var(--tx2)"><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" data-f="bloq" ${pz.bloq?'checked':''} style="width:16px;height:16px;accent-color:var(--acc)"/> Não etiquetar</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" data-f="fab" ${pz.fab?'checked':''} style="width:16px;height:16px;accent-color:var(--acc)"/> Validade do fabricante (digitada ao imprimir)</label></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px 12px;margin:4px 0 6px;font-size:13px;color:var(--tx2)"><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" data-f="bloq" ${pz.bloq?'checked':''} style="width:16px;height:16px;accent-color:var(--acc)"/> Não etiquetar</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" data-f="fab" ${pz.fab?'checked':''} style="width:16px;height:16px;accent-color:var(--acc)"/> Validade do fabricante (digitada ao imprimir)</label><label style="display:flex;align-items:center;gap:5px"><input type="checkbox" data-f="vigiar" ${pz.vigiar?'checked':''} style="width:16px;height:16px;accent-color:var(--acc)"/> Cobrar resposta se vencer (item caro)</label></div>
       <div style="font-size:12px;color:var(--tx2);margin-bottom:6px">${esc(x.grupo)} · ${esc(unidSigla(x.unidade))}</div>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;align-items:end">
         ${ETQ_CONS_ORD.map(c=>`<label style="font-size:11.5px;color:var(--tx2)">${ETQ_CONS[c].nome}<input type="text" inputmode="numeric" data-c="${c}" value="${esc(ov[c]??'')}" placeholder="—" ${inp}/></label>`).join('')}
@@ -7694,6 +7695,7 @@ function renderGetqItens(el){
       const pb=card.querySelector('input[data-b="base"]');if(pb)o.base=pb.value.trim();
       const fb=card.querySelector('input[data-f="bloq"]'),ff=card.querySelector('input[data-f="fab"]');
       o.bloq=!!(fb&&fb.checked);o.fab=!!(ff&&ff.checked);
+      const fv=card.querySelector('input[data-f="vigiar"]');o.vigiar=!!(fv&&fv.checked);
       cfg.itens[cod]=o;getqSalvar();
     };
     // redesenha só este card (foco/rolagem ficam no lugar) e atualiza os contadores
@@ -12202,6 +12204,11 @@ document.addEventListener('click',async e=>{
 //   · "Dar baixa"    → { tipo:'desperdicio', motivo:'Vencido', etqId, qtd } — é
 //     um desperdício de verdade: entra na fila do Saipos como qualquer outro.
 // A lista de lotes ignora toda etiqueta que tenha um desses apontando para ela.
+// Lote que passa da validade SAI DA LISTA SOZINHO, sem pedir resposta e sem lançar
+// nada: cobrar um toque por pote só gerava clique apressado e desperdício falso.
+// A exceção são os poucos itens que o gestor marca como "vigiados" (Gestão ›
+// Etiquetas): esses ficam em "Vencidos" até alguém dar baixa ou dizer que usou.
+// Descarte de verdade se lança em Diário › Desperdício, na hora do descarte.
 // Se o gestor cancelar o desperdício no Diário, o lote volta a aparecer.
 const ETQ_BAIXA_TIPO='etq_baixa';
 const INI_LOTES_DIAS=14; // mesma janela inicial do Acompanhar
@@ -12234,7 +12241,26 @@ function etqLotes(){
   const regs=etqRegsConhecidos(),fora=new Set();
   regs.forEach(r=>{if(r.etqId&&r.status!=='cancelado'&&(r.tipo===ETQ_BAIXA_TIPO||r.tipo==='desperdicio'))fora.add(r.etqId);});
   etqBaixaPend.forEach((v,k)=>fora.add(k));
-  return regs.filter(r=>r.tipo==='etiqueta'&&r.status!=='cancelado'&&r.id&&r.item&&r.item.cod&&!fora.has(r.id));
+  const agora=Date.now();
+  return regs.filter(r=>r.tipo==='etiqueta'&&r.status!=='cancelado'&&r.id&&r.item&&r.item.cod&&!fora.has(r.id)
+    &&!(r.validade&&r.validade<agora&&!etqVigiado(r.item.cod)));
+}
+function etqVigiado(cod){try{return !!etqPrazos(cod).vigiar;}catch(e){return false;}}
+// Conferência física diária: uma rotina, um toque — no lugar de uma resposta por lote.
+const ROT_VALIDADES_ID='r-validades';
+function etqTemRotinaValidades(){return (rotinasCfg||[]).some(r=>r.id===ROT_VALIDADES_ID||/validade/i.test(r.nome||''));}
+async function etqCriarRotinaValidades(){
+  if(!isAdminRole())return;
+  await ensureRotinasCfg(true); // parte sempre da lista mais recente, para não apagar rotina de ninguém
+  if(etqTemRotinaValidades()){showToast('Essa rotina já existe.');return;}
+  const cat=ROT_CATS.includes('Vigilância sanitária')?'Vigilância sanitária':(ROT_CATS[0]||null);
+  rotinasCfg.push({id:ROT_VALIDADES_ID,nome:'Conferir validades',cat,desc:'Olhar as etiquetas uma vez por dia. O que vence hoje vai para a frente; o que venceu é descartado e lançado no Diário.',
+    setor:'Todos',hora:null,freq:'semanal',dias:DIAS_UTEIS.slice(),meses:null,mDia:null,mSemana:null,mDow:null,
+    itens:[{id:'i0',texto:'Geladeiras e câmara fria: etiquetas conferidas'},{id:'i1',texto:'Bancadas e estoque seco: etiquetas conferidas'},{id:'i2',texto:'Vencido foi descartado e lançado em Diário › Desperdício'}],
+    vinculo:null,critico:false,exigeFoto:false,ativo:true,ordem:rotinasCfg.length});
+  await salvarRotinasCfg();
+  showToast('Rotina criada. Ajuste horário e dias em Gestão › Rotinas.',{type:'ok'});
+  etqRefrescarTelas();
 }
 function etqLoteEstado(r,agora){
   if(!r.validade)return 'prox';
@@ -12348,7 +12374,7 @@ function etqLoteHTML(r,estado){
   const valor=estado==='vencido'?etqLoteValor(r):null;
   const acoes=estado==='vencido'
     ?`<div class="la"><button type="button" class="bx" data-lb="descarte" data-lid="${esc(r.id)}">Dar baixa</button><button type="button" data-lb="usado" data-lid="${esc(r.id)}">Já foi usado</button></div>`
-    :estado==='hoje'?`<div class="la"><button type="button" data-lb="usado" data-lid="${esc(r.id)}">Já foi usado</button></div>`:'';
+    :(estado==='hoje'&&etqVigiado(r.item.cod))?`<div class="la"><button type="button" data-lb="usado" data-lid="${esc(r.id)}">Já foi usado</button></div>`:'';
   return `<div class="etq-lote ${estado}">
     <div class="lt"><i class="ti ${ev.icon}" style="font-size:20px;color:var(--tx2);width:24px;text-align:center;flex-shrink:0;margin-top:1px"></i>
       <div style="flex:1;min-width:0"><div class="ln">${esc(r.item.nome)}</div>
@@ -12365,7 +12391,9 @@ function etqAcompDesenhar(c){
   Object.keys(g).forEach(k=>g[k].sort((a,b)=>(a.validade||0)-(b.validade||0)));
   const n=g.vencido.length+g.hoje.length+g.prox.length;
   let h=etqSegHTML();
-  h+=`<div style="font-size:13px;color:var(--tx2);margin-bottom:6px">Últimos ${diarioHistDias} dias · ${n} lote${n!==1?'s':''} em aberto. Lote usado ou com baixa sai desta lista.</div>`;
+  h+=`<div style="font-size:13px;color:var(--tx2);margin-bottom:6px">Últimos ${diarioHistDias} dias · ${n} lote${n!==1?'s':''} no prazo ou vigiado${n!==1?'s':''}. Lote vencido sai desta lista sozinho.</div>`;
+  h+=`<button type="button" class="bs" id="etq-ac-desp" style="width:100%;padding:11px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ti ti-trash"></i> Achei item vencido · lançar desperdício</button>`;
+  if(isAdminRole()&&rotinasCfgLoaded&&!etqTemRotinaValidades())h+=`<div class="card" style="margin-bottom:8px"><div style="font-size:14.5px">Conferência diária de validades</div><div style="font-size:13px;color:var(--tx2);line-height:1.4;margin:2px 0 8px">Uma rotina de um toque por dia para a equipe olhar as etiquetas, no lugar de responder lote por lote.</div><button type="button" class="bs" id="etq-ac-rot" style="width:100%;padding:10px">Adicionar às rotinas</button></div>`;
   if(evsPresentes.length>1)h+=`<div class="chips" style="padding:0 0 6px"><span class="chip ${etqAcEv?'':'on'}" data-ae="">Todos</span>${evsPresentes.map(e=>`<span class="chip ${etqAcEv===e?'on':''}" data-ae="${e}"><i class="ti ${ETQ_EVENTOS[e].icon}" style="font-size:13px"></i>${esc(ETQ_EVENTOS[e].nome)}</span>`).join('')}</div>`;
   if(!n)h+='<div class="empty" style="padding:20px"><span>Nenhum lote em aberto no período.</span></div>';
   const sec=(tit,lista,estado)=>{
@@ -12374,7 +12402,7 @@ function etqAcompDesenhar(c){
     if(estado==='vencido'&&isAdminRole()){const tot=lista.reduce((s,r)=>s+(etqLoteValor(r)||0),0);if(tot>0)extra=`<span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--tx2)">≈ ${brlNum(tot)} parados</span>`;}
     return `<div class="sec" style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span>${tit} · ${lista.length}</span>${extra}</div>`+lista.map(r=>etqLoteHTML(r,estado)).join('');
   };
-  h+=sec('Vencidos',g.vencido,'vencido')+sec('Vencem hoje · usar primeiro',g.hoje,'hoje')+sec('Próximos dias',g.prox,'prox');
+  h+=sec('Vencidos · itens vigiados',g.vencido,'vencido')+sec('Vencem hoje · usar primeiro',g.hoje,'hoje')+sec('Próximos dias',g.prox,'prox');
   h+=`<button class="bg_" id="etq-ac-mais" style="width:100%;margin-top:6px">Carregar mais dias</button>`;
   c.innerHTML=h;
   etqWireSeg(c);
@@ -12383,6 +12411,9 @@ function etqAcompDesenhar(c){
     if(el.dataset.lb==='descarte'){etqAbrirBaixa(el.dataset.lid);return;}
     const r=etqLotes().find(x=>x.id===el.dataset.lid);if(r)etqBaixar(r,'usado');
   }));
+  const bd=c.querySelector('#etq-ac-desp');if(bd)bd.addEventListener('click',()=>{abrirDreg('desperdicio');dregMotivo='Vencido';renderDreg();});
+  const br=c.querySelector('#etq-ac-rot');if(br)br.addEventListener('click',()=>{br.disabled=true;etqCriarRotinaValidades();});
+  if(isAdminRole()&&!rotinasCfgLoaded)ensureRotinasCfg().then(()=>{if(c.isConnected&&!etqTemRotinaValidades())etqAcompDesenhar(c);});
   const bm=c.querySelector('#etq-ac-mais');if(bm)bm.addEventListener('click',()=>{diarioHistDias+=14;renderEtqAcomp(c);});
 }
 function abrirValidades(){abrirEtq();etqModo='acompanhar';renderEtq();try{window.scrollTo(0,0);}catch(e){}}
@@ -12420,10 +12451,9 @@ function iniUrgCardsHTML(sts){
   const cardVal=(lista,rot,tit)=>`<div class="atv ini-urg verm" data-ini="validades">
       <div class="ini-urg-tx"><div class="ini-st verm"><span class="pt"></span>${rot}</div>
         <div class="atv-nome">${tit}</div><div class="atv-sub">${esc(etqNomesResumo(lista,3))}</div></div>
-      <button type="button" class="ini-urg-bt">Ver e dar baixa</button></div>`;
-  const nv=l.vencido.length,nh=l.hoje.length;
-  if(nv)out.push(cardVal(l.vencido,'Vencido',nv===1?'1 item vencido':nv+' itens vencidos'));
-  if(nh)out.push(cardVal(l.hoje,'Vence hoje',nh===1?'1 item vence hoje':nh+' itens vencem hoje'));
+      <button type="button" class="ini-urg-bt">Conferir</button></div>`;
+  const nv=l.vencido.length; // só itens vigiados chegam aqui; "vence hoje" aparece como "Usar primeiro" na Sugestão
+  if(nv)out.push(cardVal(l.vencido,'Vencido · item vigiado',nv===1?'1 item vigiado venceu':nv+' itens vigiados venceram'));
   sts.filter(x=>x.st.estado==='atrasada')
     .sort((a,b)=>(b.r.critico?1:0)-(a.r.critico?1:0)||(a.r.hora||'').localeCompare(b.r.hora||''))
     .forEach(({r})=>{

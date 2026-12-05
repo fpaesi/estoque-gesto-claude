@@ -36,6 +36,10 @@ HML.semear(function(H){
   etiqueta('hml-etq-massa',   {cod:'5463595',grupo:'Processados Forno',origem:'producao',cons:'R',dia:-1,hora:16,vence:[2,16],qtd:6});
   etiqueta('hml-etq-shimeji', {cod:'5463607',grupo:'Processados Cozinha',origem:'producao',cons:'R',dia:0,hora:8,min:10,vence:[3,8,10],qtd:2,por:'g'});
   etiqueta('hml-etq-almondega',{cod:'5463189',grupo:'Processados Cozinha',origem:'insumo',evento:'congelar',cons:'C',dia:-5,hora:14,vence:[25,14],qtd:8});
+  // pesto é "item vigiado": vencido, pede resposta. A cebola venceu e some sozinha.
+  var cfgV=H.get('contagem_ativa/cfg_diario')||{};cfgV.etiquetas=cfgV.etiquetas||{};cfgV.etiquetas.itens=cfgV.etiquetas.itens||{};
+  cfgV.etiquetas.itens['5463597']=Object.assign({},cfgV.etiquetas.itens['5463597'],{vigiar:true});
+  H.set('contagem_ativa/cfg_diario',cfgV);
   // ── lote vencido que já foi encerrado ("Já foi usado"): não pode aparecer na lista ──
   var foc=etiqueta('hml-etq-focaccia',{cod:'5463205',grupo:'Processados Forno',origem:'producao',cons:'A',dia:-3,hora:10,vence:[-1,10],qtd:2});
   if(foc)H.set('diario/hml-bx-focaccia',{tipo:'etq_baixa',status:'na',etqId:'hml-etq-focaccia',motivo:'usado',item:foc,validade:H.ms(-1,10,0),
