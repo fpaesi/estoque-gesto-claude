@@ -129,6 +129,18 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // ── temperatura_dias (v205) ─────────────────────────────────────────────
+    // Resumo de um dia por equipamento (média, mínima, máxima, períodos fora da faixa).
+    // Quem grava é o app de um gestor, ao consolidar os dias encerrados; é o registro
+    // que alimenta o mapa do mês e o relatório para a vigilância. Ninguém apaga.
+    match /temperatura_dias/{id} {
+      allow read: if ativo();
+      allow create, update: if isAdmin()
+        && request.resource.data.dia is string
+        && request.resource.data.equipamento is string;
+      allow delete: if false;
+    }
+
     // ── acessos (log de login) ─────────────────────────────────────────────
     // Falhas de login são gravadas pela Cloud Function (Admin SDK, ignora regras).
     // Aqui o próprio usuário só registra o próprio sucesso. Ninguém edita nem apaga.
