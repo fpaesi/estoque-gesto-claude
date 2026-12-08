@@ -8,7 +8,7 @@
 //             segura toda gravação no aparelho. Nada é gravado no projeto real.
 (function(raiz){
   var MODOS={
-    exemplo:{chave:'hml-ex:',antes:['fake-firebase.js'],depois:['seed-base.js','seed-inicio.js','seed-contagem.js','seed-gestao.js','seed-producao.js','faixa.js'],titulo:'GESTO · Homologação'},
+    exemplo:{chave:'hml-ex:',antes:['fake-firebase.js'],depois:['seed-base.js','seed-inicio.js','seed-contagem.js','seed-gestao.js','seed-producao.js','seed-temperatura.js','faixa.js'],titulo:'GESTO · Homologação'},
     real:{chave:'hml-real:',antes:['escudo.js'],depois:['faixa-real.js'],titulo:'GESTO · Homologação (dados reais)'}
   };
   function tag(src){return '<script src="'+src+'"></scr'+'ipt>';}
