@@ -13,7 +13,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Gesto Operação v203</title>
+<title>Gesto Operação v204</title>
 <!-- v111: o caminho sem /dist/ devolve 404 no @tabler/icons-webfont 3.x — os 230 ícones do app ficavam invisíveis. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.29.0/dist/tabler-icons.min.css">
 <!-- Firebase SDKs -->
@@ -1030,6 +1030,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
     <div class="ntab with-icon on" data-home-tab="inicio"><i class="ti ti-home ntab-icon"></i>Início</div>
     <div class="ntab with-icon" data-home-tab="estoque" id="tab-estoque"><i class="ti ti-packages ntab-icon"></i>Estoque</div>
     <div class="ntab with-icon" data-home-tab="diario" id="tab-diario"><i class="ti ti-notebook ntab-icon"></i>Diário</div>
+    <div class="ntab" data-home-tab="qualidade" id="tab-qualidade">Qualidade</div>
     <div class="ntab with-icon" data-home-tab="gestao" id="tab-gestao"><i class="ti ti-settings ntab-icon"></i>Gestão</div>
   </div>
 </div>
@@ -2462,7 +2463,7 @@ try {
 } catch(e) { console.warn('Firebase não configurado:', e.message); }
 
 // ── Status de sync ────────────────────────────────────────────────────────────
-const APP_VERSION = 'v203';
+const APP_VERSION = 'v204';
 const FOTOS_ENABLED = false; // v73: fotos desativadas (risco de doc Firestore >1MB com foto offline em dataURL). Para reativar: mudar para true e implementar fila de upload offline para o Storage.
 let syncState = 'local'; // 'local' | 'syncing' | 'synced' | 'error'
 let lastSyncTime=null;
@@ -4074,7 +4075,8 @@ function userAllowedTabs(){return roleTabs(currentUserRole);}
 // O usuário logado pode acessar a aba t? ('gestao' só admin.)
 function canAccessTab(t){
   if(t==='inicio')return true; // v91: Início sempre acessível
-  if(t==='diario')return true; // v85: Diário liberado a todos os usuários logados
+  if(t==='diario')return true;
+  if(t==='qualidade')return true; // v204: Temperatura liberada a todos os logados // v85: Diário liberado a todos os usuários logados
   if(t==='gestao'||t==='usuarios')return isAdminRole();
   if(t==='estoque')return userAllowedTabs().length>0; // v91: módulo visível se alguma sub-aba liberada
   return userAllowedTabs().includes(t);
@@ -4290,6 +4292,7 @@ function renderHome(){
   if(homeTabId==='inicio'){renderInicio(c);
   } else if(homeTabId==='estoque'){renderEstoque(c);
   } else if(homeTabId==='diario'){renderDiario(c);
+  } else if(homeTabId==='qualidade'){renderQualidade(c);
   } else {renderGestao(c);}
   if(typeof tabMarcarRotina==='function')tabMarcarRotina(); // v186
 }
@@ -6818,6 +6821,156 @@ async function marcarRegistroDiario(id,status){
 }
 
 // ── Aba Diário (home) ─────────────────────────────────────────────────────────
+// ── Qualidade › Temperatura (v203, piloto Estoque) ─────────────────────────
+// Leituras gravadas pelo agente local (PC do caixa) em temperatura_leituras, a partir dos Sonoff THR316D.
+// TEMP_CADASTRO = pilotos com faixa confirmada pelo Fabio (26/11/2026). Leituras de outros nomes aparecem como "sem cadastro".
+// A sonda fica no ar dentro do equipamento: é temperatura do ar, não do produto.
+const TEMP_COL='temperatura_leituras';
+const TEMP_CADASTRO=[
+  {nome:'EST11',setor:'Estoque',tipo:'congelado',min:null,max:-18},
+  {nome:'EST12',setor:'Estoque',tipo:'refrigerado',min:null,max:5},
+  {nome:'EST13',setor:'Estoque',tipo:'congelado',min:null,max:-18},
+  {nome:'EST14',setor:'Estoque',tipo:'refrigerado',min:null,max:5},
+  {nome:'Estoque (ambiente)',setor:'Estoque',tipo:'ambiente',min:null,max:25},
+];
+const TEMP_SEM_SINAL_MIN=10;     // sem leitura há mais que isso = sensor sem sinal
+const TEMP_LIMITE_LEITURAS=600;  // janela carregada (todos os equipamentos somados)
+const TEMP_COR={verde:'#3B6D11',vermelho:'#A32D2D',cinza:'#888780'};
+let tempLeituras=[],tempErro=null,tempCarregado=false,tempSel=null;
+
+function tempTsMs(r){
+  if(!r)return null;
+  if(r.ts&&typeof r.ts.toDate==='function')return r.ts.toDate().getTime();
+  const t=Date.parse(String(r.ts||'').replace(/\.\d+/,''));
+  return isNaN(t)?null:t;
+}
+function tempFmt(v){return (v==null||isNaN(v))?'—':Number(v).toFixed(1).replace('.',',')+' °C';}
+function tempHora(ms,comData){
+  const o={hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'};
+  if(comData){o.day='2-digit';o.month='2-digit';}
+  return new Date(ms).toLocaleString('pt-BR',o);
+}
+function tempFaixa(eq,r){
+  if(eq)return {min:eq.min,max:eq.max};
+  return {min:r&&r.faixa_min!=null?r.faixa_min:null,max:r&&r.faixa_max!=null?r.faixa_max:null};
+}
+function tempFaixaTxt(f){
+  if(f.min!=null&&f.max!=null)return f.min+' a '+f.max+' °C';
+  if(f.max!=null)return '≤ '+f.max+' °C';
+  if(f.min!=null)return '≥ '+f.min+' °C';
+  return 'sem faixa';
+}
+function tempFora(temp,f){return temp!=null&&((f.max!=null&&temp>f.max)||(f.min!=null&&temp<f.min));}
+function tempStatus(eq,r){
+  if(!r)return {cor:'cinza',txt:'Sem leitura'};
+  const ms=tempTsMs(r);
+  if(ms==null)return {cor:'cinza',txt:'Leitura sem horário'};
+  const idade=(Date.now()-ms)/60000;
+  if(idade>TEMP_SEM_SINAL_MIN){
+    return {cor:'cinza',txt:'Sem sinal há '+(idade>=120?Math.floor(idade/60)+' h':Math.round(idade)+' min')};
+  }
+  if(r.temp==null)return {cor:'cinza',txt:'Sem leitura do sensor'};
+  return tempFora(r.temp,tempFaixa(eq,r))?{cor:'vermelho',txt:'Fora da faixa'}:{cor:'verde',txt:'Dentro da faixa'};
+}
+function tempUltimas(){
+  const m={};
+  tempLeituras.forEach(r=>{if(r.equipamento&&!m[r.equipamento])m[r.equipamento]=r;}); // já vem ordenado por ts desc
+  return m;
+}
+async function carregarTemperaturas(){
+  if(!firebaseReady||!currentUser){tempErro='Sem conexão com o banco de dados.';tempCarregado=true;return;}
+  try{
+    const snap=await db.collection(TEMP_COL).orderBy('ts','desc').limit(TEMP_LIMITE_LEITURAS).get();
+    tempLeituras=snap.docs.map(d=>({id:d.id,...d.data()}));
+    tempErro=null;
+  }catch(e){console.warn('temperatura:',e);tempErro='Não foi possível carregar as leituras. Toque em Atualizar.';}
+  tempCarregado=true;
+}
+function renderQualidade(c){
+  if(!tempCarregado)c.innerHTML='<div class="empty"><span>Carregando temperaturas…</span></div>';
+  carregarTemperaturas().then(()=>{
+    if(homeTabId!=='qualidade')return;
+    const el=document.getElementById('home-cnt');
+    if(el)renderQualidadeBody(el);
+  });
+}
+function renderQualidadeBody(el){
+  const ult=tempUltimas();
+  const itens=TEMP_CADASTRO.map(eq=>({nome:eq.nome,setor:eq.setor,tipo:eq.tipo,eq:eq,r:ult[eq.nome]}))
+    .concat(Object.keys(ult).filter(n=>!TEMP_CADASTRO.some(e=>e.nome===n))
+      .map(n=>({nome:n,setor:ult[n].setor||'Sem cadastro',tipo:ult[n].tipo||'',eq:null,r:ult[n]})));
+  itens.forEach(it=>{it.st=tempStatus(it.eq,it.r);it.faixa=tempFaixa(it.eq,it.r);});
+  const nFora=itens.filter(i=>i.st.cor==='vermelho').length;
+  const nSem=itens.filter(i=>i.st.cor==='cinza').length;
+  const ultMs=Math.max(0,...Object.values(ult).map(r=>tempTsMs(r)||0));
+  const resumo=tempErro?tempErro:nFora?nFora+' fora da faixa'
+    :nSem===itens.length?'Nenhum sensor com sinal':nSem?'Tudo dentro da faixa nos sensores com sinal':'Tudo dentro da faixa';
+  const corRes=(tempErro||nFora)?'#A32D2D':(nSem?'#633806':'#27500A');
+
+  let h='<div class="pcard" style="gap:6px">'
+    +'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">'
+    +'<div style="font-size:17px;color:'+corRes+'">'+esc(resumo)+'</div>'
+    +'<button id="temp-atualizar" class="bs" style="width:auto;padding:7px 12px;font-size:14px">Atualizar</button></div>'
+    +'<div style="font-size:13px;color:var(--tx2)">'+(ultMs?'Última leitura '+tempHora(ultMs,true):'Nenhuma leitura registrada ainda')+' · '+itens.length+' equipamentos</div>'
+    +'</div>';
+
+  [...new Set(itens.map(i=>i.setor))].forEach(s=>{
+    h+='<div class="sec">'+esc(s)+'</div>';
+    itens.filter(i=>i.setor===s).forEach(i=>{
+      const cor=TEMP_COR[i.st.cor];
+      const umid=(i.r&&i.r.umid!=null)?'<div style="font-size:13px;color:var(--tx2)">'+Math.round(i.r.umid)+' % umidade</div>':'';
+      h+='<div class="row" data-temp="'+esc(i.nome)+'" style="flex-direction:column;align-items:stretch;gap:6px;'+(tempSel===i.nome?'border-color:var(--acc)':'')+'">'
+        +'<div style="display:flex;align-items:center;gap:10px">'
+        +'<span style="width:10px;height:10px;border-radius:50%;background:'+cor+';flex-shrink:0"></span>'
+        +'<div style="flex:1;min-width:0"><div style="font-size:16px;color:var(--tx1)">'+esc(i.nome)+'</div>'
+        +'<div style="font-size:13px;color:var(--tx2)">'+esc(i.tipo||'tipo não definido')+' · '+esc(tempFaixaTxt(i.faixa))+'</div></div>'
+        +'<div style="text-align:right"><div style="font-size:20px;color:var(--tx1)">'+tempFmt(i.r?i.r.temp:null)+'</div>'+umid+'</div>'
+        +'</div>'
+        +'<div style="font-size:13px;color:'+cor+'">'+esc(i.st.txt)+'</div>'
+        +'</div>';
+    });
+  });
+
+  if(tempSel){
+    const eq=TEMP_CADASTRO.find(e=>e.nome===tempSel)||null;
+    const hist=tempLeituras.filter(r=>r.equipamento===tempSel).slice(0,40);
+    h+='<div class="sec" style="margin-top:6px">Histórico · '+esc(tempSel)+'</div>';
+    if(!hist.length){
+      h+='<div class="empty"><span>Nenhuma leitura deste equipamento na janela carregada.</span></div>';
+    }else{
+      const temps=hist.map(r=>r.temp).filter(v=>typeof v==='number');
+      h+='<div class="pcard" style="font-size:13px;color:var(--tx2)">'
+        +(temps.length?'Últimas '+hist.length+' leituras: mínima '+tempFmt(Math.min(...temps))+' · máxima '+tempFmt(Math.max(...temps))
+          :'Sem temperatura válida nas últimas leituras')+'</div>';
+      h+='<div style="background:var(--bg1);border:.5px solid var(--bd3)">';
+      hist.forEach(r=>{
+        const ms=tempTsMs(r);
+        const f=tempFaixa(eq,r);
+        const c=r.temp==null?TEMP_COR.cinza:tempFora(r.temp,f)?TEMP_COR.vermelho:TEMP_COR.verde;
+        h+='<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;border-bottom:.5px solid var(--bd3);font-size:15px">'
+          +'<span style="color:var(--tx2)">'+(ms?tempHora(ms,true):'—')+'</span>'
+          +'<span style="display:flex;align-items:center;gap:8px;color:var(--tx1)">'+tempFmt(r.temp)
+          +'<span style="width:9px;height:9px;border-radius:50%;background:'+c+'"></span></span></div>';
+      });
+      h+='</div>';
+    }
+    h+='<div style="font-size:12px;color:var(--tx2);padding:4px 2px">Janela: últimas '+TEMP_LIMITE_LEITURAS+' leituras de todos os equipamentos somadas.</div>';
+  }
+
+  el.innerHTML=h;
+  const btn=el.querySelector('#temp-atualizar');
+  if(btn)btn.addEventListener('click',()=>renderQualidade(el));
+  el.querySelectorAll('[data-temp]').forEach(n=>n.addEventListener('click',()=>{
+    tempSel=tempSel===n.dataset.temp?null:n.dataset.temp;
+    renderQualidadeBody(el);
+  }));
+}
+// atualização automática a cada minuto enquanto a aba Qualidade estiver aberta
+setInterval(()=>{
+  if(homeTabId==='qualidade'&&document.getElementById('s-home')?.classList.contains('on')&&!document.hidden)
+    renderQualidade(document.getElementById('home-cnt'));
+},60000);
+
 function renderDiario(c){
   c.innerHTML='<div class="empty"><span>Carregando o diário…</span></div>';
   Promise.all([ensureDiarioCfg(),carregarDiarioHoje(),sincronizarCardapio()]).then(()=>{
