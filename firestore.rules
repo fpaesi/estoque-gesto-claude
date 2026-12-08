@@ -122,6 +122,13 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // ── temperatura_leituras (v204) ─────────────────────────────────────────
+    // Gravado pelo agente local (PC do caixa) via Admin SDK; o app só lê.
+    match /temperatura_leituras/{id} {
+      allow read: if ativo();
+      allow write: if false;
+    }
+
     // ── acessos (log de login) ─────────────────────────────────────────────
     // Falhas de login são gravadas pela Cloud Function (Admin SDK, ignora regras).
     // Aqui o próprio usuário só registra o próprio sucesso. Ninguém edita nem apaga.
