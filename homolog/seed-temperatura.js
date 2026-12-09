@@ -21,7 +21,7 @@ HML.sempre(function(H){
   function iniDe(dia){return Date.parse(dia+'T00:00:00Z')-FUSO;}
   function ruido(n){var x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x)-.5;}
   // desvios de exemplo: [equipamento, dias atrás, hora de início, minutos, quanto sobe]
-  var DESVIOS=[['EST13',6,16.08,72,4.6],['EST12',3,9.53,22,3.4],['EST13',12,11.2,18,3.2],['EST14',20,14.5,25,2.6],['EST12',27,10.0,14,3.0],['EST13',33,15.3,95,5.0],['EST12',1,9.6,20,3.3]];
+  var DESVIOS=[['EST13',6,16.08,72,4.6],['EST12',3,9.53,22,3.4],['EST13',12,11.2,18,3.2],['EST14',20,14.5,25,2.6],['EST12',27,10.0,14,3.0],['EST13',33,15.3,95,5.0],['EST12',1,9.6,20,3.3],['EST14',1,13.2,8,2.4],['EST11',8,12.0,7,2.5]];
   var SEM=[['Estoque (ambiente)',10],['Estoque (ambiente)',11]]; // sensor desligado
   function temp(e,ms,atras){
     var v=e.base+e.amp*Math.sin(ms/2400000+e.base)+ruido(ms/60000+e.base)*e.amp*.5;
@@ -32,6 +32,8 @@ HML.sempre(function(H){
     });
     return Math.round(v*10)/10;
   }
+  // só conta o período que passa de 10 minutos seguidos, como no app
+  function fecha(o,run){if(run.fim-run.ini>600000){o.fora.push(run);o.fora_n++;o.fora_min+=Math.round((run.fim-run.ini)/60000);}}
   var hoje=diaDe(agora),iniHoje=iniDe(hoje);
 
   // 2 a 45 dias atrás: resumo pronto
@@ -39,7 +41,7 @@ HML.sempre(function(H){
     var ini=iniHoje-atras*DIA,dia=diaDe(ini+DIA/2);
     EQ.forEach(function(e){
       var off=SEM.some(function(s){return s[0]===e.nome&&s[1]===atras;});
-      var o={v:1,dia:dia,equipamento:e.nome,setor:e.setor,tipo:e.tipo,faixa_min:null,faixa_max:e.max,n:0,min:null,max:null,media:null,cob_min:0,fora_min:0,fora_n:0,fora:[],serie:[]};
+      var o={v:2,dia:dia,equipamento:e.nome,setor:e.setor,tipo:e.tipo,faixa_min:null,faixa_max:e.max,n:0,min:null,max:null,media:null,cob_min:0,fora_min:0,fora_n:0,fora:[],serie:[]};
       if(!off){
         var soma=0,sl=[],run=null;
         for(var k=0;k<48;k++)sl.push([0,0]);
@@ -47,10 +49,10 @@ HML.sempre(function(H){
           var ms=ini+m*60000,t=temp(e,ms,atras);
           soma+=t;o.n++;if(o.min==null||t<o.min)o.min=t;if(o.max==null||t>o.max)o.max=t;
           sl[Math.floor(m/30)][0]+=t;sl[Math.floor(m/30)][1]++;
-          if(t>e.max){o.fora_min++;if(!run)run={ini:ms,fim:ms+60000,pico:t};else{run.fim=ms+60000;if(t>run.pico)run.pico=t;}}
-          else if(run){o.fora.push(run);o.fora_n++;run=null;}
+          if(t>e.max){if(!run)run={ini:ms,fim:ms+60000,pico:t};else{run.fim=ms+60000;if(t>run.pico)run.pico=t;}}
+          else if(run){fecha(o,run);run=null;}
         }
-        if(run){o.fora.push(run);o.fora_n++;}
+        if(run)fecha(o,run);
         o.media=Math.round(soma/o.n*100)/100;o.cob_min=1440;
         o.serie=sl.map(function(s){return Math.round(s[0]/s[1]*10)/10;});
       }

@@ -13,7 +13,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Gesto Operação v205</title>
+<title>Gesto Operação v206</title>
 <!-- v111: o caminho sem /dist/ devolve 404 no @tabler/icons-webfont 3.x — os 230 ícones do app ficavam invisíveis. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.29.0/dist/tabler-icons.min.css">
 <!-- Firebase SDKs -->
@@ -2463,7 +2463,7 @@ try {
 } catch(e) { console.warn('Firebase não configurado:', e.message); }
 
 // ── Status de sync ────────────────────────────────────────────────────────────
-const APP_VERSION = 'v205';
+const APP_VERSION = 'v206';
 const FOTOS_ENABLED = false; // v73: fotos desativadas (risco de doc Firestore >1MB com foto offline em dataURL). Para reativar: mudar para true e implementar fila de upload offline para o Storage.
 let syncState = 'local'; // 'local' | 'syncing' | 'synced' | 'error'
 let lastSyncTime=null;
@@ -6821,7 +6821,7 @@ async function marcarRegistroDiario(id,status){
 }
 
 // ── Aba Diário (home) ─────────────────────────────────────────────────────────
-// ── Qualidade › Temperatura (v205: Mapa do mês + relatório para a vigilância) ──
+// ── Qualidade › Temperatura (v205: Mapa do mês + relatório para a vigilância; v206: fora da faixa só acima de 10 min) ──
 // Leituras gravadas pelo agente local (PC do caixa) em temperatura_leituras, a partir dos Sonoff THR316D,
 // uma por minuto por equipamento. A sonda fica no ar dentro do equipamento: é temperatura do ar, não do produto.
 // TEMP_CADASTRO = pilotos com faixa confirmada pelo Fabio (26/11/2026). Leituras de outros nomes aparecem como "sem cadastro".
@@ -6845,8 +6845,10 @@ const TEMP_LIMITE_AGORA=40;      // últimas leituras (todos os equipamentos som
 const TEMP_FUSO_MS=-3*3600000;   // America/Sao_Paulo (sem horário de verão desde 2019)
 const TEMP_BURACO_MS=5*60000;    // intervalo maior que isso entre leituras = sensor ficou sem sinal
 const TEMP_MAX_PERIODOS=40;      // períodos fora da faixa guardados por dia
+const TEMP_FORA_MIN_MS=10*60000; // só conta como fora da faixa o período que passa de 10 minutos seguidos (porta aberta, degelo)
+const TEMP_RESUMO_V=2;           // versão do cálculo do resumo diário; resumo de versão anterior é refeito
 const TEMP_COR={verde:'#3B6D11',vermelho:'#A32D2D',cinza:'#888780'};
-const TEMP_NIVEL=[{cor:'#DCEBC8',txt:'Sem desvio'},{cor:'#F2C14E',txt:'Desvio curto (até 30 min)'},{cor:'#A32D2D',txt:'Desvio longo'},{cor:'#D9D8D2',txt:'Sem leitura'}];
+const TEMP_NIVEL=[{cor:'#DCEBC8',txt:'Sem desvio'},{cor:'#F2C14E',txt:'Desvio de 10 a 30 min'},{cor:'#A32D2D',txt:'Desvio longo'},{cor:'#D9D8D2',txt:'Sem leitura'}];
 let tempLeituras=[],tempErro=null,tempCarregado=false;
 let tempMes=null,tempSetor=null,tempSel=null;   // tempSel={eq,dia}
 let tempMeses={};                               // 'AAAA-MM' → {ok,erro,dias:{'AAAA-MM-DD|equipamento':resumo}}
@@ -6941,14 +6943,18 @@ function tempResumir(dia,nome,ls){
   const eq=TEMP_CADASTRO.find(e=>e.nome===nome)||null;
   const base=ls.length?ls[ls.length-1].r:null;
   const f=tempFaixa(eq,base),ini=tempDiaIni(dia),fim=ini+86400000;
-  const o={v:1,dia,equipamento:nome,setor:eq?eq.setor:((base&&base.setor)||'Sem cadastro'),tipo:eq?eq.tipo:((base&&base.tipo)||''),
+  const o={v:TEMP_RESUMO_V,dia,equipamento:nome,setor:eq?eq.setor:((base&&base.setor)||'Sem cadastro'),tipo:eq?eq.tipo:((base&&base.tipo)||''),
     faixa_min:f.min,faixa_max:f.max,n:0,min:null,max:null,media:null,cob_min:0,fora_min:0,fora_n:0,fora:[],serie:[]};
   const val=ls.filter(l=>l.temp!=null);
   o.n=val.length;
   if(!val.length)return o;
   let soma=0,cob=0,foraMs=0,run=null;
   const sl=Array.from({length:48},()=>[0,0]);
-  const fecha=()=>{if(!run)return;o.fora_n++;if(o.fora.length<TEMP_MAX_PERIODOS)o.fora.push(run);run=null;};
+  const fecha=()=>{
+    if(!run)return;
+    if(run.fim-run.ini>TEMP_FORA_MIN_MS){foraMs+=run.fim-run.ini;o.fora_n++;if(o.fora.length<TEMP_MAX_PERIODOS)o.fora.push(run);}
+    run=null;
+  };
   const dist=t=>(f.max!=null&&t>f.max)?t-f.max:(f.min!=null?f.min-t:0);
   val.forEach((l,i)=>{
     soma+=l.temp;
@@ -6964,7 +6970,6 @@ function tempResumir(dia,nome,ls){
     if(tempFora(l.temp,f)){
       if(!run)run={ini:l.ms,fim:l.ms+passo,pico:l.temp};
       else{run.fim=l.ms+passo;if(dist(l.temp)>dist(run.pico))run.pico=l.temp;}
-      foraMs+=passo;
       if(buraco)fecha();
     }else fecha();
   });
@@ -6986,7 +6991,9 @@ async function tempCarregarMes(mes,forcar){
   if(!firebaseReady||!currentUser){M.erro='rede';return M;}
   try{
     const snap=await db.collection(TEMP_DIAS_COL).where('dia','>=',mes+'-01').where('dia','<=',mes+'-31').get();
-    snap.docs.forEach(d=>{const r=d.data();if(r&&r.dia&&r.equipamento)M.dias[r.dia+'|'+r.equipamento]=r;});
+    // resumo feito com regra antiga não entra: fica como dia a consolidar de novo
+    M.antigos=M.antigos||{};
+    snap.docs.forEach(d=>{const r=d.data();if(!r||!r.dia||!r.equipamento)return;((r.v||1)>=TEMP_RESUMO_V?M.dias:M.antigos)[r.dia+'|'+r.equipamento]=r;});
     M.ok=true;M.erro=null;
   }catch(e){console.warn('temperatura (dias):',e);M.erro=(e&&e.code==='permission-denied')?'regras':'rede';}
   return M;
@@ -7004,15 +7011,18 @@ async function tempFecharPendentes(mes){
       tempPrimeiroDia=ms!=null?tempDiaDe(ms):null;
     }
     if(!tempPrimeiroDia)return;
-    const hoje=tempHojeStr(),tem=new Set(Object.keys(M.dias).map(k=>k.slice(0,10))),pend=[];
+    const hoje=tempHojeStr(),pend=[];
     for(let d=1;d<=tempMesDias(mes);d++){
       const dia=mes+'-'+String(d).padStart(2,'0');
-      if(dia<hoje&&dia>=tempPrimeiroDia&&!tem.has(dia))pend.push(dia);
+      if(dia<hoje&&dia>=tempPrimeiroDia&&!TEMP_CADASTRO.every(e=>M.dias[dia+'|'+e.nome]))pend.push(dia);
     }
     if(!pend.length)return;
     tempFech.feito=0;tempFech.total=pend.length;tempPintar();
     for(const dia of pend){
       const g=tempAgrupar(await tempLerDia(dia));
+      // sem leitura bruta para refazer (ex.: leituras antigas já apagadas): vale o resumo que existia, sem regravar
+      const velhos=Object.keys(M.antigos||{}).filter(k=>k.startsWith(dia+'|'));
+      if(!Object.keys(g).length&&velhos.length){velhos.forEach(k=>{if(!M.dias[k])M.dias[k]=M.antigos[k];});tempFech.feito++;tempPintar();continue;}
       const nomes=[...new Set(TEMP_CADASTRO.map(e=>e.nome).concat(Object.keys(g)))];
       const batch=db.batch(),agora=Date.now();
       nomes.forEach(n=>{
@@ -7200,7 +7210,7 @@ function renderQualidadeBody(el){
     }
     h+='</div>';
   }else if(vis.length){
-    h+='<div style="font-size:13px;color:var(--tx2);padding:10px 2px 0">Toque em um dia do mapa para ver mínima, média, máxima e o período fora da faixa.</div>';
+    h+='<div style="font-size:13px;color:var(--tx2);padding:10px 2px 0">Toque em um dia do mapa para ver mínima, média, máxima e o período fora da faixa. Só conta como fora da faixa o período que passa de 10 minutos seguidos.</div>';
   }
   h+='<button id="temp-relatorio" class="bp" style="margin-top:14px"><i class="ti ti-file-download"></i>Exportar relatório de '+esc(tempMesNome(mes,true))+'</button>'
     +'<div style="font-size:12px;color:var(--tx2);padding:6px 2px 0;line-height:1.45">PDF com média, mínima, máxima e período fora da faixa de cada dia, com espaço para a rubrica de quem verificou.</div>';
@@ -7310,7 +7320,7 @@ async function tempExportarRelatorio(){
       doc.line(xRub+cRub,24,xRub+cRub,yf);doc.line(mx,24,mx,yf);doc.line(mx,24,xRub+cRub,24);
       doc.setFont('helvetica','normal');doc.setFontSize(7.5);
       doc.text('Leitura automática por sensor dentro de cada equipamento (temperatura do ar), uma por minuto. Entre parênteses, o limite de cada equipamento.',mx,yf+4.5);
-      doc.text('Fora da faixa: horário em que a temperatura ficou fora do limite'+(anexo.length?'; "per." = períodos no dia, com a soma do tempo. Todos os períodos estão detalhados na folha seguinte.':'.'),mx,yf+8.2);
+      doc.text('Fora da faixa: horário em que a temperatura ficou fora do limite por mais de 10 minutos seguidos'+(anexo.length?'; "per." = períodos no dia, com a soma do tempo. Todos os períodos estão detalhados na folha seguinte.':'.'),mx,yf+8.2);
       doc.setLineWidth(.3);doc.line(mx,H-13,mx+120,H-13);
       doc.setFontSize(8);doc.text('Verificado por (responsável pelas atividades de manipulação): nome, data e rubrica',mx,H-9.5);
       rodape();
