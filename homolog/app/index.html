@@ -7011,6 +7011,8 @@ async function tempFecharPendentes(mes){
       tempPrimeiroDia=ms!=null?tempDiaDe(ms):null;
     }
     if(!tempPrimeiroDia)return;
+    // dias anteriores à leitura mais antiga não têm como ser refeitos: vale o resumo que existia
+    Object.keys(M.antigos||{}).forEach(k=>{if(k.slice(0,10)<tempPrimeiroDia&&!M.dias[k])M.dias[k]=M.antigos[k];});
     const hoje=tempHojeStr(),pend=[];
     for(let d=1;d<=tempMesDias(mes);d++){
       const dia=mes+'-'+String(d).padStart(2,'0');
