@@ -13,7 +13,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Gesto Operação v206</title>
+<title>Gesto Operação v208</title>
 <!-- v111: o caminho sem /dist/ devolve 404 no @tabler/icons-webfont 3.x — os 230 ícones do app ficavam invisíveis. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.29.0/dist/tabler-icons.min.css">
 <!-- Firebase SDKs -->
@@ -2463,7 +2463,7 @@ try {
 } catch(e) { console.warn('Firebase não configurado:', e.message); }
 
 // ── Status de sync ────────────────────────────────────────────────────────────
-const APP_VERSION = 'v206';
+const APP_VERSION = 'v208';
 const FOTOS_ENABLED = false; // v73: fotos desativadas (risco de doc Firestore >1MB com foto offline em dataURL). Para reativar: mudar para true e implementar fila de upload offline para o Storage.
 let syncState = 'local'; // 'local' | 'syncing' | 'synced' | 'error'
 let lastSyncTime=null;
@@ -6914,27 +6914,74 @@ function tempLimiteTs(ms,amostra){
   return s.charAt(10)===' '?iso.replace('T',' '):iso;
 }
 
+// v208: as leituras são lidas direto do servidor (API REST), sem passar pela cópia offline do aparelho.
+// Pelo caminho normal cada leitura consultada ficava guardada no aparelho, e toda consulta seguinte
+// varria essa cópia inteira — era isso que deixava a aba lenta em toda abertura.
+const TEMP_CAMPOS=['equipamento','ts','temp','setor','tipo','faixa_min','faixa_max'];
+function tempRestValor(v){
+  if(!v)return null;
+  if('doubleValue' in v)return Number(v.doubleValue);
+  if('integerValue' in v)return Number(v.integerValue);
+  if('stringValue' in v)return v.stringValue;
+  if('booleanValue' in v)return v.booleanValue;
+  if('timestampValue' in v){const ms=Date.parse(String(v.timestampValue).replace(/\.\d+/,''));return {toDate:()=>new Date(ms)};}
+  return null;
+}
+function tempRestLimite(x){return x instanceof Date?{timestampValue:x.toISOString()}:{stringValue:String(x)};}
+// o={de,ate,ordem:'asc'|'desc',lim,campos} → lista de leituras (objetos simples)
+async function tempConsultar(o){
+  try{
+    const q={from:[{collectionId:TEMP_COL}]},fs=[];
+    if(o.de!=null)fs.push({fieldFilter:{field:{fieldPath:'ts'},op:'GREATER_THAN_OR_EQUAL',value:tempRestLimite(o.de)}});
+    if(o.ate!=null)fs.push({fieldFilter:{field:{fieldPath:'ts'},op:'LESS_THAN',value:tempRestLimite(o.ate)}});
+    if(fs.length)q.where={compositeFilter:{op:'AND',filters:fs}};
+    if(o.ordem)q.orderBy=[{field:{fieldPath:'ts'},direction:o.ordem==='desc'?'DESCENDING':'ASCENDING'}];
+    if(o.lim)q.limit=o.lim;
+    if(o.campos)q.select={fields:o.campos.map(c=>({fieldPath:c}))};
+    const tok=await auth.currentUser.getIdToken();
+    const pid=firebase.app().options.projectId;
+    const resp=await fetch('https://firestore.googleapis.com/v1/projects/'+pid+'/databases/(default)/documents:runQuery',
+      {method:'POST',headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:q})});
+    if(!resp.ok)throw new Error('HTTP '+resp.status);
+    const js=await resp.json();
+    if(!Array.isArray(js))throw new Error('resposta inesperada');
+    return js.filter(x=>x&&x.document).map(x=>{
+      const r={id:String(x.document.name||'').split('/').pop()},f=x.document.fields||{};
+      Object.keys(f).forEach(k=>{r[k]=tempRestValor(f[k]);});
+      return r;
+    });
+  }catch(e){
+    // qualquer problema no caminho direto: volta para o caminho normal do app
+    console.warn('temperatura (leitura direta):',e);
+    let q=db.collection(TEMP_COL);
+    if(o.de!=null)q=q.where('ts','>=',o.de);
+    if(o.ate!=null)q=q.where('ts','<',o.ate);
+    if(o.ordem)q=q.orderBy('ts',o.ordem);
+    if(o.lim)q=q.limit(o.lim);
+    return (await q.get()).docs.map(d=>({id:d.id,...d.data()}));
+  }
+}
 async function carregarTemperaturas(){
   if(!firebaseReady||!currentUser){tempErro='Sem conexão com o banco de dados.';tempCarregado=true;return;}
   try{
-    const snap=await db.collection(TEMP_COL).orderBy('ts','desc').limit(TEMP_LIMITE_AGORA).get();
-    tempLeituras=snap.docs.map(d=>({id:d.id,...d.data()}));
+    tempLeituras=await tempConsultar({ordem:'desc',lim:TEMP_LIMITE_AGORA});
     tempErro=null;
   }catch(e){console.warn('temperatura:',e);tempErro='Não foi possível carregar as leituras. Toque em Atualizar.';}
   tempCarregado=true;
 }
 // todas as leituras de um dia (todos os equipamentos), em ordem de horário
 async function tempLerDia(dia){
-  const ini=tempDiaIni(dia),am=tempLeituras[0]||null,out=[];
+  const ini=tempDiaIni(dia),am=tempLeituras[0]||null,out=[],janelas=[];
   for(let h=0;h<24;h+=4){
     const a=ini+h*3600000,b=a+4*3600000;
     if(a>Date.now())break;
-    const snap=await db.collection(TEMP_COL).where('ts','>=',tempLimiteTs(a,am)).where('ts','<',tempLimiteTs(b,am)).get();
-    snap.docs.forEach(d=>{
-      const r=d.data(),ms=tempTsMs(r);
-      if(ms!=null&&ms>=ini&&ms<ini+86400000&&r.equipamento)out.push({ms,eq:r.equipamento,temp:typeof r.temp==='number'?r.temp:null,r});
-    });
+    janelas.push(tempConsultar({de:tempLimiteTs(a,am),ate:tempLimiteTs(b,am),campos:TEMP_CAMPOS}));
   }
+  // v207: as seis janelas do dia são pedidas ao mesmo tempo, não uma depois da outra
+  (await Promise.all(janelas)).forEach(lista=>lista.forEach(r=>{
+    const ms=tempTsMs(r);
+    if(ms!=null&&ms>=ini&&ms<ini+86400000&&r.equipamento)out.push({ms,eq:r.equipamento,temp:typeof r.temp==='number'?r.temp:null,r});
+  }));
   out.sort((x,y)=>x.ms-y.ms);
   return out;
 }
@@ -7006,8 +7053,8 @@ async function tempFecharPendentes(mes){
   tempFech.ativo=true;
   try{
     if(tempPrimeiroDia===undefined){
-      const s=await db.collection(TEMP_COL).orderBy('ts','asc').limit(1).get();
-      const ms=s.docs.length?tempTsMs(s.docs[0].data()):null;
+      const s=await tempConsultar({ordem:'asc',lim:1,campos:['ts']});
+      const ms=s.length?tempTsMs(s[0]):null;
       tempPrimeiroDia=ms!=null?tempDiaDe(ms):null;
     }
     if(!tempPrimeiroDia)return;
@@ -7020,11 +7067,13 @@ async function tempFecharPendentes(mes){
     }
     if(!pend.length)return;
     tempFech.feito=0;tempFech.total=pend.length;tempPintar();
-    for(const dia of pend){
+    // v207: três dias por vez, do mais recente para o mais antigo (o fim do mês aparece primeiro)
+    const fila=pend.slice().reverse();let parar=false;
+    const fecharDia=async dia=>{
       const g=tempAgrupar(await tempLerDia(dia));
       // sem leitura bruta para refazer (ex.: leituras antigas já apagadas): vale o resumo que existia, sem regravar
       const velhos=Object.keys(M.antigos||{}).filter(k=>k.startsWith(dia+'|'));
-      if(!Object.keys(g).length&&velhos.length){velhos.forEach(k=>{if(!M.dias[k])M.dias[k]=M.antigos[k];});tempFech.feito++;tempPintar();continue;}
+      if(!Object.keys(g).length&&velhos.length){velhos.forEach(k=>{if(!M.dias[k])M.dias[k]=M.antigos[k];});tempFech.feito++;tempPintar();return;}
       const nomes=[...new Set(TEMP_CADASTRO.map(e=>e.nome).concat(Object.keys(g)))];
       const batch=db.batch(),agora=Date.now();
       nomes.forEach(n=>{
@@ -7038,10 +7087,12 @@ async function tempFecharPendentes(mes){
         // sem a regra publicada o resumo vale só nesta sessão; para aqui para não reler o mês inteiro a cada abertura
         console.warn('temperatura (gravar dia):',e);
         tempFech.erro=(e&&e.code==='permission-denied')?'regras':'rede';
-        tempFech.feito++;break;
+        tempFech.feito++;parar=true;return;
       }
       tempFech.feito++;tempPintar();
-    }
+    };
+    const trabalhar=async()=>{while(fila.length&&!parar)await fecharDia(fila.shift());};
+    await Promise.all([trabalhar(),trabalhar(),trabalhar()]);
   }catch(e){console.warn('temperatura (consolidar):',e);}
   finally{tempFech.ativo=false;tempPintar();}
 }
