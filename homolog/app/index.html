@@ -13,7 +13,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Gesto Operação v212</title>
+<title>Gesto Operação v213</title>
 <!-- v111: o caminho sem /dist/ devolve 404 no @tabler/icons-webfont 3.x — os 230 ícones do app ficavam invisíveis. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.29.0/dist/tabler-icons.min.css">
 <!-- Firebase SDKs -->
@@ -2463,7 +2463,7 @@ try {
 } catch(e) { console.warn('Firebase não configurado:', e.message); }
 
 // ── Status de sync ────────────────────────────────────────────────────────────
-const APP_VERSION = 'v212';
+const APP_VERSION = 'v213';
 const FOTOS_ENABLED = false; // v73: fotos desativadas (risco de doc Firestore >1MB com foto offline em dataURL). Para reativar: mudar para true e implementar fila de upload offline para o Storage.
 let syncState = 'local'; // 'local' | 'syncing' | 'synced' | 'error'
 let lastSyncTime=null;
@@ -2728,7 +2728,17 @@ async function carregarNuvem(){
         const oldSnap=await db.collection('usuarios').doc(currentUser.uid).collection('historico').orderBy('ts','desc').limit(50).get();
         const idsGlob=new Set(cloudHist.map(e=>e.id));
         const legados=oldSnap.docs.map(d=>d.data()).filter(e=>e.id&&!idsGlob.has(e.id));
-        legados.forEach(e=>{db.collection(HIST_COL).doc(e.id).set(e).catch(()=>{});});
+        // v213: só sobe o que realmente não existe na coleção global, e uma única vez por aparelho.
+        // Antes regravava a cada abertura contagens antigas que já estavam lá (fora das 50 mais recentes);
+        // como o histórico não aceita edição, o servidor recusava todas e o app mostrava o aviso de recusa.
+        const chaveMig='gesto_hist_migrado_v73:'+currentUser.uid;
+        let migrado=false;try{migrado=!!localStorage.getItem(chaveMig);}catch(e){}
+        if(!migrado){
+          Promise.all(legados.map(async e=>{
+            const ref=db.collection(HIST_COL).doc(String(e.id));
+            if(!(await ref.get()).exists)await ref.set(e);
+          })).then(()=>{try{localStorage.setItem(chaveMig,'1');}catch(e){}}).catch(e=>console.warn('migração do histórico:',e));
+        }
         cloudHist=[...cloudHist,...legados];
       }catch(e){}
       if(cloudHist.length){
