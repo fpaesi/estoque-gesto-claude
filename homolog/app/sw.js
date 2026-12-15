@@ -1,4 +1,4 @@
-// Service worker do Gesto Operação (v203).
+// Service worker do Gesto Operação (v209).
 //
 // Objetivo único: o app REABRIR sem internet. Os dados ficam por conta da fila
 // offline do Firestore; aqui só se guarda a "casca" (o index.html, os ícones e o
@@ -41,8 +41,9 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
     try {
-      // pedido de navegação não aceita opções extras (o navegador recusa); os demais vão sem cache HTTP
-      const r = await (req.mode === 'navigate' ? fetch(req) : fetch(req, { cache: 'no-store' }));
+      // Sempre sem o cache HTTP do navegador (o servidor manda guardar por 10 min, e isso prendia a versão antiga).
+      // Pedido de navegação não aceita opções extras, então é refeito pelo endereço.
+      const r = await (req.mode === 'navigate' ? fetch(req.url, { cache: 'no-store', credentials: 'same-origin', redirect: 'follow' }) : fetch(req, { cache: 'no-store' }));
       if (r && r.ok) c.put(chave, r.clone());
       return r;
     } catch (err) {

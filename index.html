@@ -13,7 +13,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Gesto Operação v208</title>
+<title>Gesto Operação v209</title>
 <!-- v111: o caminho sem /dist/ devolve 404 no @tabler/icons-webfont 3.x — os 230 ícones do app ficavam invisíveis. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.29.0/dist/tabler-icons.min.css">
 <!-- Firebase SDKs -->
@@ -2463,7 +2463,7 @@ try {
 } catch(e) { console.warn('Firebase não configurado:', e.message); }
 
 // ── Status de sync ────────────────────────────────────────────────────────────
-const APP_VERSION = 'v208';
+const APP_VERSION = 'v209';
 const FOTOS_ENABLED = false; // v73: fotos desativadas (risco de doc Firestore >1MB com foto offline em dataURL). Para reativar: mudar para true e implementar fila de upload offline para o Storage.
 let syncState = 'local'; // 'local' | 'syncing' | 'synced' | 'error'
 let lastSyncTime=null;
@@ -14535,9 +14535,13 @@ async function conferirVersaoNova(){
     b.innerHTML='<i class="ti ti-refresh"></i> <span></span>';
     b.querySelector('span').textContent='Nova versão '+m[1]+' · toque para atualizar';
     b.addEventListener('click',async()=>{
-      try{if(typeof salvarNuvem==='function')await salvarNuvem();}catch(e){}
-      try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update();}catch(e){}
-      location.reload();
+      // v209: nada aqui pode segurar a atualização — cada etapa tem um teto de tempo,
+      // e a página é reaberta com endereço novo para não cair na cópia guardada pelo navegador
+      b.disabled=true;b.querySelector('span').textContent='Atualizando…';
+      const teto=(p,ms)=>Promise.race([Promise.resolve().then(p).catch(()=>{}),new Promise(r=>setTimeout(r,ms))]);
+      await teto(()=>typeof salvarNuvem==='function'?salvarNuvem():null,4000);
+      await teto(async()=>{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update();},4000);
+      location.replace(location.pathname+'?v='+Date.now()+location.hash);
     });
     document.body.appendChild(b);
   }catch(e){/* sem rede ou servidor sem suporte: tenta na próxima */}
