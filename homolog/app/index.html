@@ -13,7 +13,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Gesto Operação v206</title>
+<title>Gesto Operação v207</title>
 <!-- v111: o caminho sem /dist/ devolve 404 no @tabler/icons-webfont 3.x — os 230 ícones do app ficavam invisíveis. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.29.0/dist/tabler-icons.min.css">
 <!-- Firebase SDKs -->
@@ -2463,7 +2463,7 @@ try {
 } catch(e) { console.warn('Firebase não configurado:', e.message); }
 
 // ── Status de sync ────────────────────────────────────────────────────────────
-const APP_VERSION = 'v206';
+const APP_VERSION = 'v207';
 const FOTOS_ENABLED = false; // v73: fotos desativadas (risco de doc Firestore >1MB com foto offline em dataURL). Para reativar: mudar para true e implementar fila de upload offline para o Storage.
 let syncState = 'local'; // 'local' | 'syncing' | 'synced' | 'error'
 let lastSyncTime=null;
@@ -6925,16 +6925,17 @@ async function carregarTemperaturas(){
 }
 // todas as leituras de um dia (todos os equipamentos), em ordem de horário
 async function tempLerDia(dia){
-  const ini=tempDiaIni(dia),am=tempLeituras[0]||null,out=[];
+  const ini=tempDiaIni(dia),am=tempLeituras[0]||null,out=[],janelas=[];
   for(let h=0;h<24;h+=4){
     const a=ini+h*3600000,b=a+4*3600000;
     if(a>Date.now())break;
-    const snap=await db.collection(TEMP_COL).where('ts','>=',tempLimiteTs(a,am)).where('ts','<',tempLimiteTs(b,am)).get();
-    snap.docs.forEach(d=>{
-      const r=d.data(),ms=tempTsMs(r);
-      if(ms!=null&&ms>=ini&&ms<ini+86400000&&r.equipamento)out.push({ms,eq:r.equipamento,temp:typeof r.temp==='number'?r.temp:null,r});
-    });
+    janelas.push(db.collection(TEMP_COL).where('ts','>=',tempLimiteTs(a,am)).where('ts','<',tempLimiteTs(b,am)).get());
   }
+  // v207: as seis janelas do dia são pedidas ao mesmo tempo, não uma depois da outra
+  (await Promise.all(janelas)).forEach(snap=>snap.docs.forEach(d=>{
+    const r=d.data(),ms=tempTsMs(r);
+    if(ms!=null&&ms>=ini&&ms<ini+86400000&&r.equipamento)out.push({ms,eq:r.equipamento,temp:typeof r.temp==='number'?r.temp:null,r});
+  }));
   out.sort((x,y)=>x.ms-y.ms);
   return out;
 }
@@ -7020,11 +7021,13 @@ async function tempFecharPendentes(mes){
     }
     if(!pend.length)return;
     tempFech.feito=0;tempFech.total=pend.length;tempPintar();
-    for(const dia of pend){
+    // v207: três dias por vez, do mais recente para o mais antigo (o fim do mês aparece primeiro)
+    const fila=pend.slice().reverse();let parar=false;
+    const fecharDia=async dia=>{
       const g=tempAgrupar(await tempLerDia(dia));
       // sem leitura bruta para refazer (ex.: leituras antigas já apagadas): vale o resumo que existia, sem regravar
       const velhos=Object.keys(M.antigos||{}).filter(k=>k.startsWith(dia+'|'));
-      if(!Object.keys(g).length&&velhos.length){velhos.forEach(k=>{if(!M.dias[k])M.dias[k]=M.antigos[k];});tempFech.feito++;tempPintar();continue;}
+      if(!Object.keys(g).length&&velhos.length){velhos.forEach(k=>{if(!M.dias[k])M.dias[k]=M.antigos[k];});tempFech.feito++;tempPintar();return;}
       const nomes=[...new Set(TEMP_CADASTRO.map(e=>e.nome).concat(Object.keys(g)))];
       const batch=db.batch(),agora=Date.now();
       nomes.forEach(n=>{
@@ -7038,10 +7041,12 @@ async function tempFecharPendentes(mes){
         // sem a regra publicada o resumo vale só nesta sessão; para aqui para não reler o mês inteiro a cada abertura
         console.warn('temperatura (gravar dia):',e);
         tempFech.erro=(e&&e.code==='permission-denied')?'regras':'rede';
-        tempFech.feito++;break;
+        tempFech.feito++;parar=true;return;
       }
       tempFech.feito++;tempPintar();
-    }
+    };
+    const trabalhar=async()=>{while(fila.length&&!parar)await fecharDia(fila.shift());};
+    await Promise.all([trabalhar(),trabalhar(),trabalhar()]);
   }catch(e){console.warn('temperatura (consolidar):',e);}
   finally{tempFech.ativo=false;tempPintar();}
 }
