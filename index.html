@@ -13,7 +13,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Gesto Operação v209</title>
+<title>Gesto Operação v210</title>
 <!-- v111: o caminho sem /dist/ devolve 404 no @tabler/icons-webfont 3.x — os 230 ícones do app ficavam invisíveis. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.29.0/dist/tabler-icons.min.css">
 <!-- Firebase SDKs -->
@@ -2463,7 +2463,7 @@ try {
 } catch(e) { console.warn('Firebase não configurado:', e.message); }
 
 // ── Status de sync ────────────────────────────────────────────────────────────
-const APP_VERSION = 'v209';
+const APP_VERSION = 'v210';
 const FOTOS_ENABLED = false; // v73: fotos desativadas (risco de doc Firestore >1MB com foto offline em dataURL). Para reativar: mudar para true e implementar fila de upload offline para o Storage.
 let syncState = 'local'; // 'local' | 'syncing' | 'synced' | 'error'
 let lastSyncTime=null;
@@ -6961,6 +6961,33 @@ async function tempConsultar(o){
     return (await q.get()).docs.map(d=>({id:d.id,...d.data()}));
   }
 }
+// v210: o resumo do dia também é gravado direto no servidor. Pela fila offline a gravação demorava,
+// o app avisava "Internet lenta" sem motivo e não dava para saber se o servidor tinha aceitado.
+function tempRestCampo(v){
+  if(v===null||v===undefined)return {nullValue:null};
+  if(typeof v==='number')return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};
+  if(typeof v==='boolean')return {booleanValue:v};
+  if(Array.isArray(v))return {arrayValue:{values:v.map(tempRestCampo)}};
+  if(typeof v==='object'){const f={};Object.keys(v).forEach(k=>{if(v[k]!==undefined)f[k]=tempRestCampo(v[k]);});return {mapValue:{fields:f}};}
+  return {stringValue:String(v)};
+}
+// docs=[{id,dados}] → grava todos de uma vez; erro com .code='permission-denied' quando a regra recusa
+async function tempGravarDias(docs){
+  const lote=()=>{const b=db.batch();docs.forEach(d=>b.set(db.collection(TEMP_DIAS_COL).doc(d.id),d.dados));return b.commit();};
+  if(typeof window.HML!=='undefined')return lote(); // homologação: fica na camada de teste, nada vai para o banco
+  let resp;
+  try{
+    const tok=await auth.currentUser.getIdToken();
+    const base='projects/'+firebase.app().options.projectId+'/databases/(default)';
+    resp=await fetch('https://firestore.googleapis.com/v1/'+base+'/documents:commit',
+      {method:'POST',headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/json'},
+       body:JSON.stringify({writes:docs.map(d=>({update:{name:base+'/documents/'+TEMP_DIAS_COL+'/'+d.id,fields:tempRestCampo(d.dados).mapValue.fields}}))})});
+  }catch(e){console.warn('temperatura (gravação direta):',e);return lote();}
+  if(resp.ok)return;
+  if(resp.status===403){const e=new Error('regra recusou a gravação');e.code='permission-denied';throw e;}
+  console.warn('temperatura (gravação direta): HTTP '+resp.status);
+  return lote();
+}
 async function carregarTemperaturas(){
   if(!firebaseReady||!currentUser){tempErro='Sem conexão com o banco de dados.';tempCarregado=true;return;}
   try{
@@ -7075,14 +7102,14 @@ async function tempFecharPendentes(mes){
       const velhos=Object.keys(M.antigos||{}).filter(k=>k.startsWith(dia+'|'));
       if(!Object.keys(g).length&&velhos.length){velhos.forEach(k=>{if(!M.dias[k])M.dias[k]=M.antigos[k];});tempFech.feito++;tempPintar();return;}
       const nomes=[...new Set(TEMP_CADASTRO.map(e=>e.nome).concat(Object.keys(g)))];
-      const batch=db.batch(),agora=Date.now();
+      const lote=[],agora=Date.now();
       nomes.forEach(n=>{
         const r=tempResumir(dia,n,g[n]||[]);
         r.fechadoEm=agora;r.fechadoPor=currentUserNome||'';
         M.dias[dia+'|'+n]=r;
-        batch.set(db.collection(TEMP_DIAS_COL).doc(tempDocId(dia,n)),r);
+        lote.push({id:tempDocId(dia,n),dados:r});
       });
-      try{await batch.commit();}
+      try{await tempGravarDias(lote);}
       catch(e){
         // sem a regra publicada o resumo vale só nesta sessão; para aqui para não reler o mês inteiro a cada abertura
         console.warn('temperatura (gravar dia):',e);
