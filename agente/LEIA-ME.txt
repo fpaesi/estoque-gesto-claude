@@ -1,0 +1,30 @@
+RESUMO DIARIO DAS TEMPERATURAS — GESTO
+
+O que e: um script que roda no PC do restaurante, junto do agente dos Sonoff.
+Uma vez por dia ele calcula, para cada equipamento, a media, a minima, a maxima e
+os periodos com mais de 10 minutos fora da faixa do dia anterior, e grava no banco
+(colecao temperatura_dias). E o mesmo calculo que o app Gesto Operacao faz; com
+ele rodando, o mapa e o relatorio ficam prontos sem ninguem precisar abrir o app.
+
+Ele NAO mexe no agente nem nas leituras. So le leituras e grava resumos.
+
+INSTALACAO (uma vez)
+1. Copie estes 4 arquivos para a pasta do agente
+   (C:\Users\Servidor\Documents\Agente_Sonoff), ao lado do config.json e do
+   chave_firebase.json:
+      resumo_diario.py
+      resumo_teste.bat
+      resumo_agora.bat
+      resumo_agendar.bat
+2. Duplo clique em resumo_teste.bat. Ele mostra os dias que calcularia, SEM gravar.
+   Se aparecer ERRO, copie a mensagem e envie antes de continuar.
+3. Duplo clique em resumo_agora.bat. Grava os dias pendentes dos ultimos 35 dias.
+4. Duplo clique em resumo_agendar.bat. Cria a tarefa agendada do Windows
+   "GESTO Resumo Temperaturas", que chama o script de hora em hora. O script so
+   consulta o banco na primeira vez de cada dia; nas outras sai na hora.
+
+PARA DESFAZER
+   Agendador de Tarefas do Windows > apagar "GESTO Resumo Temperaturas".
+   O app volta a fazer o resumo sozinho quando um gestor abrir a aba Temperaturas.
+
+Historico do que o script fez: resumo.log (na mesma pasta).
