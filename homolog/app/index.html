@@ -13,7 +13,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Gesto Operação v211</title>
+<title>Gesto Operação v212</title>
 <!-- v111: o caminho sem /dist/ devolve 404 no @tabler/icons-webfont 3.x — os 230 ícones do app ficavam invisíveis. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.29.0/dist/tabler-icons.min.css">
 <!-- Firebase SDKs -->
@@ -2463,7 +2463,7 @@ try {
 } catch(e) { console.warn('Firebase não configurado:', e.message); }
 
 // ── Status de sync ────────────────────────────────────────────────────────────
-const APP_VERSION = 'v211';
+const APP_VERSION = 'v212';
 const FOTOS_ENABLED = false; // v73: fotos desativadas (risco de doc Firestore >1MB com foto offline em dataURL). Para reativar: mudar para true e implementar fila de upload offline para o Storage.
 let syncState = 'local'; // 'local' | 'syncing' | 'synced' | 'error'
 let lastSyncTime=null;
@@ -14522,7 +14522,7 @@ function rczSair(concluir){
   if(typeof firebase==='undefined'||!firebase.firestore||!firebase.firestore.DocumentReference)return; // homologação: banco de mentira
   const F=firebase.firestore;
   let avisouFila=0;
-  function semTravar(p,valor){
+  function semTravar(p,valor,onde){
     if(!window.__persistOk)return p; // sem fila durável não dá para prometer nada
     let resolvido=false;
     const real=Promise.resolve(p).then(v=>{resolvido=true;return v;});
@@ -14534,13 +14534,15 @@ function rczSair(concluir){
         try{setSyncState('local');}catch(e){}
       },navigator.onLine?6000:300);
       real.then(v=>{clearTimeout(teto);if(resolvido==='fila'){try{setSyncState('synced');}catch(e){}}else ok(v);},
-        e=>{clearTimeout(teto);if(resolvido==='fila'){console.warn('Gravação recusada depois de entrar na fila:',e);try{mostrarErroBanner('Um registro salvo no aparelho não foi aceito pelo servidor. Confira os registros de hoje e avise o gestor.');}catch(x){}}else err(e);});
+        e=>{clearTimeout(teto);if(resolvido==='fila'){console.warn('Gravação recusada depois de entrar na fila:',e);try{mostrarErroBanner('Um registro salvo no aparelho não foi aceito pelo servidor. Confira os registros de hoje e avise o gestor.'+(onde?' (Onde: '+onde+(e&&e.code?' · '+e.code:'')+')':''));}catch(x){}}else err(e);});
     });
   }
   const D=F.DocumentReference.prototype,C=F.CollectionReference.prototype,B=F.WriteBatch&&F.WriteBatch.prototype;
-  ['set','update','delete'].forEach(m=>{const o=D[m];if(typeof o==='function')D[m]=function(){return semTravar(o.apply(this,arguments));};});
+  ['set','update','delete'].forEach(m=>{const o=D[m];if(typeof o==='function')D[m]=function(){return semTravar(o.apply(this,arguments),undefined,this.path);};});
   if(typeof C.add==='function'&&typeof C.doc==='function'){C.add=function(d){const r=this.doc();return r.set(d).then(()=>r);};}
-  if(B&&typeof B.commit==='function'){const o=B.commit;B.commit=function(){return semTravar(o.apply(this,arguments));};}
+  // v212: o lote guarda onde gravou, para o aviso de recusa dizer qual registro foi
+  if(B)['set','update','delete'].forEach(m=>{const o=B[m];if(typeof o==='function')B[m]=function(ref){try{(this.__onde=this.__onde||[]).push(ref&&ref.path);}catch(x){}return o.apply(this,arguments);};});
+  if(B&&typeof B.commit==='function'){const o=B.commit;B.commit=function(){const w=this.__onde||[];return semTravar(o.apply(this,arguments),undefined,w.length?w[0]+(w.length>1?' e mais '+(w.length-1):''):'lote');};}
 })();
 
 // 2) App instalável e que reabre sem internet (service worker). Fora da homologação.
