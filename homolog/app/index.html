@@ -13,7 +13,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Gesto Operação v210</title>
+<title>Gesto Operação v211</title>
 <!-- v111: o caminho sem /dist/ devolve 404 no @tabler/icons-webfont 3.x — os 230 ícones do app ficavam invisíveis. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.29.0/dist/tabler-icons.min.css">
 <!-- Firebase SDKs -->
@@ -2463,7 +2463,7 @@ try {
 } catch(e) { console.warn('Firebase não configurado:', e.message); }
 
 // ── Status de sync ────────────────────────────────────────────────────────────
-const APP_VERSION = 'v210';
+const APP_VERSION = 'v211';
 const FOTOS_ENABLED = false; // v73: fotos desativadas (risco de doc Firestore >1MB com foto offline em dataURL). Para reativar: mudar para true e implementar fila de upload offline para o Storage.
 let syncState = 'local'; // 'local' | 'syncing' | 'synced' | 'error'
 let lastSyncTime=null;
@@ -7382,7 +7382,8 @@ async function tempExportarRelatorio(){
           doc.setFont('helvetica','normal');doc.setFontSize(7);
           if(!r||!r.n){doc.text(r?'sem leitura':'-',x+1.5,yt);return;}
           const f={min:r.faixa_min,max:r.faixa_max};
-          [r.media,r.min,r.max].forEach((v,c)=>{doc.setFont('helvetica',tempFora(v,f)?'bold':'normal');doc.text(tempPdfNum(v),x+(c+1)*cN-1,yt,{align:'right'});});
+          // v211: negrito só em dia com desvio contado (mais de 10 min seguidos); pico curto não é destacado
+          [r.media,r.min,r.max].forEach((v,c)=>{doc.setFont('helvetica',r.fora_min>0&&tempFora(v,f)?'bold':'normal');doc.text(tempPdfNum(v),x+(c+1)*cN-1,yt,{align:'right'});});
           let t='-';
           if(r.fora_min>0){
             const n=r.fora_n||r.fora.length;
@@ -7400,7 +7401,7 @@ async function tempExportarRelatorio(){
       doc.line(xRub+cRub,24,xRub+cRub,yf);doc.line(mx,24,mx,yf);doc.line(mx,24,xRub+cRub,24);
       doc.setFont('helvetica','normal');doc.setFontSize(7.5);
       doc.text('Leitura automática por sensor dentro de cada equipamento (temperatura do ar), uma por minuto. Entre parênteses, o limite de cada equipamento.',mx,yf+4.5);
-      doc.text('Fora da faixa: horário em que a temperatura ficou fora do limite por mais de 10 minutos seguidos'+(anexo.length?'; "per." = períodos no dia, com a soma do tempo. Todos os períodos estão detalhados na folha seguinte.':'.'),mx,yf+8.2);
+      doc.text('Fora da faixa: período com mais de 10 minutos seguidos fora do limite; só nesses dias os valores fora do limite vão em negrito.'+(anexo.length?' "per." = períodos no dia, com a soma do tempo; detalhes na folha seguinte.':''),mx,yf+8.2);
       doc.setLineWidth(.3);doc.line(mx,H-13,mx+120,H-13);
       doc.setFontSize(8);doc.text('Verificado por (responsável pelas atividades de manipulação): nome, data e rubrica',mx,H-9.5);
       rodape();
