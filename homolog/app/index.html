@@ -13,7 +13,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Gesto Operação v217</title>
+<title>Gesto Operação v218</title>
 <!-- v111: o caminho sem /dist/ devolve 404 no @tabler/icons-webfont 3.x — os 230 ícones do app ficavam invisíveis. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.29.0/dist/tabler-icons.min.css">
 <!-- Firebase SDKs -->
@@ -2475,7 +2475,7 @@ try {
 } catch(e) { console.warn('Firebase não configurado:', e.message); }
 
 // ── Status de sync ────────────────────────────────────────────────────────────
-const APP_VERSION = 'v217';
+const APP_VERSION = 'v218';
 const FOTOS_ENABLED = false; // v73: fotos desativadas (risco de doc Firestore >1MB com foto offline em dataURL). Para reativar: mudar para true e implementar fila de upload offline para o Storage.
 let syncState = 'local'; // 'local' | 'syncing' | 'synced' | 'error'
 let lastSyncTime=null;
@@ -2649,11 +2649,41 @@ async function reiniciarContagemZero(){
   }
 }
 
+// v218: a Início aparece antes de a nuvem responder. `nuvemPronta` diz se a carga
+// já terminou (com sucesso ou não); `aposNuvem` segura o que depende dela.
+let nuvemPronta=!firebaseReady,nuvemP=Promise.resolve();
+function aposNuvem(fn){
+  if(nuvemPronta)return fn();
+  showToast('Carregando os dados da loja…',{icon:'ti-refresh'});
+  const uid=currentUser&&currentUser.uid;
+  nuvemP.then(()=>{if(currentUser&&currentUser.uid===uid)fn();});
+}
+function aposCarregarNuvem(){
+  if(!document.getElementById('s-home').classList.contains('on'))return;
+  if(homeTabId==='inicio'){
+    // só o corpo: renderHome() mostraria "Carregando o seu dia…" de novo
+    const el=document.getElementById('home-cnt');
+    if(el&&inicioPronto)renderInicioBody(el);
+  }else if(homeTabId==='estoque'||homeTabId==='gestao')renderHome();
+}
 async function carregarNuvem(){
   if(!currentUser||!firebaseReady)return;
   try{
     setSyncState('syncing');
-    const doc=await db.collection('usuarios').doc(currentUser.uid).get();
+    // v218: tudo de uma vez. A coleção contagem_ativa já traz specs, configuração,
+    // catálogo, fechamento e os rascunhos — antes cada um era lido à parte e depois
+    // a coleção inteira de novo.
+    const uRef=db.collection('usuarios').doc(currentUser.uid);
+    const chaveMig='gesto_hist_migrado_v73:'+currentUser.uid;
+    let migrado=false;try{migrado=!!localStorage.getItem(chaveMig);}catch(e){}
+    const [doc,colSnap,histSnap,oldSnap]=await Promise.all([
+      uRef.get(),
+      db.collection(RASCUNHO_COL).get().catch(e=>{console.warn('Erro ao carregar contagem_ativa:',e);return null;}),
+      db.collection(HIST_COL).orderBy('ts','desc').limit(50).get().catch(e=>{console.warn('Erro ao carregar histórico da nuvem:',e);return null;}),
+      // histórico antigo (migração v73): só enquanto este aparelho ainda não migrou
+      migrado?null:uRef.collection('historico').orderBy('ts','desc').limit(50).get().catch(()=>null)
+    ]);
+    const col={};if(colSnap)colSnap.forEach(d=>{col[d.id]=d;});
     if(doc.exists){
       const d=doc.data();
       sublocais=d.sublocais||{};subsubs=d.subsubs||{};vinculos=d.vinculos||{};ajustes=d.ajustes||{};qtdsPadrao=d.qtdsPadrao||{};
@@ -2676,13 +2706,13 @@ async function carregarNuvem(){
       specs=mergedSpecs;
       if(needsResync){
         console.warn('carregarNuvem: specs locais mais completas que a nuvem — reenviando para Firestore.');
-        salvarNuvem();
+        salvarNuvem(true);
       }
       // ─────────────────────────────────────────────────────────────────────────
       // Carrega especificações compartilhadas (escritas pelo admin, lidas por todos)
-      try{
-        const specsDoc=await db.collection(RASCUNHO_COL).doc(SPECS_DOC).get();
-        if(specsDoc.exists){
+      if(colSnap)try{
+        const specsDoc=col[SPECS_DOC];
+        if(specsDoc){
           const sharedSpecs=specsDoc.data().specs||{};
           // Mescla: specs compartilhadas prevalecem sobre specs do usuário (admin é a fonte de verdade)
           const allLids=new Set([...Object.keys(specs),...Object.keys(sharedSpecs)]);
@@ -2701,9 +2731,10 @@ async function carregarNuvem(){
       // Carrega configuração global compartilhada (locais, sublocais, vínculos, itens removidos/extras).
       // Admin é a fonte de verdade: prevalece sobre a config local do usuário, garantindo que
       // exclusões/adições de itens e mudanças de local apareçam para TODOS os usuários.
-      try{
-        const cfgDoc=await db.collection(RASCUNHO_COL).doc(CONFIG_DOC).get();
-        if(cfgDoc.exists){
+      // (colSnap nulo = a leitura falhou: não é "primeira vez", não semeia nada)
+      if(colSnap)try{
+        const cfgDoc=col[CONFIG_DOC];
+        if(cfgDoc){
           const c=cfgDoc.data();
           if(c.locais&&c.locais.length)locais=c.locais;
           if(c.sublocais)sublocais=c.sublocais;
@@ -2719,38 +2750,30 @@ async function carregarNuvem(){
       }catch(e){console.warn('Erro ao carregar configuração compartilhada:',e);}
       // Catálogo compartilhado: admin atualiza pelo Saipos, todos os usuários leem
       try{
-        const catDoc=await db.collection(RASCUNHO_COL).doc(CATALOGO_DOC).get();
-        if(catDoc.exists){
+        const catDoc=col[CATALOGO_DOC];
+        if(catDoc){
           const cd=catDoc.data();
           if(cd.catalogo&&cd.catalogo.length){aplicarCatalogo(cd.catalogo,cd.catalogoMeta,cd.updatedAt,cd.rendimentos);persistirCatalogoLocal();}
         }
       }catch(e){console.warn('Erro ao carregar catálogo compartilhado:',e);}
       try{localStorage.setItem(SK,JSON.stringify({locais,sublocais,subsubs,vinculos,ajustes,specs,qtdsPadrao}));}catch(e){}
-      renderHome();
     } else {
       // Primeiro acesso: sobe dados locais para a nuvem
-      await salvarNuvem();
+      await salvarNuvem(true);
     }
     // Carrega histórico da nuvem (últimas 50 contagens) — v73: coleção GLOBAL compartilhada
-    try{
-      const histSnap=await db.collection(HIST_COL).orderBy('ts','desc').limit(50).get();
-      let cloudHist=histSnap.docs.map(d=>d.data());
+    if(histSnap)try{
+      let cloudHist=[];histSnap.forEach(d=>cloudHist.push(d.data()));
       // Migração v73: entradas antigas da subcoleção do usuário sobem para a coleção global (idempotente)
-      try{
-        const oldSnap=await db.collection('usuarios').doc(currentUser.uid).collection('historico').orderBy('ts','desc').limit(50).get();
+      if(oldSnap)try{
         const idsGlob=new Set(cloudHist.map(e=>e.id));
-        const legados=oldSnap.docs.map(d=>d.data()).filter(e=>e.id&&!idsGlob.has(e.id));
+        const legados=[];oldSnap.forEach(d=>{const e=d.data();if(e.id&&!idsGlob.has(e.id))legados.push(e);});
         // v213: só sobe o que realmente não existe na coleção global, e uma única vez por aparelho.
-        // Antes regravava a cada abertura contagens antigas que já estavam lá (fora das 50 mais recentes);
-        // como o histórico não aceita edição, o servidor recusava todas e o app mostrava o aviso de recusa.
-        const chaveMig='gesto_hist_migrado_v73:'+currentUser.uid;
-        let migrado=false;try{migrado=!!localStorage.getItem(chaveMig);}catch(e){}
-        if(!migrado){
-          Promise.all(legados.map(async e=>{
-            const ref=db.collection(HIST_COL).doc(String(e.id));
-            if(!(await ref.get()).exists)await ref.set(e);
-          })).then(()=>{try{localStorage.setItem(chaveMig,'1');}catch(e){}}).catch(e=>console.warn('migração do histórico:',e));
-        }
+        // v218: depois de migrado, a subcoleção antiga nem é mais consultada na abertura.
+        Promise.all(legados.map(async e=>{
+          const ref=db.collection(HIST_COL).doc(String(e.id));
+          if(!(await ref.get()).exists)await ref.set(e);
+        })).then(()=>{try{localStorage.setItem(chaveMig,'1');}catch(e){}}).catch(e=>console.warn('migração do histórico:',e));
         cloudHist=[...cloudHist,...legados];
       }catch(e){}
       if(cloudHist.length){
@@ -2760,9 +2783,9 @@ async function carregarNuvem(){
       }
     }catch(e){console.warn('Erro ao carregar histórico da nuvem:',e);}
     // Carrega todos os rascunhos ativos (contagens em andamento de todos os usuários)
-    await carregarTodosRascunhos();
+    await carregarTodosRascunhos(colSnap);
     // Carrega documento de fechamento (confirmação do Gestor)
-    await carregarFechamento();
+    await carregarFechamento(colSnap?(col[FECHAMENTO_DOC]||{exists:false}):null);
     // Inicia listener em tempo real para atualizações de outros usuários
     iniciarListenerContagemAtiva();
     setSyncState('synced');
@@ -2800,8 +2823,11 @@ function restaurarEspelhoOffline(){
   renderHome();
 }
 
-async function salvarNuvem(){
+async function salvarNuvem(daCarga){
   if(!currentUser||!firebaseReady)return;
+  // v218: enquanto a nuvem não respondeu, o que está na memória é a cópia do aparelho —
+  // gravar agora (volta do sinal, "tentar de novo") passaria dado velho por cima do atual.
+  if(!nuvemPronta&&!daCarga)return;
   try{
     await db.collection('usuarios').doc(currentUser.uid).set({locais,sublocais,subsubs,vinculos,ajustes,specs,qtdsPadrao});
     // Specs são configuração global: admin sincroniza para doc compartilhado acessível a todos usuários
@@ -2951,10 +2977,10 @@ async function carregarRascunho(lid){
 }
 
 // Carrega todos os rascunhos ativos (para home/consolidado)
-async function carregarTodosRascunhos(){
+async function carregarTodosRascunhos(pre){ // v218: `pre` = coleção já lida pela carregarNuvem
   if(!currentUser||!firebaseReady)return;
   try{
-    const snap=await db.collection(RASCUNHO_COL).get();
+    const snap=pre||await db.collection(RASCUNHO_COL).get();
     snap.forEach(doc=>{
       const d=doc.data();
       const lid=doc.id;
@@ -3128,10 +3154,10 @@ function todosLocaisFinalizados(){
 }
 
 // Carrega o documento de fechamento do Firestore
-async function carregarFechamento(){
+async function carregarFechamento(pre){ // v218: `pre` = documento já lido pela carregarNuvem
   if(!currentUser||!firebaseReady)return;
   try{
-    const doc=await db.collection(RASCUNHO_COL).doc(FECHAMENTO_DOC).get();
+    const doc=pre||await db.collection(RASCUNHO_COL).doc(FECHAMENTO_DOC).get();
     if(doc.exists){
       const d=doc.data();
       dataFimContagem=d.dataFim?.toDate?d.dataFim.toDate():new Date(d.dataFim);
@@ -3645,6 +3671,8 @@ if(firebaseReady){
   auth.onAuthStateChanged(async(user)=>{
     if(user){
       let mustChange=false; // v80: forçar troca de senha temporária
+      // v218: os tipos de perfil (cfg_diario) saem junto com o perfil, em vez de um depois do outro
+      const cfgPre=db.collection(RASCUNHO_COL).doc(DIARIO_CFG_DOC).get().catch(()=>null);
       // Carrega perfil do Firestore
       try{
         const perfDoc=await db.collection('perfis').doc(user.uid).get();
@@ -3692,7 +3720,7 @@ if(firebaseReady){
       const avEl=document.getElementById('user-av');if(avEl)avEl.textContent=initials;
       const nmEl=document.getElementById('user-name');if(nmEl)nmEl.textContent=currentUserNome.split(' ')[0]||'Usuário';
       // v95: carrega tipos de perfil/setores dinâmicos antes de decidir permissões
-      try{await ensureDiarioCfg();}catch(e){}
+      try{await ensureDiarioCfg(cfgPre);}catch(e){}
       // v128: só agora dá para resolver o papel — a lista de tipos já chegou (e,
       // resolvido o papel, o gestor pode buscar o estoque protegido)
       const _rolePerf=currentUserRole;
@@ -3705,8 +3733,12 @@ if(firebaseReady){
       carregarEstoqueSaipos(); // v140: silencioso e sem bloquear a carga
       if(isAdminRole())setTimeout(()=>{try{rcEnviarPendentes();}catch(e){}},5000); // v193: mídias de receita na fila
       carregarDemanda().then(()=>{if(DEMANDA&&homeTabId==='inicio'&&document.getElementById('s-home').classList.contains('on'))renderHome();}); // v191
-      // Carrega dados e mostra home
-      await carregarNuvem();
+      // v218: a Início abre já, com o que está salvo no aparelho; a nuvem carrega por
+      // trás. Até a v217 a tela de partida esperava umas dez leituras em fila.
+      // Contagem, conferência, produção e Gestão esperam a nuvem (aposNuvem), para
+      // ninguém mexer em dado velho.
+      nuvemPronta=false;
+      nuvemP=carregarNuvem().catch(()=>{}).then(()=>{nuvemPronta=true;aposCarregarNuvem();});
       // v117: sai da tela de partida OU do login (antes só olhava o login, então a
       // tela de partida ficaria presa para quem já tinha sessão salva no aparelho)
       if(document.getElementById('s-login').classList.contains('on')||document.getElementById('s-boot').classList.contains('on'))show('s-home');
@@ -4117,7 +4149,7 @@ function show(id){
 }
 function closeModal(id){document.getElementById(id).classList.remove('on');if(id==='modal-etq-item'&&typeof tabEtqMarcar==='function'){tabEtqSel=null;tabEtqMarcar();}}
 function goHome(){show('s-home');renderHome();}
-function goSel(){show('s-sel');renderSel();}
+function goSel(){aposNuvem(()=>{show('s-sel');renderSel();});}
 function backCount(){renderCount();show('s-count');}
 function voltarAoPlano(){aScope=null;show('s-plano');renderPlano(aLocal);}
 function homeTab(t){
@@ -4126,12 +4158,14 @@ function homeTab(t){
   if(t==='locais'||t==='consolidado'||t==='historico'){if(canAccessTab(t))estoqueTabId=t;t='estoque';}
   if(t==='gestao'&&!isAdminRole())t='inicio';
   if(!canAccessTab(t))t='inicio';
+  // v218: Estoque e Gestão dependem do que vem da nuvem (contagem, configuração)
+  if((t==='estoque'||t==='gestao')&&!nuvemPronta){aposNuvem(()=>homeTab(t));return;}
   homeTabId=t;
   document.querySelectorAll('#s-home .ntab').forEach(el=>el.classList.toggle('on',el.dataset.homeTab===t));
   renderHome();
   if(typeof tabSideRender==='function')tabSideRender(); // v186
 }
-function goToLocal(lid){aLocal=lid;aScope=null;const subs=getRoteiroTop(lid);if(!subs.length){aSublocal=null;entrarContagem(lid,null);}else{show('s-plano');renderPlano(lid);}}
+function goToLocal(lid){if(!nuvemPronta){aposNuvem(()=>goToLocal(lid));return;}aLocal=lid;aScope=null;const subs=getRoteiroTop(lid);if(!subs.length){aSublocal=null;entrarContagem(lid,null);}else{show('s-plano');renderPlano(lid);}}
 
 // v80: senha aleatória forte (sem caracteres ambíguos)
 function gerarSenha(n){
@@ -5878,9 +5912,11 @@ function analisarCardapioSaipos(){
 }
 
 // ── Configuração do Diário (processados p/ conferência, setores, lançamento) ──
-async function ensureDiarioCfg(){
+async function ensureDiarioCfg(pre){
   if(diarioCfgLoaded||!firebaseReady||!currentUser)return;
-  try{const doc=await db.collection(RASCUNHO_COL).doc(DIARIO_CFG_DOC).get();
+  try{// v218: na abertura a leitura já saiu junto com a do perfil (`pre`); se falhou, lê de novo aqui
+    let doc=pre?await pre:null;
+    if(!doc)doc=await db.collection(RASCUNHO_COL).doc(DIARIO_CFG_DOC).get();
     if(doc.exists){const d=doc.data();diarioCfg={processados:d.processados||[],setores:d.setores||{},lanc:d.lanc||null,setoresLista:d.setoresLista||null,rolesLista:d.rolesLista||null,rotCategorias:d.rotCategorias||null,diasUteis:Array.isArray(d.diasUteis)?d.diasUteis.slice():null,conferencia:d.conferencia||null,impressoras:d.impressoras||null,catsErro:Array.isArray(d.catsErro)?d.catsErro.slice():null,etiquetas:(d.etiquetas&&typeof d.etiquetas==='object')?d.etiquetas:null}; // v136/v146/v150/v162
       if(Array.isArray(d.setoresLista)&&d.setoresLista.length)SETORES=d.setoresLista.slice();
       if(Array.isArray(d.rolesLista)&&d.rolesLista.length)ROLES=d.rolesLista.slice();
@@ -6043,7 +6079,9 @@ function rotIcone(r){return r.vinculo==='producao'?'ti-tools-kitchen-2':r.vincul
 function saudacao(){const h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';}
 
 // ── v91: TELA INÍCIO — atividades do dia ─────────────────────────────────────
+let inicioPronto=false; // v218: o corpo da Início já foi montado (dá para remontar sem o "Carregando…")
 function renderInicio(c){
+  inicioPronto=false;
   c.innerHTML='<div class="empty"><span>Carregando o seu dia…</span></div>';
   const wants=[ensureRotinasCfg(),carregarDiarioHoje()];
   if(isAdminRole())wants.push(carregarFila());
@@ -6052,7 +6090,7 @@ function renderInicio(c){
   Promise.all(wants).then(()=>{
     if(homeTabId!=='inicio')return;
     const el=document.getElementById('home-cnt');
-    if(el)renderInicioBody(el);
+    if(el){renderInicioBody(el);inicioPronto=true;}
     iniCargaPreguicosa();
   });
 }
@@ -8970,7 +9008,7 @@ function dconfItens(){
 function saldoDe(cod){const v=Number(saldos[String(cod)]);return isFinite(v)?v:0;}
 function dconfPendente(cod){const v=Number(dconfVals[cod]);return isFinite(v)?v:0;}
 
-function abrirDconf(){dconfVals={};dconfEdit=false;dconfBuscaAdd='';show('s-dconf');renderDconf();}
+function abrirDconf(){if(!nuvemPronta){aposNuvem(abrirDconf);return;}dconfVals={};dconfEdit=false;dconfBuscaAdd='';show('s-dconf');renderDconf();}
 function renderDconf(){
   const c=document.getElementById('dconf-cnt');
   const bb=document.getElementById('dconf-bbar');
@@ -9286,7 +9324,7 @@ function dprodReal(cod){const v=dprodVal(cod);
   const q=parseQtdDiario(v.real);return isFinite(q)?q:dprodEsperado(cod);}
 function ehContavel(un){return ['PÇ','UN','PC'].includes(String(un||'').toUpperCase());}
 
-function abrirDprod(){tabDprodSel=null;dprodVals={};dprodFiltro=new Set();dprodBusca='';show('s-dprod');renderDprod();rczCarregar();} // v203: receitas publicadas para o "Ver receita"
+function abrirDprod(){if(!nuvemPronta){aposNuvem(abrirDprod);return;}tabDprodSel=null;dprodVals={};dprodFiltro=new Set();dprodBusca='';show('s-dprod');renderDprod();rczCarregar();} // v203: receitas publicadas para o "Ver receita"
 function renderDprod(){
   const c=document.getElementById('dprod-cnt');
   const bb=document.getElementById('dprod-bbar');
