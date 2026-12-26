@@ -13271,7 +13271,7 @@ function ctgOutrosLocaisTxt(cod){
   if(!isAdminRole()||ctgCega)return '';
   const com=ctgPorLocal(cod).linhas.filter(x=>x.lid!==aLocal&&x.ult!=null);if(!com.length)return '';
   const un=esc(getProd(cod)?.unidade||'');
-  return ` · outros locais: ${com.map(x=>`${esc(x.nome)} <strong>${esc(fmtNum(x.ult))} ${un}</strong>`).join(' · ')}`;
+  return ` · ${com.map(x=>`${esc(x.nome)} <strong>${esc(fmtNum(x.ult))} ${un}</strong>`).join(' · ')}`;
 }
 
 // ── alerta de anomalia ───────────────────────────────────────────────────────
@@ -13300,7 +13300,10 @@ function ctgRefInner(cod,aoVivo){
   const u=ctgUltima(lid,cod);
   if(u){
     const igual=d.touched&&Math.abs(ctgValorAtual(lid,cod)-u.n)<1e-6;
-    h+=`<div class="ctg-l"><div class="ctg-l-t">Última contagem: <strong>${esc(u.txt)}</strong>${u.data?` (${u.data})`:''}${ctgOutrosLocaisTxt(cod)}</div>${igual?'':`<button type="button" class="ctg-eq" data-ctg="igual">Igual à última</button>`}</div>`;
+    const outros=ctgOutrosLocaisTxt(cod); // com outros locais na linha, cada valor leva o nome do seu local
+    h+=`<div class="ctg-l"><div class="ctg-l-t">${outros
+      ?`Última contagem${u.data?` (${u.data})`:''}: ${esc(getLocal(lid).nome)} <strong>${esc(u.txt)}</strong>${outros}`
+      :`Última contagem: <strong>${esc(u.txt)}</strong>${u.data?` (${u.data})`:''}`}</div>${igual?'':`<button type="button" class="ctg-eq" data-ctg="igual">Igual à última</button>`}</div>`;
   }else{
     const ul=ctgUltimaLoja(cod);
     if(ul)h+=`<div class="ctg-l"><div class="ctg-l-t">Última contagem: <strong>${esc(ul.txt)}</strong> na loja toda${ul.data?` (${ul.data})`:''}</div></div>`;
