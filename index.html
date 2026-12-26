@@ -13,7 +13,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Gesto Operação v216</title>
+<title>Gesto Operação v217</title>
 <!-- v111: o caminho sem /dist/ devolve 404 no @tabler/icons-webfont 3.x — os 230 ícones do app ficavam invisíveis. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.29.0/dist/tabler-icons.min.css">
 <!-- Firebase SDKs -->
@@ -700,6 +700,18 @@ button.ini-sync{min-height:44px;cursor:pointer;text-decoration:underline;text-un
 .ctg-l{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ctg-l-t{font-size:14px;color:var(--tx2);line-height:1.35;min-width:0}
 .ctg-l-t strong{color:var(--tx1);font-weight:500}
+/* v217: bloco "Loja toda" do cartão — fechado mostra o esperado do Saipos; aberto, a última contagem e a atual de cada local */
+.ctg-loja{border-top:1px solid var(--bd3);padding-top:2px}
+.ctg-loja-b{display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;padding:0;font-family:inherit;font-size:14px;line-height:1.35;color:var(--tx2);cursor:pointer;text-align:left;border-radius:0}
+.ctg-loja-b strong{color:var(--tx1);font-weight:500}
+.ctg-loja-b .ti{font-size:18px;flex-shrink:0}
+.ctg-loja-t{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px 18px;font-size:14px;line-height:1.35;color:var(--tx2);padding:2px 0 6px}
+.ctg-loja-t .r{text-align:right;white-space:nowrap}
+.ctg-loja-t .v{color:var(--tx1)}
+.ctg-loja-t .c{font-size:12.5px}
+.ctg-loja-t .t{color:var(--tx1);font-weight:500;border-top:1px solid var(--bd3);padding-top:5px}
+body.tab-l .pcard.tab-sel .ctg-loja{flex-basis:100%}
+body.tab-l .pcard.tab-sel .ctg-loja-b,body.tab-l .pcard.tab-sel .ctg-loja-t{font-size:15px}
 .ctg-eq{min-height:44px;padding:0 14px;border:1px solid var(--acc);background:var(--bg1);color:var(--acc);font-size:14.5px;font-family:inherit;cursor:pointer;border-radius:0;white-space:nowrap;flex-shrink:0}
 .ctg-pad{min-height:44px;width:100%;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px dashed var(--acc);background:var(--acc-bg);color:var(--acc-tx);font-size:14.5px;font-family:inherit;cursor:pointer;border-radius:0;text-align:left}
 .ctg-pad i{font-size:18px;flex-shrink:0}
@@ -2463,7 +2475,7 @@ try {
 } catch(e) { console.warn('Firebase não configurado:', e.message); }
 
 // ── Status de sync ────────────────────────────────────────────────────────────
-const APP_VERSION = 'v216';
+const APP_VERSION = 'v217';
 const FOTOS_ENABLED = false; // v73: fotos desativadas (risco de doc Firestore >1MB com foto offline em dataURL). Para reativar: mudar para true e implementar fila de upload offline para o Storage.
 let syncState = 'local'; // 'local' | 'syncing' | 'synced' | 'error'
 let lastSyncTime=null;
@@ -13250,6 +13262,41 @@ function ctgLocaisPorItem(){
   return mapa;
 }
 
+// v217: o Saipos só sabe o total da loja, não quanto fica em cada local. Então
+// a referência por local é a ÚLTIMA contagem daquele local (histórico), ao lado
+// do que já foi contado agora. Tudo na unidade do Saipos (a mesma do esperado).
+// `completo` = contado agora em todos os locais em que o item mora.
+function ctgPorLocal(cod){
+  const lids=ctgLocaisPorItem()[cod]||[];
+  const linhas=lids.map(lid=>{
+    const contado=!!(counts[lid]||{})[cod]?.touched;
+    const u=ctgUltima(lid,cod);
+    return {lid,nome:getLocal(lid).nome,contado,q:contado?(qtdBaseDe(lid,cod)||0):0,ult:u?u.base:null,ultData:u?u.data:''};
+  });
+  const feitos=linhas.filter(x=>x.contado),comUlt=linhas.filter(x=>x.ult!=null);
+  return {linhas,total:+feitos.reduce((s,x)=>s+x.q,0).toFixed(4),faltam:linhas.length-feitos.length,completo:linhas.length>0&&feitos.length===linhas.length,
+    totalUlt:comUlt.length?+comUlt.reduce((s,x)=>s+x.ult,0).toFixed(4):null,ultCompleto:linhas.length>0&&comUlt.length===linhas.length};
+}
+// Bloco "Loja toda" do cartão (só gestor, fora da contagem cega; item em mais de um local).
+// Fechado: só o esperado do Saipos. Aberto (ctgLojaAberta[cod]): por local, a última
+// contagem e a atual, com os totais. Quem conta vê em cima só o que é deste local.
+var ctgLojaAberta={};
+function ctgLojaHTML(cod,est){
+  const un=esc(getProd(cod)?.unidade||''),aberta=!!ctgLojaAberta[cod];
+  const q=v=>`${esc(fmtNum(v))} ${un}`;
+  let h=`<div class="ctg-loja"><button type="button" class="ctg-loja-b" data-ctg="loja" aria-expanded="${aberta?'true':'false'}"><span>Loja toda · Saipos espera <strong>${q(est)}</strong></span><i class="ti ti-chevron-${aberta?'up':'down'}"></i></button>`;
+  if(aberta){
+    const r=ctgPorLocal(cod);
+    const datas=[...new Set(r.linhas.map(x=>x.ultData).filter(Boolean))];
+    h+=`<div class="ctg-loja-t"><span class="c">Local</span><span class="c r">Última${datas.length===1?' ('+datas[0]+')':''}</span><span class="c r">Atual</span>`;
+    r.linhas.forEach(x=>{
+      h+=`<span class="v">${esc(x.nome)}${x.lid===aLocal?' (aqui)':''}</span><span class="r">${x.ult!=null?q(x.ult):'—'}</span><span class="r${x.contado?' v':''}">${x.contado?q(x.q):'não contado'}</span>`;
+    });
+    h+=`<span class="t">Total</span><span class="t r">${r.totalUlt!=null?q(r.totalUlt):'—'}</span><span class="t r">${q(r.total)}</span></div>`;
+  }
+  return h+'</div>';
+}
+
 // ── alerta de anomalia ───────────────────────────────────────────────────────
 function ctgAnomalia(lid,cod){
   const d=(counts[lid]||{})[cod];if(!d||!d.touched)return null;
@@ -13276,7 +13323,8 @@ function ctgRefInner(cod,aoVivo){
   const u=ctgUltima(lid,cod);
   if(u){
     const igual=d.touched&&Math.abs(ctgValorAtual(lid,cod)-u.n)<1e-6;
-    h+=`<div class="ctg-l"><div class="ctg-l-t">Última contagem: <strong>${esc(u.txt)}</strong>${u.data?` (${u.data})`:''}</div>${igual?'':`<button type="button" class="ctg-eq" data-ctg="igual">Igual à última</button>`}</div>`;
+    const aqui=(ctgLocaisPorItem()[cod]||[]).length>1?' aqui':''; // item em mais de um local: deixa claro que o valor é só deste
+    h+=`<div class="ctg-l"><div class="ctg-l-t">Última contagem${aqui}: <strong>${esc(u.txt)}</strong>${u.data?` (${u.data})`:''}</div>${igual?'':`<button type="button" class="ctg-eq" data-ctg="igual">Igual à última</button>`}</div>`;
   }else{
     const ul=ctgUltimaLoja(cod);
     if(ul)h+=`<div class="ctg-l"><div class="ctg-l-t">Última contagem: <strong>${esc(ul.txt)}</strong> na loja toda${ul.data?` (${ul.data})`:''}</div></div>`;
@@ -13285,7 +13333,8 @@ function ctgRefInner(cod,aoVivo){
     const est=estoqueSaiposDe(cod);
     if(est!=null){
       const varios=(ctgLocaisPorItem()[cod]||[]).length>1;
-      h+=`<div class="ctg-l"><div class="ctg-l-t">Saipos espera: <strong>${esc(fmtNum(est))} ${esc(getProd(cod)?.unidade||'')}</strong>${varios?' somando todos os locais':''}</div></div>`;
+      if(varios)h+=ctgLojaHTML(cod,est);
+      else h+=`<div class="ctg-l"><div class="ctg-l-t">Saipos espera: <strong>${esc(fmtNum(est))} ${esc(getProd(cod)?.unidade||'')}</strong></div></div>`;
     }
   }
   return h;
@@ -13325,6 +13374,7 @@ function ctgBind(cl){
     const b=e.target.closest('[data-ctg]');if(!b)return;
     const card=b.closest('.pcard');if(!card||!card.id)return;
     const cod=card.id.slice(3),lid=aLocal,a=b.dataset.ctg;
+    if(a==='loja'){if(ctgLojaAberta[cod])delete ctgLojaAberta[cod];else ctgLojaAberta[cod]=true;ctgAtualizarRef(cod);return;} // só abre/fecha: não mexe na contagem
     if(!counts[lid])counts[lid]={};
     if(!counts[lid][cod])counts[lid][cod]={qty:0,qtyDec:'',note:'',touched:false,foto:null};
     const d=counts[lid][cod];
@@ -13351,7 +13401,7 @@ function ctgBind(cl){
 // e _fromPadrao=true sem ninguém ter confirmado: voltam a "não contado" (o padrão
 // reaparece como sugestão). Se o valor já difere do padrão, alguém mexeu: fica.
 async function ctgAoEntrar(lid){
-  ctgSoRecontar=false;ctgAnomVis={};ctgLocaisCache=null;
+  ctgSoRecontar=false;ctgAnomVis={};ctgLojaAberta={};ctgLocaisCache=null;
   const cnt=counts[lid]||{};let mudou=false;
   Object.keys(cnt).forEach(cod=>{
     const d=cnt[cod];if(!d||!d._fromPadrao)return;
@@ -13557,11 +13607,16 @@ function ctgDifSaiposInner(){
     ?`Contagem atual: ${lista.length} ${lista.length===1?'item já contado':'itens já contados'} em todos os locais em que ${lista.length===1?'fica':'ficam'}.`
     :`Último fechamento${lista.nome?': '+esc(lista.nome):''}${lista.quando?' ('+ctgDiaMes(lista.quando)+')':''}. A contagem atual ainda não tem item completo.`;
   const saiposEm=estoqueSaiposEm?` Estoque do Saipos de ${ctgDiaMes(estoqueSaiposEm)}.`:'';
+  const porLocalTxt=x=>{ // v217: de onde veio o total contado (só na contagem atual; o fechamento guarda só a soma)
+    if(lista.fonte!=='atual')return '';
+    const r=ctgPorLocal(x.cod);if(r.linhas.length<2)return '';
+    return `<div class="ctg-dif-sub">${r.linhas.map(l=>esc(l.nome)+' '+esc(fmtNum(l.q))+' '+esc(x.un)).join(' · ')}</div>`;
+  };
   const linha=x=>{
     const falta=x.dif<0,ped=ctgRecontagemPedida(x.cod);
     return `<div class="ctg-dif-r">
       <div class="ctg-dif-n"><div class="ctg-dif-nome">${esc(x.nome)}</div>
-        <div class="ctg-dif-sub">Contado ${esc(fmtNum(x.contado))} ${esc(x.un)} · Saipos ${esc(fmtNum(x.saipos))} ${esc(x.un)}</div>
+        <div class="ctg-dif-sub">Contado ${esc(fmtNum(x.contado))} ${esc(x.un)} · Saipos ${esc(fmtNum(x.saipos))} ${esc(x.un)}</div>${porLocalTxt(x)}
         <div class="ctg-dif-d"><span class="ctg-dot ${falta?'falta':'sobra'}"></span>${falta?'falta':'sobra'} ${esc(fmtNum(Math.abs(x.dif)))} ${esc(x.un)}${x.valor?` · <strong>${brlNum(Math.abs(x.valor))}</strong>`:' · sem custo na base'}</div></div>
       <button type="button" class="ctg-rec-btn ${ped?'on':''}" data-rec="${esc(x.cod)}">${ped?'<i class="ti ti-check"></i>Recontagem pedida':'<i class="ti ti-refresh"></i>Pedir recontagem'}</button>
     </div>`;
