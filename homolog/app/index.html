@@ -700,23 +700,6 @@ button.ini-sync{min-height:44px;cursor:pointer;text-decoration:underline;text-un
 .ctg-l{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ctg-l-t{font-size:14px;color:var(--tx2);line-height:1.35;min-width:0}
 .ctg-l-t strong{color:var(--tx1);font-weight:500}
-/* v217: por local, a última contagem (referência) e o que foi contado agora, ao lado do esperado do Saipos (que é a soma da loja) */
-.ctg-pl{display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--tx2);line-height:1.35;border-top:1px solid var(--bd3);padding-top:6px}
-.ctg-pl-r{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px;gap:8px;align-items:baseline}
-.ctg-pl-r .u,.ctg-pl-r .a{text-align:right;white-space:nowrap}
-.ctg-pl-r .a{color:var(--tx1)}
-.ctg-pl-r.nc .a{color:var(--tx2)}
-.ctg-pl-r.cab{font-size:12.5px}
-.ctg-pl-r.cab .a{color:var(--tx2)}
-.ctg-pl-r.tot{border-top:1px solid var(--bd3);padding-top:3px;margin-top:1px}
-.ctg-pl-r.tot span{color:var(--tx1);font-weight:500}
-.ctg-pl-s{font-size:13.5px}
-body.tab-l .pcard.tab-sel .ctg-pl{flex-basis:100%;flex-direction:row;flex-wrap:wrap;gap:2px 22px;font-size:15px}
-body.tab-l .pcard.tab-sel .ctg-pl-r{display:flex;gap:6px}
-body.tab-l .pcard.tab-sel .ctg-pl-r.cab{display:none}
-body.tab-l .pcard.tab-sel .ctg-pl-r .u::before{content:'última '}
-body.tab-l .pcard.tab-sel .ctg-pl-r .a::before{content:'· agora '}
-body.tab-l .pcard.tab-sel .ctg-pl-r.tot{border-top:0;padding-top:0;margin-top:0}
 .ctg-eq{min-height:44px;padding:0 14px;border:1px solid var(--acc);background:var(--bg1);color:var(--acc);font-size:14.5px;font-family:inherit;cursor:pointer;border-radius:0;white-space:nowrap;flex-shrink:0}
 .ctg-pad{min-height:44px;width:100%;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px dashed var(--acc);background:var(--acc-bg);color:var(--acc-tx);font-size:14.5px;font-family:inherit;cursor:pointer;border-radius:0;text-align:left}
 .ctg-pad i{font-size:18px;flex-shrink:0}
@@ -13282,24 +13265,12 @@ function ctgPorLocal(cod){
   return {linhas,total:+feitos.reduce((s,x)=>s+x.q,0).toFixed(4),faltam:linhas.length-feitos.length,completo:linhas.length>0&&feitos.length===linhas.length,
     totalUlt:comUlt.length?+comUlt.reduce((s,x)=>s+x.ult,0).toFixed(4):null,ultCompleto:linhas.length>0&&comUlt.length===linhas.length};
 }
-function ctgPorLocalHTML(cod,est){
+// Uma linha só no cartão: a última contagem de cada local, para comparar com o esperado da loja.
+function ctgPorLocalHTML(cod){
   const r=ctgPorLocal(cod);if(r.linhas.length<2)return '';
+  const com=r.linhas.filter(x=>x.ult!=null);if(!com.length)return '';
   const un=esc(getProd(cod)?.unidade||'');
-  const datas=[...new Set(r.linhas.map(x=>x.ultData).filter(Boolean))];
-  let h=`<div class="ctg-pl"><div class="ctg-pl-r cab"><span>Por local</span><span class="u">Última${datas.length===1?' ('+datas[0]+')':''}</span><span class="a">Agora</span></div>`;
-  r.linhas.forEach(x=>{
-    h+=`<div class="ctg-pl-r${x.contado?'':' nc'}"><span>${esc(x.nome)}${x.lid===aLocal?' (aqui)':''}</span><span class="u">${x.ult!=null?esc(fmtNum(x.ult))+' '+un:'—'}</span><span class="a">${x.contado?esc(fmtNum(x.q))+' '+un:'não contado'}</span></div>`;
-  });
-  h+=`<div class="ctg-pl-r tot"><span>Total</span><span class="u">${r.totalUlt!=null?esc(fmtNum(r.totalUlt))+' '+un:'—'}</span><span class="a">${esc(fmtNum(r.total))} ${un}</span></div>`;
-  const sit=[];
-  if(!r.completo)sit.push(`Falta contar ${r.faltam===1?'1 local':r.faltam+' locais'}.`);
-  else if(est!=null){
-    const dif=+(r.total-est).toFixed(4);
-    sit.push(dif===0?'O total contado bate com o Saipos.':`${dif<0?'Falta':'Sobra'} ${esc(fmtNum(Math.abs(dif)))} ${un} em relação ao Saipos.`);
-  }
-  if(r.totalUlt!=null&&!r.ultCompleto)sit.push('Nem todo local tem contagem anterior.');
-  if(sit.length)h+=`<div class="ctg-pl-s">${sit.join(' ')}</div>`;
-  return h+'</div>';
+  return `<div class="ctg-l"><div class="ctg-l-t">Última contagem por local: ${com.map(x=>`${esc(x.nome)} <strong>${esc(fmtNum(x.ult))} ${un}</strong>`).join(' · ')}</div></div>`;
 }
 
 // ── alerta de anomalia ───────────────────────────────────────────────────────
@@ -13338,7 +13309,7 @@ function ctgRefInner(cod,aoVivo){
     if(est!=null){
       const varios=(ctgLocaisPorItem()[cod]||[]).length>1;
       h+=`<div class="ctg-l"><div class="ctg-l-t">Saipos espera: <strong>${esc(fmtNum(est))} ${esc(getProd(cod)?.unidade||'')}</strong>${varios?' somando todos os locais':''}</div></div>`;
-      if(varios)h+=ctgPorLocalHTML(cod,est);
+      if(varios)h+=ctgPorLocalHTML(cod);
     }
   }
   return h;
