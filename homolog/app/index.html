@@ -722,7 +722,7 @@ button.ini-sync{min-height:44px;cursor:pointer;text-decoration:underline;text-un
 .chip.ctg-chip-rec{gap:5px;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-tx);font-weight:500}
 .chip.ctg-chip-rec.on{background:var(--acc);color:#fff}
 body.tab-l .pcard.tab-sel .ctg-ref{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 22px}
-body.tab-l .pcard.tab-sel .ctg-av,body.tab-l .pcard.tab-sel .ctg-pad{flex-basis:100%}
+body.tab-l .pcard.tab-sel .ctg-av,body.tab-l .pcard.tab-sel .ctg-pad,body.tab-l .pcard.tab-sel .ctg-l-sai{flex-basis:100%}
 body.tab-l .pcard.tab-sel .ctg-l-t{font-size:15px}
 /* iPad deitado: a referência ocupa uma linha a mais; aperta o cartão e o teclado para continuarem cabendo */
 @media (max-height:900px){body.tab-l #count-list{padding-top:10px!important;gap:8px}body.tab-l #count-list .pcard.tab-sel{padding:12px 18px;gap:8px}body.tab-l #count-list .pcard.tab-sel .deci{font-size:40px;padding:2px 16px 6px}body.tab-l #count-list .pcard.tab-sel .cv{font-size:40px}body.tab-l #count-list .pcard.tab-sel .cbt{width:60px;height:60px}body.tab-l #count-list .pcard.tab-sel .decl{padding-top:6px}body.tab-l #count-list .tab-kp{gap:6px}body.tab-l #count-list .tab-kp button{height:48px}body.tab-l #count-list #tab-kp-wrap{gap:8px!important}body.tab-l #count-list .tab-nav button{min-height:46px}body.tab-l .pcard.tab-sel .ctg-ref{gap:6px 16px}}
@@ -13265,12 +13265,13 @@ function ctgPorLocal(cod){
   return {linhas,total:+feitos.reduce((s,x)=>s+x.q,0).toFixed(4),faltam:linhas.length-feitos.length,completo:linhas.length>0&&feitos.length===linhas.length,
     totalUlt:comUlt.length?+comUlt.reduce((s,x)=>s+x.ult,0).toFixed(4):null,ultCompleto:linhas.length>0&&comUlt.length===linhas.length};
 }
-// Uma linha só no cartão: a última contagem de cada local, para comparar com o esperado da loja.
-function ctgPorLocalHTML(cod){
-  const r=ctgPorLocal(cod);if(r.linhas.length<2)return '';
-  const com=r.linhas.filter(x=>x.ult!=null);if(!com.length)return '';
+// Última contagem dos OUTROS locais do item, para emendar na linha "Última contagem"
+// do cartão (o esperado do Saipos fica numa linha à parte). Só gestor, fora da contagem cega.
+function ctgOutrosLocaisTxt(cod){
+  if(!isAdminRole()||ctgCega)return '';
+  const com=ctgPorLocal(cod).linhas.filter(x=>x.lid!==aLocal&&x.ult!=null);if(!com.length)return '';
   const un=esc(getProd(cod)?.unidade||'');
-  return `<div class="ctg-l"><div class="ctg-l-t">Última contagem por local: ${com.map(x=>`${esc(x.nome)} <strong>${esc(fmtNum(x.ult))} ${un}</strong>`).join(' · ')}</div></div>`;
+  return ` · outros locais: ${com.map(x=>`${esc(x.nome)} <strong>${esc(fmtNum(x.ult))} ${un}</strong>`).join(' · ')}`;
 }
 
 // ── alerta de anomalia ───────────────────────────────────────────────────────
@@ -13299,7 +13300,7 @@ function ctgRefInner(cod,aoVivo){
   const u=ctgUltima(lid,cod);
   if(u){
     const igual=d.touched&&Math.abs(ctgValorAtual(lid,cod)-u.n)<1e-6;
-    h+=`<div class="ctg-l"><div class="ctg-l-t">Última contagem: <strong>${esc(u.txt)}</strong>${u.data?` (${u.data})`:''}</div>${igual?'':`<button type="button" class="ctg-eq" data-ctg="igual">Igual à última</button>`}</div>`;
+    h+=`<div class="ctg-l"><div class="ctg-l-t">Última contagem: <strong>${esc(u.txt)}</strong>${u.data?` (${u.data})`:''}${ctgOutrosLocaisTxt(cod)}</div>${igual?'':`<button type="button" class="ctg-eq" data-ctg="igual">Igual à última</button>`}</div>`;
   }else{
     const ul=ctgUltimaLoja(cod);
     if(ul)h+=`<div class="ctg-l"><div class="ctg-l-t">Última contagem: <strong>${esc(ul.txt)}</strong> na loja toda${ul.data?` (${ul.data})`:''}</div></div>`;
@@ -13308,8 +13309,7 @@ function ctgRefInner(cod,aoVivo){
     const est=estoqueSaiposDe(cod);
     if(est!=null){
       const varios=(ctgLocaisPorItem()[cod]||[]).length>1;
-      h+=`<div class="ctg-l"><div class="ctg-l-t">Saipos espera: <strong>${esc(fmtNum(est))} ${esc(getProd(cod)?.unidade||'')}</strong>${varios?' somando todos os locais':''}</div></div>`;
-      if(varios)h+=ctgPorLocalHTML(cod);
+      h+=`<div class="ctg-l ctg-l-sai"><div class="ctg-l-t">Saipos espera: <strong>${esc(fmtNum(est))} ${esc(getProd(cod)?.unidade||'')}</strong>${varios?' somando todos os locais':''}</div></div>`;
     }
   }
   return h;
