@@ -13,7 +13,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Gesto Operação v218</title>
+<title>Gesto Operação v219</title>
 <!-- v111: o caminho sem /dist/ devolve 404 no @tabler/icons-webfont 3.x — os 230 ícones do app ficavam invisíveis. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.29.0/dist/tabler-icons.min.css">
 <!-- Firebase SDKs -->
@@ -2463,6 +2463,24 @@ const FIREBASE_CONFIG = {
 let firebaseReady = false;
 let auth, db, storage, functionsSvc, currentUser = null;
 
+// v219: cronômetro da abertura. Cada marca é "ms desde que a página começou a abrir";
+// cada leitura guarda quanto demorou. O resultado fica no aparelho e aparece em uma
+// linha em Gestão › Sobre, para dar para ver ONDE a abertura gasta tempo.
+const BOOT={m:{},l:{}};
+const SK_BOOT='gesto_boot_ult';
+function bootMarca(k){if(BOOT.m[k]==null){BOOT.m[k]=Math.round(performance.now());bootGravar();}}
+function bootLeitura(k,p){const t=performance.now();const fim=()=>{if(BOOT.l[k]==null){BOOT.l[k]=Math.round(performance.now()-t);bootGravar();}};Promise.resolve(p).then(fim,fim);return p;}
+function bootGravar(){try{const c=navigator.connection;localStorage.setItem(SK_BOOT,JSON.stringify({v:APP_VERSION,em:Date.now(),rede:c?(c.effectiveType||'')+(c.downlink?' '+c.downlink+'Mb':''):'',m:BOOT.m,l:BOOT.l,kb:BOOT.kb||null}));}catch(e){}}
+function bootResumo(){
+  let d=null;try{d=JSON.parse(localStorage.getItem(SK_BOOT)||'null');}catch(e){}
+  if(!d||!d.m)return '';
+  const s=v=>v==null?'–':(v/1000).toFixed(1).replace('.',',')+' s';
+  const M=[['app','app'],['sessao','sessão'],['perfil','perfil'],['inicio','Início'],['nuvem','nuvem']].map(([k,n])=>n+' '+s(d.m[k])).join(' · ');
+  const L=Object.entries(d.l||{}).map(([k,v])=>k+' '+s(v)).join(' · ');
+  return 'Última abertura ('+d.v+(d.rede?', '+d.rede:'')+'): '+M+(L?' — leituras: '+L:'')+(d.kb?' — contagem_ativa '+d.kb+' KB':'');
+}
+bootMarca('app');
+
 try {
   firebase.initializeApp(FIREBASE_CONFIG);
   auth = firebase.auth();
@@ -2475,7 +2493,7 @@ try {
 } catch(e) { console.warn('Firebase não configurado:', e.message); }
 
 // ── Status de sync ────────────────────────────────────────────────────────────
-const APP_VERSION = 'v218';
+const APP_VERSION = 'v219';
 const FOTOS_ENABLED = false; // v73: fotos desativadas (risco de doc Firestore >1MB com foto offline em dataURL). Para reativar: mudar para true e implementar fila de upload offline para o Storage.
 let syncState = 'local'; // 'local' | 'syncing' | 'synced' | 'error'
 let lastSyncTime=null;
@@ -2677,13 +2695,14 @@ async function carregarNuvem(){
     const chaveMig='gesto_hist_migrado_v73:'+currentUser.uid;
     let migrado=false;try{migrado=!!localStorage.getItem(chaveMig);}catch(e){}
     const [doc,colSnap,histSnap,oldSnap]=await Promise.all([
-      uRef.get(),
-      db.collection(RASCUNHO_COL).get().catch(e=>{console.warn('Erro ao carregar contagem_ativa:',e);return null;}),
-      db.collection(HIST_COL).orderBy('ts','desc').limit(50).get().catch(e=>{console.warn('Erro ao carregar histórico da nuvem:',e);return null;}),
+      bootLeitura('usuário',uRef.get()),
+      bootLeitura('contagem_ativa',db.collection(RASCUNHO_COL).get().catch(e=>{console.warn('Erro ao carregar contagem_ativa:',e);return null;})),
+      bootLeitura('histórico',db.collection(HIST_COL).orderBy('ts','desc').limit(50).get().catch(e=>{console.warn('Erro ao carregar histórico da nuvem:',e);return null;})),
       // histórico antigo (migração v73): só enquanto este aparelho ainda não migrou
       migrado?null:uRef.collection('historico').orderBy('ts','desc').limit(50).get().catch(()=>null)
     ]);
     const col={};if(colSnap)colSnap.forEach(d=>{col[d.id]=d;});
+    if(colSnap&&BOOT.kb==null)try{let n=0;colSnap.forEach(d=>{n+=JSON.stringify(d.data()).length;});BOOT.kb=Math.round(n/1024);}catch(e){}
     if(doc.exists){
       const d=doc.data();
       sublocais=d.sublocais||{};subsubs=d.subsubs||{};vinculos=d.vinculos||{};ajustes=d.ajustes||{};qtdsPadrao=d.qtdsPadrao||{};
@@ -3669,13 +3688,14 @@ async function trocarMinhaSenha(){
 
 if(firebaseReady){
   auth.onAuthStateChanged(async(user)=>{
+    bootMarca('sessao');
     if(user){
       let mustChange=false; // v80: forçar troca de senha temporária
       // v218: os tipos de perfil (cfg_diario) saem junto com o perfil, em vez de um depois do outro
-      const cfgPre=db.collection(RASCUNHO_COL).doc(DIARIO_CFG_DOC).get().catch(()=>null);
+      const cfgPre=bootLeitura('cfg_diario',db.collection(RASCUNHO_COL).doc(DIARIO_CFG_DOC).get().catch(()=>null));
       // Carrega perfil do Firestore
       try{
-        const perfDoc=await db.collection('perfis').doc(user.uid).get();
+        const perfDoc=await bootLeitura('perfil',db.collection('perfis').doc(user.uid).get());
         if(perfDoc.exists){
           const perf=perfDoc.data();
           if(perf.disabled){
@@ -3728,6 +3748,7 @@ if(firebaseReady){
       if(_rolePerf&&_rolePerf!==currentUserRole&&!ROLES.some(r=>r.id===_rolePerf)){
         console.warn('Perfil aponta para um tipo que não existe mais:',_rolePerf,'→',currentUserRole);
       }
+      bootMarca('perfil');
       // Ajusta abas conforme o nível de acesso
       ajustarTabsPorRole();
       carregarEstoqueSaipos(); // v140: silencioso e sem bloquear a carga
@@ -3738,7 +3759,7 @@ if(firebaseReady){
       // Contagem, conferência, produção e Gestão esperam a nuvem (aposNuvem), para
       // ninguém mexer em dado velho.
       nuvemPronta=false;
-      nuvemP=carregarNuvem().catch(()=>{}).then(()=>{nuvemPronta=true;aposCarregarNuvem();});
+      nuvemP=carregarNuvem().catch(()=>{}).then(()=>{nuvemPronta=true;bootMarca('nuvem');aposCarregarNuvem();});
       // v117: sai da tela de partida OU do login (antes só olhava o login, então a
       // tela de partida ficaria presa para quem já tinha sessão salva no aparelho)
       if(document.getElementById('s-login').classList.contains('on')||document.getElementById('s-boot').classList.contains('on'))show('s-home');
@@ -5282,7 +5303,8 @@ function renderGestao(c){
         <div style="font-size:15.5px;font-weight:400;color:var(--acc)">Criar snapshot agora</div>
       </button>
       <div class="sec">Sobre</div>
-      <div class="card" style="font-size:14px;color:var(--tx2);line-height:1.6">Gesto Operação ${APP_VERSION} · snapshot todo dia às 4h30 · cardápio e base sincronizam todo dia às 5h · guarda os últimos 30 snapshots.</div>`;
+      <div class="card" style="font-size:14px;color:var(--tx2);line-height:1.6">Gesto Operação ${APP_VERSION} · snapshot todo dia às 4h30 · cardápio e base sincronizam todo dia às 5h · guarda os últimos 30 snapshots.</div>
+      <div class="card" style="font-size:14px;color:var(--tx2);line-height:1.6">${esc(bootResumo())}</div>`;
   } else if(gTab==='rotinas'){
     h+=renderGestaoRotinas();
   } else if(gTab==='locais'){
@@ -6083,14 +6105,14 @@ let inicioPronto=false; // v218: o corpo da Início já foi montado (dá para re
 function renderInicio(c){
   inicioPronto=false;
   c.innerHTML='<div class="empty"><span>Carregando o seu dia…</span></div>';
-  const wants=[ensureRotinasCfg(),carregarDiarioHoje()];
-  if(isAdminRole())wants.push(carregarFila());
+  const wants=[bootLeitura('rotinas',ensureRotinasCfg()),bootLeitura('diário',carregarDiarioHoje())];
+  if(isAdminRole())wants.push(bootLeitura('fila',carregarFila()));
   // validades: espera no máximo 1,2 s pelos lotes; o que faltar chega depois (iniCargaPreguicosa)
-  wants.push(Promise.race([iniCarregarLotes(),new Promise(r=>setTimeout(r,1200))]));
+  wants.push(Promise.race([bootLeitura('lotes',iniCarregarLotes()),new Promise(r=>setTimeout(r,1200))]));
   Promise.all(wants).then(()=>{
     if(homeTabId!=='inicio')return;
     const el=document.getElementById('home-cnt');
-    if(el){renderInicioBody(el);inicioPronto=true;}
+    if(el){renderInicioBody(el);inicioPronto=true;bootMarca('inicio');}
     iniCargaPreguicosa();
   });
 }
